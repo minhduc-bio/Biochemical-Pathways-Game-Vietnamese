@@ -358,7 +358,65 @@ async function runTestSuite() {
     })`);
     assert(backFromQuiz.screen === 'select' && !backFromQuiz.hasQuizDom, "window.history.back() từ quiz quay lại select và dọn DOM quiz", JSON.stringify(backFromQuiz));
 
-    console.log("\n--- TEST GROUP 9: Bắt lỗi Console Runtime ---");
+    console.log("\n--- TEST GROUP 9: Bật/tắt Chế độ Nâng cao (Advanced Pack) & Reload ---");
+    await evaluate(`(() => {
+      MG.app.showSelect();
+      window.__beforeAdvReload = true;
+      document.querySelector('[data-key="advanced:open"]').click();
+      return true;
+    })()`);
+    await new Promise(r => setTimeout(r, 100));
+    await evaluate(`(() => {
+      const btn = document.querySelector('[data-key="advanced:toggle"]');
+      if (btn) btn.click();
+      return !!btn;
+    })()`);
+    for (let w = 0; w < 40; w++) {
+      await new Promise(r => setTimeout(r, 200));
+      const ready = await evaluate(`!window.__beforeAdvReload && !!(window.MG && MG.app && MG.packs && document.querySelector('.mg-app'))`);
+      if (ready) break;
+    }
+    const advEnabledCheck = await evaluate(`({
+      screen: document.querySelector('.mg-app') ? document.querySelector('.mg-app').getAttribute('data-screen') : null,
+      enabled: !!(MG.packs && MG.packs.enabled()),
+      categories: MG.categories ? MG.categories.length : 0,
+      hasGroups: document.querySelectorAll('.mg-group').length
+    })`);
+    assert(
+      advEnabledCheck.screen === 'select' && advEnabledCheck.enabled && advEnabledCheck.categories >= 9,
+      "Bật Chế độ Nâng cao reload thành công với 9+ danh mục và không phủ nền trắng",
+      JSON.stringify(advEnabledCheck)
+    );
+
+    // Tắt lại Chế độ Nâng cao để khôi phục trạng thái mặc định sạch
+    await evaluate(`(() => {
+      window.__beforeAdvReload = true;
+      document.querySelector('[data-key="advanced:open"]').click();
+      return true;
+    })()`);
+    await new Promise(r => setTimeout(r, 100));
+    await evaluate(`(() => {
+      const btn = document.querySelector('[data-key="advanced:toggle"]');
+      if (btn) btn.click();
+      return !!btn;
+    })()`);
+    for (let w = 0; w < 40; w++) {
+      await new Promise(r => setTimeout(r, 200));
+      const ready = await evaluate(`!window.__beforeAdvReload && !!(window.MG && MG.app && MG.packs && document.querySelector('.mg-app'))`);
+      if (ready) break;
+    }
+    const advDisabledCheck = await evaluate(`({
+      screen: document.querySelector('.mg-app') ? document.querySelector('.mg-app').getAttribute('data-screen') : null,
+      enabled: !!(MG.packs && MG.packs.enabled()),
+      categories: MG.categories ? MG.categories.length : 0
+    })`);
+    assert(
+      advDisabledCheck.screen === 'select' && !advDisabledCheck.enabled && advDisabledCheck.categories === 6,
+      "Tắt Chế độ Nâng cao reload sạch về 6 danh mục cơ bản",
+      JSON.stringify(advDisabledCheck)
+    );
+
+    console.log("\n--- TEST GROUP 10: Bắt lỗi Console Runtime ---");
     assert(consoleErrors.length === 0, "Không có bất kỳ console error nào trong suốt quá trình chạy", consoleErrors.join('; '));
 
     ws.close();

@@ -529,12 +529,12 @@ T.number('le.steps', 'Sau pyruvate, mỗi chu trình cần bao nhiêu bước en
 T.sort('le.sort', 'Mỗi chiếc xe thuộc tuyến đường nào?', [
 ['acet', 'Acetaldehyde', expect('cmp-lactate-ethanol acetaldehyde', where('acetaldehyde'), 'b')], ['co2', CO2 + ' released', 'b'],
 ['lac', 'Lactate', expect('cmp-lactate-ethanol lactate', where('lactate'), 'a')], ['nadh', 'NADH đã được sử dụng hết', 'both'],
-['pyr', 'Pyruvat', expect('cmp-lactate-ethanol pyruvate', where('pyruvate'), 'both')], ['adh', 'Dehydrogenase rượu', 'b'],
+['pyr', 'Pyruvat', expect('cmp-lactate-ethanol pyruvate', where('pyruvate'), 'both')], ['adh', 'Alcohol Dehydrogenase', 'b'],
 ['ldh', 'Lactate dehydrogenase', 'a'], ['atp', 'Hai phân tử ATP ròng trên mỗi phân tử glucose', 'both']
 ], T.abBuckets(), [
 'Cả hai con đường đều bắt đầu từ cùng một phân tử và sử dụng cùng một chất mang.',
 'Chỉ có một lộ trình có chứa anđehit trên đường đi.'
-], 'Con đường chuyển hóa lactate: lactate dehydrogenase và lactate. Con đường chuyển hóa ethanol: pyruvate decarboxylase, acetaldehyde. ' + CO2 + 'Các thành phần chung bao gồm: dehydrogenase rượu và ethanol. Các thành phần khác gồm: pyruvate, NADH được sử dụng hết và hai ATP của quá trình đường phân.')
+], 'Con đường chuyển hóa lactate: lactate dehydrogenase và lactate. Con đường chuyển hóa ethanol: pyruvate decarboxylase, acetaldehyde. ' + CO2 + 'Các thành phần chung bao gồm: Alcohol Dehydrogenase và ethanol. Các thành phần khác gồm: pyruvate, NADH được sử dụng hết và hai ATP của quá trình đường phân.')
 ];
 }
 }));
