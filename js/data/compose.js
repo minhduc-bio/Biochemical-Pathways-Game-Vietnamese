@@ -244,13 +244,13 @@ pc: { cof: { 'in': 'down', out: 'down' } }
 var REVERSED = ['enolr', 'pgmr', 'pgkr', 'gapdhr', 'tpir', 'aldolr', 'pgir'];
 var SUMMARY_CARBS = [
 'Glycolysis: thu ròng 2 pyruvate, 2 ATP (tạo 4, tốn 2) và 2 NADH trên mỗi glucose',
-'Fermentation tái oxy hóa 2 NADH để glycolysis có thể chạy không cần oxygen: lactate dehydrogenase tạo 2 lactate, hoặc pyruvate decarboxylase và alcohol dehydrogenase tạo 2 ethanol và 2 CO₂',
+'Lên men giúp tái oxy hóa 2 NADH để glycolysis có thể chạy không cần oxygen: lactate dehydrogenase tạo 2 lactate, hoặc pyruvate decarboxylase và alcohol dehydrogenase tạo 2 ethanol và 2 CO₂',
 'Gluconeogenesis: 2 Pyruvate + 4 ATP + 2 GTP + 2 NADH + 6 H₂O → Glucose + 4 ADP + 2 GDP + 6 Pᵢ + 2 NAD⁺ + 2 H⁺. Bảy enzymes của glycolysis chạy ngược (các mũi tên hai đầu) và bốn bypass enzymes đi vòng qua các bước bất thuận nghịch',
 'Glucose 6-phosphate là ngã ba trung tâm giữa glucose và glycogen. Glycogen synthase và glycogen phosphorylase là hai enzymes khác nhau, nên quá trình dự trữ và phân giải được điều hòa riêng biệt'
 ];
 var carbs = compose({
 id: 'everything-carbs', title: 'Tất cả: Carbohydrate',
-subtitle: 'Glycolysis, fermentation, gluconeogenesis và glycogen trên một bản đồ',
+subtitle: 'Chu trình đường phân, lên men, tân tạo đường và chuyển hóa glycogen trên một bản đồ',
 tag: 'ALL', location: 'Dịch bào (gan và cơ; nấm men dùng để sản xuất ethanol)', color: '#FFB347',
 summary: SUMMARY_CARBS, scope: { type: 'category', id: 'carbs' },
 blocks: [
@@ -391,7 +391,7 @@ blocks: [
 ]
 });
 var SUMMARY_ALL = [
-'Glycolysis: thu ròng 2 pyruvate, 2 ATP và 2 NADH trên mỗi glucose. Fermentation (lactate hoặc ethanol) tái oxy hóa NADH để glycolysis chạy không cần oxygen',
+'Glycolysis: thu ròng 2 pyruvate, 2 ATP và 2 NADH trên mỗi glucose. Lên men (lactate hoặc ethanol) tái oxy hóa NADH để glycolysis chạy không cần oxygen',
 'Gluconeogenesis đảo ngược glycolysis với bốn bypass enzymes. Glycogen được tổng hợp và phân giải bởi các enzymes khác nhau, với glucose 6-phosphate làm trung tâm',
 'Trên mỗi pyruvate, link reaction và TCA cycle cho 3 CO₂, 4 NADH, 1 FADH₂ và 1 GTP',
 'Beta-oxidation: mỗi vòng xoắn cho 1 FADH₂, 1 NADH và 1 acetyl-CoA, làm ngắn fatty acyl-CoA đi 2 carbons',
