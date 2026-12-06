@@ -2650,7 +2650,7 @@ aliases: ['xylulose 5-phosphate', 'xu5p', 'xylulose-5-p', 'xylulose 5-p', 'd-xyl
 note: 'Một ketose phosphate 5 carbon được tạo ra bởi cả hai phản ứng transketolase của chu trình. Epimerase chuyển nó thành Ru5P bằng cách đảo cấu hình carbon 3.'
 };
 molecule.e4p = {
-name: 'Erythrose 4-phosphate', short: 'E4P', family: 'sugar', region: 'carbon', lines: ['Hồng ban', '4-phosphate'],
+name: 'Erythrose 4-phosphate', short: 'E4P', family: 'sugar', region: 'carbon', lines: ['Erythrose', '4-phosphate'],
 aliases: ['erythrose 4-phosphate', 'e4p', 'erythrose-4-p', 'erythrose 4-p', 'd-erythrose 4-phosphate', 'erythrose-4-phosphate (e4p)'],
 note: 'Một aldose phosphate 4 carbon. Transketolase tạo nó từ F6P, sau đó aldolase nối nó với DHAP để tạo đường 7 carbon SBP.'
 };
@@ -2665,7 +2665,7 @@ aliases: ['sedoheptulose 7-phosphate', 's7p', 'sedoheptulose-7-p', 'sedoheptulos
 note: 'Một ketose phosphate 7 carbon. Transketolase tách hai carbon từ nó chuyển sang G3P, để lại R5P và Xu5P.'
 };
 molecule.zmn = {
-name: 'phức hợp Mn', short: 'Mn', family: 'photocarrier', region: 'photo', noStructure: true, lines: ['phức hợp Mn'],
+name: 'Mn complex', short: 'Mn', family: 'photocarrier', region: 'photo', noStructure: true, lines: ['Mn complex'],
 aliases: ['mn complex', 'manganese complex', 'oxygen-evolving complex', 'oxygen evolving complex', 'oec', 'water-oxidizing complex', 'water oxidizing complex', 'mn4 cluster', 'mn cluster', 'manganese cluster', 'mn4cao5 cluster', 'water splitting complex'],
 note: 'Cụm bốn ion mangan ở phía lòng túi (lumen) của quang hệ II có nhiệm vụ rút electron từ nước — phức hợp giải phóng oxy (OEC). Nó đi qua năm trạng thái oxi hóa từ S0 đến S4 (chu trình Kok), và sau bốn bước hấp thụ ánh sáng sẽ giải phóng O₂ cùng 4 H⁺ từ 2 H₂O.'
 };
@@ -2675,12 +2675,12 @@ aliases: ['p680', 'p680 special pair', 'ground state p680', 'p680 (ground state)
 note: 'Cặp phân tử diệp lục a đặc biệt ở trung tâm phản ứng của quang hệ II, là chất cho electron được phức hợp Mn bù lại electron. Tên gọi xuất phát từ bước sóng 680 nm mà nó hấp thụ mạnh nhất, và quang hệ II kích thích nó.'
 };
 molecule.zp680x = {
-name: 'P680* (trạng thái kích thích)', short: 'P680*', family: 'photocarrier', region: 'photo', noStructure: true, lines: ['P680*', '(excited)'],
+name: 'P680* (excited state)', short: 'P680*', family: 'photocarrier', region: 'photo', noStructure: true, lines: ['P680*', '(excited)'],
 aliases: ['p680*', 'p680 star', 'excited p680', 'p680 (excited state)', 'p680 excited state', 'p680 excited', 'excited state of p680'],
 note: 'Trạng thái của cặp sắc tố đặc biệt khi một electron nhảy lên mức năng lượng cao hơn, khiến nó trở thành chất cho electron rất mạnh. P680 đạt trạng thái này nhờ hấp thụ photon, và từ đó truyền một electron cho chất nhận kế tiếp, để lại P680⁺.'
 };
 molecule.zchla = {
-name: 'Diệp lục a', short: 'Chl a', family: 'photocarrier', region: 'photo', noStructure: true,
+name: 'Chlorophyll a', short: 'Chl a', family: 'photocarrier', region: 'photo', noStructure: true,
 aliases: ['chlorophyll a', 'chl a', 'chla', 'accessory chlorophyll a', 'chlorophyll a (photosystem ii)'],
 note: 'Sắc tố xanh lá có ion magie ở tâm vòng bốn pyrrole và đuôi phytol dài neo giữ nó trong màng. Trong sơ đồ Z, một phân tử diệp lục a bên cạnh P680 là chất đầu tiên nhận electron từ P680*.'
 };
@@ -2705,7 +2705,7 @@ aliases: ['plastoquinone', 'pq', 'plastoquinol', 'pqh2', 'plastoquinone pool', '
 note: 'Một quinone nhỏ tan trong lipid di chuyển tự do trong màng thylakoid và vận chuyển electron từ quang hệ II tới phức hợp cytochrome b6f. Đây là đối trọng trong lục lạp của ubiquinone và nhận 2 H⁺ từ stroma khi bị khử.'
 };
 molecule.zfes = {
-name: 'Protein Rieske Fe-S', short: 'Rieske', family: 'photocarrier', region: 'photo', noStructure: true, acceptAlso: ['fes'], lines: ['Rieske', 'Protein Fe-S'],
+name: 'Rieske Fe-S protein', short: 'Rieske', family: 'photocarrier', region: 'photo', noStructure: true, acceptAlso: ['fes'], lines: ['Rieske', 'Fe-S protein'],
 aliases: ['rieske fe-s protein', 'rieske iron-sulfur protein', 'rieske protein', 'rieske', 'isp', 'rieske iron sulfur protein', 'fe-s protein of the cytochrome b6f complex'],
 note: 'Một protein của phức hợp cytochrome b6f có cụm kim loại nhỏ nhận một electron từ chất mang di động dạng khử và chuyển tiếp sang cytochrome f. Cụm này là trung tâm [2Fe-2S].'
 };
@@ -2725,7 +2725,7 @@ aliases: ['p700', 'p700 special pair', 'ground state p700', 'p700 (ground state)
 note: 'Cặp phân tử diệp lục a đặc biệt ở trung tâm phản ứng của quang hệ I, là chất cho electron được plastocyanin bù lại sau mỗi lần kích thích. Tên gọi xuất phát từ bước sóng 700 nm mà nó hấp thụ mạnh nhất.'
 };
 molecule.zp700x = {
-name: 'P700* (trạng thái kích thích)', short: 'P700*', family: 'photocarrier', region: 'photo', noStructure: true, lines: ['P700*', '(excited)'],
+name: 'P700* (excited state)', short: 'P700*', family: 'photocarrier', region: 'photo', noStructure: true, lines: ['P700*', '(excited)'],
 aliases: ['p700*', 'p700 star', 'excited p700', 'p700 (excited state)', 'p700 excited state', 'p700 excited', 'excited state of p700'],
 note: 'Trạng thái của cặp sắc tố đặc biệt khi một electron nhảy lên mức năng lượng còn cao hơn nữa, khiến nó trở thành chất cho electron mạnh nhất trong sơ đồ Z. P700 đạt trạng thái này nhờ hấp thụ photon và truyền electron tới chất nhận đầu tiên của quang hệ I là A0.'
 };
@@ -2740,7 +2740,7 @@ aliases: ['a1', 'phylloquinone', 'vitamin k1', 'secondary acceptor of photosyste
 note: 'Chất nhận electron thứ hai của trung tâm phản ứng thứ hai trong sơ đồ Z. Đó là phylloquinone (vitamin K1), một quinone kiểu menaquinone, có nhiệm vụ truyền electron tới các trung tâm sắt-lưu huỳnh FX, FA và FB.'
 };
 molecule.zfex = {
-name: 'Trung tâm sắt-lưu huỳnh FX FA FB', short: 'FX FA FB', family: 'photocarrier', region: 'photo', noStructure: true, acceptAlso: ['fes'], lines: ['Các trung tâm sắt-lưu huỳnh', 'FX FA FB'],
+name: 'Iron-sulfur centers FX FA FB', short: 'FX FA FB', family: 'photocarrier', region: 'photo', noStructure: true, acceptAlso: ['fes'], lines: ['Iron-sulfur centers', 'FX FA FB'],
 aliases: ['iron-sulfur centers fx fa and fb', 'fx fa fb', 'fx fa and fb', 'iron-sulfur centers of photosystem i', 'iron sulfur centers of photosystem i', 'fe-s centers of photosystem i', 'fx'],
 note: 'Một dây dẫn ngắn gồm ba cụm nguyên tử sắt và lưu huỳnh ở rìa phía stroma của trung tâm phản ứng thứ hai. Chúng truyền electron từ A1 dọc theo FX, FA và FB tới ferredoxin.'
 };
@@ -2755,17 +2755,17 @@ aliases: ['nadph', 'nadph + h+', 'reduced nadp', 'reduced nadp+', 'nadp(h)', 'ni
 note: 'Chất mang dạng khử đưa các electron của pha sáng tới chu trình Calvin. Đây là họ hàng có gắn phosphat của NADH, và tế bào giữ hai bể này tách biệt nhau.'
 };
 enzyme.psii = {
-name: 'Hệ thống quang hợp II', short: 'PSII', ec: '1.10.3.9', family: 'photocomplex', region: 'photo',
+name: 'Photosystem II', short: 'PSII', ec: '1.10.3.9', family: 'photocomplex', region: 'photo',
 aliases: ['photosystem ii', 'photosystem 2', 'psii', 'ps ii', 'ps2', 'photosystem two'],
 note: 'Phức hợp protein lớn trên màng thylakoid dùng năng lượng photon để quang phân ly nước và truyền electron cho plastoquinone. Trung tâm phản ứng P680, phức hợp Mn và các quinone QA, QB đều nằm trong nó.'
 };
 enzyme.psi = {
-name: 'Hệ thống quang hợp I', short: 'PSI', ec: '1.97.1.12', family: 'photocomplex', region: 'photo',
+name: 'Photosystem I', short: 'PSI', ec: '1.97.1.12', family: 'photocomplex', region: 'photo',
 aliases: ['photosystem i', 'photosystem 1', 'psi', 'ps i', 'ps1', 'photosystem one'],
 note: 'Phức hợp protein trên màng thylakoid dùng năng lượng photon để nâng electron từ plastocyanin lên ferredoxin. Trung tâm phản ứng P700 và các chất nhận A0, A1, FX, FA, FB đều nằm trong nó.'
 };
 enzyme.cytb6f = {
-name: 'Phức hợp Cytochrome b6f', short: 'b6f', ec: '7.1.1.6', family: 'photocomplex', region: 'photo', lines: ['Cytochrome', 'phức hợp b6f'],
+name: 'Cytochrome b6f complex', short: 'b6f', ec: '7.1.1.6', family: 'photocomplex', region: 'photo', lines: ['Cytochrome', 'b6f complex'],
 aliases: ['cytochrome b6f complex', 'cytochrome b6f', 'cyt b6f', 'b6f complex', 'b6f', 'cytochrome b6/f complex', 'cytochrome bf complex', 'plastoquinol-plastocyanin reductase', 'cyt b6/f'],
 note: 'Phức hợp protein nằm giữa hai quang hệ, truyền electron từ plastoquinol sang plastocyanin và bơm proton từ stroma vào lòng túi (lumen). Đây là đối trọng trong lục lạp của Phức hợp III.'
 };
@@ -2825,22 +2825,22 @@ aliases: ['malate dehydrogenase (nadp+)', 'nadp-malate dehydrogenase', 'nadp-dep
 note: 'Enzyme dehydrogenase lục lạp khử oxaloacetate thành malate bằng NADPH trong tế bào thịt lá của thực vật C4. Khác với malate dehydrogenase phụ thuộc NAD của chu trình TCA, nó sử dụng NADPH.'
 };
 enzyme.nadpme = {
-name: 'Enzyme malic (NADP⁺)', short: 'NADP-ME', ec: '1.1.1.40', family: 'dehydrogenase', region: 'carbon', acceptAlso: ['malic'], lines: ['Enzyme malic', '(NADP-dependent)'],
+name: 'Malic enzyme (NADP⁺)', short: 'NADP-ME', ec: '1.1.1.40', family: 'dehydrogenase', region: 'carbon', acceptAlso: ['malic'], lines: ['Malic enzyme', '(NADP-dependent)'],
 aliases: ['malic enzyme (nadp+)', 'nadp-malic enzyme', 'nadp-dependent malic enzyme', 'nadp-me', 'nadp-linked malic enzyme', 'malic enzyme (nadp-dependent)'],
 note: 'Enzyme của tế bào bao bó mạch oxi hóa acid 4 carbon và giải phóng một carbon dưới dạng khí ngay cạnh RuBisCO. Nó chuyển malate và NADP⁺ thành pyruvate, CO₂ và NADPH, được gọi là enzyme malic (phụ thuộc NADP).'
 };
 enzyme.ppdk = {
-name: 'Pyruvate phosphate dikinase', short: 'PPDK', ec: '2.7.9.1', family: 'kinase', region: 'carbon', lines: ['Pyruvat photphat', 'dikinase'],
+name: 'Pyruvate phosphate dikinase', short: 'PPDK', ec: '2.7.9.1', family: 'kinase', region: 'carbon', lines: ['Pyruvate phosphate', 'dikinase'],
 aliases: ['pyruvate phosphate dikinase', 'pyruvate orthophosphate dikinase', 'ppdk', 'pyruvate pi dikinase'],
 note: 'Enzyme kinase tái tạo PEP từ pyruvate trong tế bào thịt lá. Nó tiêu thụ ATP và tách hai phosphat thành AMP và PPᵢ, nên tốn khoảng hai đương lượng ATP cho mỗi phân tử PEP.'
 };
 enzyme.proclight = {
-name: 'Phản ứng quang hợp (vận chuyển electron)', short: 'Phản ứng ánh sáng', family: 'process', region: 'photo', lines: ['Phản ứng ánh sáng', '(vận chuyển electron)'],
+name: 'Phản ứng sáng (vận chuyển electron)', short: 'Phản ứng sáng', family: 'process', region: 'photo', lines: ['Phản ứng sáng', '(vận chuyển electron)'],
 aliases: ['light reactions', 'light reaction', 'light-dependent reactions', 'light dependent reactions', 'photosynthetic electron transport', 'noncyclic electron transport', 'noncyclic electron flow', 'linear electron flow', 'z scheme', 'z system'],
 note: 'Dòng electron trên màng thylakoid, trong đó hai quang hệ và phức hợp cytochrome b6f truyền electron từ nước tới chất mang nucleotide dạng oxi hóa kèm giải phóng chất khí. Chất mang là NADP⁺ và chất khí là O₂; cùng với quang phosphoryl hóa, dòng này tạo nên pha sáng.'
 };
 enzyme.procphotophos = {
-name: 'Quang hợp', short: 'Quang hợp', family: 'process', region: 'photo',
+name: 'Quang phosphoryl hóa', short: 'Quang phosphoryl hóa', family: 'process', region: 'photo',
 aliases: ['photophosphorylation', 'photosynthetic phosphorylation', 'light-driven atp synthesis', 'chloroplast atp synthesis'],
 note: 'Quá trình tổng hợp ATP từ ADP và Pᵢ nhờ năng lượng của gradient proton qua màng thylakoid. Gradient được thiết lập bởi pha sáng, nhưng ATP vẫn có thể được tổng hợp trong tối miễn là gradient còn tồn tại.'
 };
@@ -2850,12 +2850,12 @@ aliases: ['calvin cycle', 'calvin-benson cycle', 'calvin benson cycle', 'calvin-
 note: 'Chu trình trong stroma cố định carbon từ không khí thành đường nhờ sản phẩm của pha sáng. Nó dùng ATP và NADPH để cố định CO₂, còn gọi là pha tối, và trả lại ADP cùng NADP⁺ cho thylakoid.'
 };
 enzyme.procreduce = {
-name: 'Giai đoạn giảm', short: 'Sự giảm bớt', family: 'process', region: 'photo',
+name: 'Giai đoạn khử', short: 'Khử', family: 'process', region: 'photo',
 aliases: ['reduction stage', 'reduction', 'stage 2', 'stage 2 reduction', 'reduction (stage 2)', 'the reduction stage', 'reduction stage of the calvin cycle'],
 note: 'Giai đoạn 2: 3-phosphoglycerate được phosphoryl hóa bằng ATP rồi khử bằng NADPH thành G3P (bước 2 và 3 của Bảng 22.1: phosphoglycerate kinase và G3P dehydrogenase phụ thuộc NADP). Khung của giai đoạn này cũng gộp cả bước ATP nên tên gọi mang tính khái quát.'
 };
 enzyme.procregen = {
-name: 'Giai đoạn tái sinh', short: 'Sự tái sinh', family: 'process', region: 'photo',
+name: 'Giai đoạn tái tạo', short: 'Tái tạo', family: 'process', region: 'photo',
 aliases: ['regeneration stage', 'regeneration', 'stage 3', 'stage 3 regeneration', 'regeneration (stage 3)', 'the regeneration stage', 'regeneration of rubp', 'rubp regeneration'],
 note: 'Giai đoạn 3: năm G3P và ba ATP được chuyển lại thành ba RuBP qua chuỗi hoán đổi đường của Bảng 22.1 (transketolase, aldolase, các phosphatase, epimerase, isomerase và phosphoribulose kinase), để chu trình bắt đầu lại.'
 };
@@ -2865,7 +2865,7 @@ aliases: ['glycolysis', 'embden-meyerhof pathway', 'embden meyerhof pathway'],
 note: 'Con đường trong bào tương phân giải glucose thành pyruvate và tạo ra một lượng nhỏ ATP cùng NADH.'
 };
 enzyme.procoxphos = {
-name: 'Quá trình phosphoryl hóa oxy hóa', short: 'Quá trình phosphoryl hóa oxy hóa', family: 'process', region: 'photo', decoy: true,
+name: 'Phosphoryl hóa oxy hóa', short: 'Phosphoryl hóa oxy hóa', family: 'process', region: 'photo', decoy: true,
 aliases: ['oxidative phosphorylation', 'oxphos', 'respiratory chain phosphorylation'],
 note: 'Quá trình tổng hợp ATP trong ty thể nhờ gradient proton do chuỗi hô hấp thiết lập.'
 };
@@ -2904,12 +2904,12 @@ if (lines) { rec.lines = lines; }
 molecule[id] = rec;
 }
 molecule.camp = {
-name: 'Cyclic AMP (cAMP)', short: 'cAMP', family: 'messenger', region: 'sig', lines: ['AMP tuần hoàn', '(cAMP)'],
+name: 'Cyclic AMP (cAMP)', short: 'cAMP', family: 'messenger', region: 'sig', lines: ['Cyclic AMP', '(cAMP)'],
 aliases: ['cyclic amp', 'camp', 'cyclic amp (camp)', 'cyclic adenosine monophosphate', 'cyclic adenosine monophosphate (camp)', 'adenosine 3,5-cyclic monophosphate', 'cyclic adenosine 3,5-monophosphate', '3,5-cyclic amp'],
 note: 'Chất truyền tin thứ hai của con đường beta-adrenergic và glucagon: AMP với nhóm phosphat khép thành vòng giữa nhóm hydroxyl 3′ và 5′ của ribose. Adenylate cyclase tổng hợp nó từ ATP, bốn phân tử gắn vào các tiểu đơn vị điều hòa của protein kinase A, và phosphodiesterase mở vòng để tạo AMP.'
 };
 molecule.cgmp = {
-name: 'Cyclic GMP (cGMP)', short: 'cGMP', family: 'messenger', region: 'sig', lines: ['GMP vòng', '(cGMP)'],
+name: 'Cyclic GMP (cGMP)', short: 'cGMP', family: 'messenger', region: 'sig', lines: ['Cyclic GMP', '(cGMP)'],
 aliases: ['cyclic gmp', 'cgmp', 'cyclic gmp (cgmp)', 'cyclic guanosine monophosphate', 'cyclic guanosine monophosphate (cgmp)', 'guanosine 3,5-cyclic monophosphate', 'cyclic guanosine 3,5-monophosphate', '3,5-cyclic gmp'],
 note: 'Đối trọng chứa guanine của vòng AMP vòng trong nhóm các chất truyền tin thứ hai.'
 };
@@ -2924,17 +2924,17 @@ aliases: ['epinephrine', 'adrenaline', 'adrenalin', 'epi', 'epinephrine (adrenal
 note: 'Một dẫn xuất amino acid tạo từ tyrosine, được phóng thích vào máu làm hormone đáp ứng stress. Nó gắn vào thụ thể beta-adrenergic, khởi phát tầng thác phân giải glycogen.'
 };
 molecule.tyrosine = {
-name: 'Tyrosin', short: 'Tyr', family: 'aminoacid', region: 'sig',
+name: 'Tyrosine', short: 'Tyr', family: 'aminoacid', region: 'sig',
 aliases: ['tyrosine', 'tyr', 'l-tyrosine', 'l tyrosine'],
 note: 'Một amino acid có vòng phenol. Epinephrine được tổng hợp từ nó, và thụ thể tyrosine kinase gắn một nhóm phosphat lên nhóm hydroxyl vòng của một gốc tyrosine trong protein.'
 };
 molecule.phosphotyrosine = {
-name: 'Photphotyrosin', short: 'pTyr', family: 'aminoacid', region: 'sig', lines: ['Phospho-', 'tyrosine'],
+name: 'Phosphotyrosine', short: 'pTyr', family: 'aminoacid', region: 'sig', lines: ['Phospho-', 'tyrosine'],
 aliases: ['phosphotyrosine', 'ptyr', 'o-phosphotyrosine', 'phospho-tyrosine', 'tyrosine phosphate', 'phosphotyrosine (ptyr)'],
 note: 'Một tyrosine có gắn nhóm phosphat trên nhóm hydroxyl vòng. Trong tế bào, đây là một gốc trên protein được tạo ra khi thụ thể tyrosine kinase chuyển nhóm phosphat của ATP sang nó. Các miền SH2 của những protein truyền tín hiệu khác sẽ gắn vào vị trí này.'
 };
 molecule.ip3 = {
-name: 'Inositol trisphosphate (IP3)', short: 'IP3', family: 'messenger', region: 'sig', lines: ['Inositol', 'triphosphat (IP3)'],
+name: 'Inositol trisphosphate (IP3)', short: 'IP3', family: 'messenger', region: 'sig', lines: ['Inositol', 'trisphosphate (IP3)'],
 aliases: ['ip3', 'inositol trisphosphate', 'inositol 1,4,5-trisphosphate', 'inositol 1,4,5-triphosphate', 'inositol triphosphate', 'ins(1,4,5)p3', 'inositol trisphosphate (ip3)'],
 note: 'Phần đầu tan trong nước của PIP2, mang các nhóm phosphat ở carbon 1, 4 và 5. Đây mới là chất truyền tin thứ hai thực thụ: nó rời khỏi màng, khuếch tán qua bào tương tới lưới nội chất và mở kênh ion tại đó.'
 };
@@ -2946,194 +2946,194 @@ note: 'Một phospholipid ở lớp trong màng sinh chất: gồm vòng inosito
 card('hormone', 'Hormone', 'Hormone', 'messenger', null,
 ['hormone', 'first messenger', 'ligand', 'signaling molecule', 'hormone (first messenger)'],
 'Chất truyền tin đầu tiên: một phân tử được tạo ra ở một bộ phận của cơ thể, mang thông điệp đến các tế bào ở bộ phận khác, nơi nó liên kết với thụ thể.');
-card('gprest', 'Thụ thể nghỉ và protein G', 'Trạng thái nghỉ ngơi', 'sigstate', ['Thụ thể nghỉ', 'và protein G'],
+card('gprest', 'Resting receptor and G protein', 'Resting state', 'sigstate', ['Resting receptor', 'and G protein'],
 ['resting receptor and g protein', 'resting state', 'resting receptor', 'receptor and g protein at rest', 'resting gpcr', 'receptor with gdp-bound g protein'],
 'Trạng thái bắt đầu và kết thúc của chu trình: một thụ thể trống trong màng tế bào với một protein G nằm bên cạnh, trong đó tiểu đơn vị alpha giữ GDP và liên kết với các tiểu đơn vị beta và gamma.');
-card('gpbound', 'thụ thể liên kết hormone', 'Thụ thể liên kết', 'sigstate', ['Liên kết với hormone', 'thụ thể'],
+card('gpbound', 'Hormone-bound receptor', 'Bound receptor', 'sigstate', ['Hormone-bound', 'receptor'],
 ['hormone-bound receptor', 'hormone bound receptor', 'receptor with hormone', 'receptor with hormone bound', 'bound receptor', 'binding of hormone'],
 'Thụ thể với hormone ở vị trí liên kết trên bề mặt ngoài của tế bào, trước khi hình dạng của nó thay đổi.');
-card('gpchg', 'Bộ phận thụ thể có hình dạng thay đổi', 'Thụ thể đã thay đổi', 'sigstate', ['Thụ thể với', 'hình dạng đã thay đổi'],
+card('gpchg', 'Receptor with a changed shape', 'Changed receptor', 'sigstate', ['Receptor with', 'a changed shape'],
 ['receptor with a changed shape', 'receptor with changed shape', 'activated receptor', 'active receptor', 'changed receptor', 'structural change of receptor'],
 'Sau khi hormone liên kết, thụ thể đã thay đổi hình dạng, sao cho mặt bào tương của nó tác động lên protein G.');
-card('gpgtp', 'Protein G liên kết với GTP', 'G-GTP', 'sigstate', ['Protein G', 'với GTP liên kết'],
+card('gpgtp', 'G protein with GTP bound', 'G-GTP', 'sigstate', ['G protein', 'with GTP bound'],
 ['g protein with gtp bound', 'g protein with gtp', 'gtp-bound g protein', 'replacement of gdp by gtp', 'g protein after nucleotide exchange'],
 'Sau khi GTP thay thế GDP trên tiểu đơn vị alpha của protein G, nó vẫn liên kết với các tiểu đơn vị beta và gamma cũng như với thụ thể.');
-card('gpfree', 'G alpha-GTP tự do', 'G alpha-GTP', 'sigstate', ['Miễn phí', 'G alpha-GTP'],
+card('gpfree', 'Free G alpha-GTP', 'G alpha-GTP', 'sigstate', ['Free', 'G alpha-GTP'],
 ['free g alpha-gtp', 'g alpha-gtp', 'galpha-gtp', 'active g alpha', 'g-alpha-gtp', 'g alpha gtp', 'activation of an enzyme'],
 'Tiểu đơn vị alpha liên kết với GTP, tách biệt với các tiểu đơn vị beta và gamma. Đây là dạng hoạt động: nó kích hoạt một loại enzyme như adenylate cyclase.');
 card('gpgdp', 'G alpha-GDP', 'G alpha-GDP', 'sigstate', null,
 ['g alpha-gdp', 'galpha-gdp', 'inactive g alpha', 'g-alpha-gdp', 'g alpha gdp', 'gtpase action'],
 'Sau khi thực hiện hoạt động GTPase của chính nó, tiểu đơn vị alpha đã chuyển hóa GTP thành GDP. Nó tách khỏi mục tiêu của mình và sẵn sàng tái hợp với các tiểu đơn vị beta và gamma.');
-card('pkaoff', 'PKA không hoạt động (R2C2)', 'PKA R2C2', 'sigstate', ['PKA không hoạt động', '(R2C2)'],
+card('pkaoff', 'Inactive PKA (R2C2)', 'PKA R2C2', 'sigstate', ['Inactive PKA', '(R2C2)'],
 ['inactive pka', 'pka r2c2', 'r2c2', 'inactive protein kinase a', 'inactive pka (r2c2)', 'pka (inactive)'],
 'Trạng thái nghỉ: hai tiểu đơn vị điều hòa (R) và hai tiểu đơn vị xúc tác (C) liên kết với nhau, do đó các tiểu đơn vị xúc tác không thể hoạt động.');
-card('pkaon', 'Các tiểu đơn vị xúc tác tự do của PKA', 'C miễn phí', 'sigstate', ['Xúc tác tự do', 'các tiểu đơn vị của PKA'],
+card('pkaon', 'Free catalytic subunits of PKA', 'Free C', 'sigstate', ['Free catalytic', 'subunits of PKA'],
 ['free catalytic subunits of pka', 'free catalytic subunits', 'free c subunits', 'catalytic subunits of pka', 'active catalytic subunits', 'active pka'],
 'Hai tiểu đơn vị xúc tác (C) của protein kinase A, sau khi bốn phân tử cAMP liên kết với các tiểu đơn vị điều hòa và giải phóng chúng, sẽ gắn nhóm phosphate của ATP vào các gốc serine và threonine của các protein khác.');
-card('serprot', 'Protein đích có chứa serine hoặc threonine.', 'Mục tiêu', 'sigstate', ['Protein mục tiêu', '(Ser hoặc Thr)'],
+card('serprot', 'Target protein with a serine or threonine', 'Target', 'sigstate', ['Target protein', '(Ser or Thr)'],
 ['target protein', 'target protein with a serine or threonine', 'serine/threonine protein', 'ser/thr protein', 'unphosphorylated protein', 'dephosphorylated protein'],
 'Một loại protein có nhóm hydroxyl serine hoặc threonine để kinase có thể phosphoryl hóa, ở dạng không có nhóm phosphate.');
-card('phosprot', 'Phosphoprotein', 'Protein P', 'sigstate', null,
+card('phosprot', 'Phosphoprotein', 'P-protein', 'sigstate', null,
 ['phosphoprotein', 'phosphorylated protein', 'phospho-protein', 'phosphorylated target protein'],
 'Một loại protein có nhóm phosphate gắn vào serine hoặc threonine, được gắn vào bởi một protein kinase. Hoạt tính của nó bị thay đổi bởi quá trình phosphoryl hóa.');
-card('baact', 'Thụ thể hoạt động với Gs liên kết', 'Thụ thể + Gs', 'sigstate', ['Thụ thể hoạt động', 'với Gs liên kết'],
+card('baact', 'Active receptor with Gs bound', 'Receptor + Gs', 'sigstate', ['Active receptor', 'with Gs bound'],
 ['active receptor with gs bound', 'hormone stimulation', 'activated beta-adrenergic receptor', 'receptor with epinephrine bound', 'active receptor and gs'],
 'Thụ thể beta-adrenergic liên kết với epinephrine, có hình dạng tác động lên protein G kích thích (Gs) của nó.');
 card('bagtp', 'Gs alpha-GTP', 'Gs alpha-GTP', 'sigstate', null,
 ['gs alpha-gtp', 'gs alpha gtp', 'gs-alpha-gtp', 'active gs alpha', 'gs alpha with gtp', 'gdp to gtp on g alpha'],
 'Tiểu đơn vị alpha của protein G kích thích với GTP thay thế cho GDP: dạng hoạt động kích thích adenylate cyclase.');
-card('gsa', 'glycogen synthase hoạt động', 'GS hoạt động', 'sigstate', ['Glycogen hoạt động', 'tổng hợp'],
+card('gsa', 'Active glycogen synthase', 'GS active', 'sigstate', ['Active glycogen', 'synthase'],
 ['active glycogen synthase', 'glycogen synthase a', 'active form of glycogen synthase', 'dephosphorylated glycogen synthase'],
 'Glycogen synthase không có nhóm phosphate, dạng hoạt động bổ sung các đơn vị glucose vào glycogen.');
-card('gsi', 'Glycogen synthase-P không hoạt động', 'GS-P không hoạt động', 'sigstate', ['Glycogen không hoạt động', 'synthase-P'],
+card('gsi', 'Inactive glycogen synthase-P', 'GS-P inactive', 'sigstate', ['Inactive glycogen', 'synthase-P'],
 ['inactive glycogen synthase-p', 'glycogen synthase-p', 'inactive glycogen synthase', 'glycogen synthase b', 'phosphorylated glycogen synthase', 'inactive form of glycogen synthase'],
 'Glycogen synthase với nhóm phosphate được gắn vào bởi PKA, ở dạng không hoạt động: bước 5a tắt quá trình tổng hợp glycogen trong khi glycogen đang bị phân giải.');
-card('phkoff', 'phosphorylase kinase không hoạt động', 'PhK không hoạt động', 'sigstate', ['Phosphorylase không hoạt động', 'kinase'],
+card('phkoff', 'Inactive phosphorylase kinase', 'PhK inactive', 'sigstate', ['Inactive phosphorylase', 'kinase'],
 ['inactive phosphorylase kinase', 'inactive form of phosphorylase kinase', 'dephosphorylated phosphorylase kinase'],
 'Phosphorylase kinase không có nhóm phosphate, dạng không hoạt động mà PKA kích hoạt.');
-card('phkon', 'Kinase phosphorylase hoạt động-P', 'PhK-P hoạt động', 'sigstate', ['Phosphorylase hoạt động', 'kinase-P'],
+card('phkon', 'Active phosphorylase kinase-P', 'PhK-P active', 'sigstate', ['Active phosphorylase', 'kinase-P'],
 ['active phosphorylase kinase-p', 'phosphorylase kinase-p', 'active phosphorylase kinase', 'active form of phosphorylase kinase', 'phosphorylated phosphorylase kinase'],
 'Phosphorylase kinase với nhóm phosphate được gắn vào bởi PKA, dạng hoạt động có chức năng phosphoryl hóa glycogen phosphorylase.');
-card('gpb', 'Glycogen phosphorylase b hoạt động kém hơn', 'Mẫu GP b', 'sigstate', ['Glycogen hoạt động ít hơn', 'phosphorylase b'],
+card('gpb', 'Less active glycogen phosphorylase b', 'GP b form', 'sigstate', ['Less active glycogen', 'phosphorylase b'],
 ['less active glycogen phosphorylase b', 'gp b form', 'gp-b', 'b form of glycogen phosphorylase', 'unphosphorylated glycogen phosphorylase'],
 'Dạng chưa được phosphoryl hóa của glycogen phosphorylase là dạng có hoạt tính rất thấp: quá trình phosphoryl hóa sẽ kích hoạt enzyme.');
-card('gpa', 'Glycogen phosphorylase hoạt động được phosphoryl hóa a', 'Mẫu GP a-P', 'sigstate', ['được phosphoryl hóa hoạt động', 'glycogen phosphorylase a'],
+card('gpa', 'Active phosphorylated glycogen phosphorylase a', 'GP a-P form', 'sigstate', ['Active phosphorylated', 'glycogen phosphorylase a'],
 ['active phosphorylated glycogen phosphorylase a', 'gp a-p form', 'gp-a', 'p-gp-a', 'a form of glycogen phosphorylase', 'active glycogen phosphorylase', 'phosphorylated glycogen phosphorylase'],
 'Đây là dạng hoạt động, đã được phosphoryl hóa của glycogen phosphorylase, có chức năng tách glucose 1-phosphate ra khỏi chuỗi glycogen.');
-card('plgact', 'Protein G hoạt động', 'Protein G hoạt động', 'sigstate', ['Tích cực', 'Protein G'],
+card('plgact', 'Active G protein', 'Active G protein', 'sigstate', ['Active', 'G protein'],
 ['active g protein', 'activated g protein', 'g alpha-gtp (active)', 'active gq protein'],
 'Protein G sau thụ thể liên kết với hormone đã khiến nó chuyển đổi GDP thành GTP: dạng hoạt động kích hoạt phospholipase C.');
-card('plcoff', 'Phospholipase C không hoạt động', 'PLC tắt', 'sigstate', ['Không hoạt động', 'phospholipase C'],
+card('plcoff', 'Inactive phospholipase C', 'PLC off', 'sigstate', ['Inactive', 'phospholipase C'],
 ['inactive phospholipase c', 'phospholipase c (inactive)', 'plc (inactive)', 'resting phospholipase c'],
 'Dạng không hoạt động, không có protein G liên kết; nó nằm sát bề mặt bên trong của màng tế bào.');
-card('plcon', 'Phospholipase C hoạt động', 'PLC trên', 'sigstate', ['Tích cực', 'phospholipase C'],
+card('plcon', 'Active phospholipase C', 'PLC on', 'sigstate', ['Active', 'phospholipase C'],
 ['active phospholipase c', 'phospholipase c (active)', 'plc (active)', 'activated phospholipase c', 'g protein-activated phospholipase c'],
 'Dạng hoạt động, với protein G hoạt động liên kết, có khả năng thủy phân PIP2.');
-card('caer', 'Ca2+ trong khoang lưới nội chất', 'Ca2+ (ER)', 'sigstate', ['Ca2+ trong', 'lòng ER'],
+card('caer', 'Ca2+ in the ER lumen', 'Ca2+ (ER)', 'sigstate', ['Ca2+ in the', 'ER lumen'],
 ['ca2+ in the er lumen', 'ca2+ (er)', 'calcium in the er', 'calcium in the endoplasmic reticulum', 'er calcium', 'ca++ in the er lumen'],
 'Các ion canxi được lưu trữ bên trong lưới nội chất, với nồng độ cao hơn nhiều so với trong tế bào chất.');
-card('cacyt', 'Ca2+ trong bào tương', 'Ca2+', 'sigstate', ['Ca2+ trong', 'dịch bào tương'],
+card('cacyt', 'Ca2+ in the cytosol', 'Ca2+', 'sigstate', ['Ca2+ in the', 'cytosol'],
 ['ca2+ in the cytosol', 'ca2+', 'ca++', 'calcium', 'cytosolic calcium', 'calcium ion', 'calcium ions', 'ca2+ (cytosol)', 'ca2+ released from the er'],
 'Các ion canxi được giải phóng vào bào tương: chúng đóng vai trò như một chất truyền tin thứ cấp, liên kết với calmodulin.');
-card('calmcard', 'Calmodulin (không liên kết)', 'CaM miễn phí', 'sigstate', ['Calmodulin', '(không ràng buộc)'],
+card('calmcard', 'Calmodulin (unbound)', 'CaM free', 'sigstate', ['Calmodulin', '(unbound)'],
 ['calmodulin (unbound)', 'unbound calmodulin', 'calmodulin without calcium', 'calcium-free calmodulin'],
 'Một loại protein nhỏ liên kết canxi trong bào tương, ở đây không có canxi nào liên kết.');
-card('camca', 'phức hợp Ca2+-calmodulin', 'Ca-CaM', 'sigstate', ['Ca2+-calmodulin', 'tổ hợp'],
+card('camca', 'Ca2+-calmodulin complex', 'Ca-CaM', 'sigstate', ['Ca2+-calmodulin', 'complex'],
 ['ca2+-calmodulin complex', 'calcium-calmodulin complex', 'ca2+-calmodulin', 'calcium-calmodulin', 'ca-calmodulin', 'ca2+/calmodulin', 'calmodulin with calcium'],
 'Đây là dạng hoạt động của calmodulin, với Ca2+ liên kết với nó. Ở dạng này, nó kích hoạt một protein kinase trong bào tương.');
-card('ktarget', 'Enzyme mục tiêu', 'Enzyme mục tiêu', 'sigstate', null,
+card('ktarget', 'Target enzyme', 'Target enzyme', 'sigstate', null,
 ['target enzyme', 'target enzyme (unphosphorylated)', 'enzyme to be phosphorylated', 'unphosphorylated target enzyme'],
 'Một loại enzyme mà kinase canxi-calmodulin sẽ phosphoryl hóa, ở dạng không có nhóm phosphate.');
-card('ktargetp', 'Enzyme mục tiêu được phosphoryl hóa', 'Target-P', 'sigstate', ['Photphoryl hóa', 'enzyme mục tiêu'],
+card('ktargetp', 'Phosphorylated target enzyme', 'Target-P', 'sigstate', ['Phosphorylated', 'target enzyme'],
 ['phosphorylated target enzyme', 'target enzyme-p', 'phosphoprotein (target enzyme)', 'target enzyme (phosphorylated)'],
 'Enzyme mục tiêu có nhóm phosphate gắn vào, làm thay đổi hoạt tính của nó.');
-card('pkcoff', 'protein kinase C không hoạt động', 'PKC tắt', 'sigstate', ['Không hoạt động', 'protein kinase C'],
+card('pkcoff', 'Inactive protein kinase C', 'PKC off', 'sigstate', ['Inactive', 'protein kinase C'],
 ['inactive protein kinase c', 'protein kinase c (inactive)', 'pkc (inactive)', 'resting protein kinase c'],
 'Dạng không hoạt động, ở trạng thái nghỉ ngơi khi không có diacylglycerol liên kết.');
-card('pkcon', 'Protein kinase C hoạt động', 'PKC trên', 'sigstate', ['Tích cực', 'protein kinase C'],
+card('pkcon', 'Active protein kinase C', 'PKC on', 'sigstate', ['Active', 'protein kinase C'],
 ['active protein kinase c', 'protein kinase c (active)', 'pkc (active)', 'diacylglycerol-activated protein kinase c', 'activated protein kinase c'],
 'Dạng hoạt động, với diacylglycerol liên kết, có chức năng phosphoryl hóa các protein kênh của màng tế bào.');
-card('cachan', 'Kênh Ca2+', 'Kênh Ca2+', 'sigstate', ['Kênh Ca2+', '(không được phosphoryl hóa)'],
+card('cachan', 'Ca2+ channel', 'Ca2+ channel', 'sigstate', ['Ca2+ channel', '(unphosphorylated)'],
 ['ca2+ channel', 'calcium channel', 'ca2+ channel (unphosphorylated)', 'plasma membrane calcium channel', 'ca++ channel'],
 'Một loại protein kênh của màng tế bào chất kiểm soát dòng chảy của Ca2+ vào và ra khỏi tế bào, trước khi protein kinase C tác động lên nó.');
-card('cachanp', 'Kênh Ca2+ được phosphoryl hóa', 'Kênh Ca2+-P', 'sigstate', ['Photphoryl hóa', 'Kênh Ca2+'],
+card('cachanp', 'Phosphorylated Ca2+ channel', 'Ca2+ channel-P', 'sigstate', ['Phosphorylated', 'Ca2+ channel'],
 ['phosphorylated ca2+ channel', 'ca2+ channel-p', 'phosphorylated calcium channel', 'ca2+ channel (phosphorylated)'],
 'Kênh canxi với nhóm phosphat từ protein kinase C, có chức năng điều chỉnh lượng Ca2+ đi qua màng tế bào.');
-card('rtkmono', 'Monomer RTK', 'Monomer RTK', 'sigstate', ['Monomer RTK', '(không hoạt động)'],
+card('rtkmono', 'RTK monomer', 'RTK monomer', 'sigstate', ['RTK monomer', '(inactive)'],
 ['rtk monomer', 'rtk monomer (inactive)', 'inactive rtk monomer', 'receptor monomer', 'receptor tyrosine kinase monomer', 'rtk monomers', 'rtk monomers (inactive)', 'inactive rtk monomers', 'receptor monomers', 'receptor tyrosine kinase monomers', 'two rtk monomers'],
 'Một chuỗi tyrosine kinase thụ thể nằm tách biệt với chuỗi còn lại trong màng tế bào, với một vị trí liên kết phối tử ngoại bào và một miền kinase không hoạt động. Hai monome nằm cạnh nhau; mỗi chuỗi có một phối tử, đó là cách trò chơi này tính điểm.');
-card('rtkbound', 'RTK liên kết phối tử', 'RTK + phối tử', 'sigstate', ['Liên kết phối tử', 'RTK'],
+card('rtkbound', 'Ligand-bound RTK', 'RTK + ligand', 'sigstate', ['Ligand-bound', 'RTK'],
 ['ligand-bound rtk', 'rtk with ligand', 'ligand bound rtk', 'rtk with hormone', 'hormone-bound rtk', 'binding of hormone to rtk'],
 'Một chuỗi tyrosine kinase thụ thể với phối tử liên kết, nhưng chưa được nối với chuỗi thứ hai.');
 card('rtkdimer', 'RTK dimer', 'RTK dimer', 'sigstate', null,
 ['rtk dimer', 'rtk dimer (kinase active)', 'receptor dimer', 'dimerized rtk', 'receptor dimerization', 'dimer of rtk', 'active rtk dimer'],
 'Hai chuỗi liên kết phối tử được nối với nhau trong màng tế bào. Sự dimer hóa đưa hai miền kinase lại gần nhau để mỗi miền có thể phosphoryl hóa miền kia; dimer được phosphoryl hóa chính là tyrosine kinase hoạt động.');
-card('sh2prot', 'Protein miền SH2', 'Protein SH2', 'sigstate', ['Miền SH2', 'protein'],
+card('sh2prot', 'SH2-domain proteins', 'SH2 proteins', 'sigstate', ['SH2-domain', 'proteins'],
 ['sh2-domain proteins', 'sh2 domain proteins', 'sh2 proteins', 'proteins with sh2 domains', 'sh2-containing proteins'],
 'Các protein truyền tín hiệu mang miền SH2, một vùng nhận biết phosphotyrosine.');
-card('sigcomplex', 'Phức hợp tín hiệu', 'Phức hợp tín hiệu', 'sigstate', ['Tín hiệu', 'tổ hợp'],
+card('sigcomplex', 'Signaling complex', 'Signaling complex', 'sigstate', ['Signaling', 'complex'],
 ['signaling complex', 'assembly of signaling complex', 'rtk signaling complex', 'complex of sh2 proteins', 'assembled signaling complex'],
 'Nhóm các protein có miền SH2 được giữ lại với nhau trên các đuôi được phosphoryl hóa của thụ thể. Chính nhóm này truyền tín hiệu.');
-card('rtkmsg', 'Thông điệp đã được chuyển đến ô', 'Tin nhắn đã được gửi vào', 'sigstate', ['Thông báo đã được gửi', 'lên tế bào'],
+card('rtkmsg', 'Message passed on to the cell', 'Message sent on', 'sigstate', ['Message passed', 'on to the cell'],
 ['message passed on to the cell', 'message to the cell', 'phosphorylated target proteins', 'communicate message to cell', 'communication of the message', 'cell response to the message'],
 'Kết thúc chu trình: phức hợp tín hiệu truyền thông điệp đến tế bào, thường bằng cách phosphoryl hóa các protein khác.');
-card('irrest', 'Dimer thụ thể insulin ở trạng thái nghỉ', 'IR khi nghỉ ngơi', 'sigstate', ['Insulin lúc nghỉ ngơi', 'dimer thụ thể'],
+card('irrest', 'Resting insulin receptor dimer', 'Resting IR', 'sigstate', ['Resting insulin', 'receptor dimer'],
 ['resting insulin receptor dimer', 'resting insulin receptor', 'insulin receptor dimer', 'insulin receptor (resting)', 'unbound insulin receptor'],
 'Thụ thể insulin khi nằm trong màng tế bào mà không có insulin: luôn ở dạng dimer, với hai miền kinase không hoạt động.');
-card('irbound', 'thụ thể gắn insulin', 'IR liên kết', 'sigstate', ['Liên kết với insulin', 'thụ thể'],
+card('irbound', 'Insulin-bound receptor', 'Bound IR', 'sigstate', ['Insulin-bound', 'receptor'],
 ['insulin-bound receptor', 'insulin bound receptor', 'insulin receptor with insulin', 'insulin-bound insulin receptor', 'ligand-bound insulin receptor'],
 'Dimer thụ thể insulin với insulin liên kết, trước khi các miền kinase của nó phosphoryl hóa các đuôi.');
-card('irp', 'thụ thể tự phosphoryl hóa', 'IR-P', 'sigstate', ['Tự phosphoryl hóa', 'thụ thể'],
+card('irp', 'Autophosphorylated receptor', 'IR-P', 'sigstate', ['Autophosphorylated', 'receptor'],
 ['autophosphorylated receptor', 'autophosphorylated insulin receptor', 'phosphorylated insulin receptor', 'tyrosine kinase activation', 'insulin receptor with phosphorylated tails', 'insulin receptor-p'],
 'Thụ thể insulin với các phosphotyrosine trên đuôi sau khi hai miền kinase của nó đã phosphoryl hóa lẫn nhau. Lúc này nó là một tyrosine kinase hoạt động.');
-card('irsoff', 'IRS-1 (không hoạt động)', 'IRS-1 giảm', 'sigstate', ['IRS-1', '(không hoạt động)'],
+card('irsoff', 'IRS-1 (inactive)', 'IRS-1 off', 'sigstate', ['IRS-1', '(inactive)'],
 ['irs-1 (inactive)', 'inactive irs-1', 'irs1 (inactive)', 'insulin receptor substrate (inactive)'],
 'Dạng không hoạt động, tồn tại tự do trong bào tương trước khi gắn vào thụ thể đã được phosphoryl hóa.');
-card('irson', 'IRS-1 (đang hoạt động)', 'IRS-1 đang hoạt động', 'sigstate', ['IRS-1', '(tích cực)'],
+card('irson', 'IRS-1 (active)', 'IRS-1 active', 'sigstate', ['IRS-1', '(active)'],
 ['irs-1 (active)', 'active irs-1', 'activated irs-1', 'irs-1 activation', 'irs1 (active)', 'irs-1 phosphorylated'],
 'Dạng hoạt động, gắn vào thụ thể và được phosphoryl hóa, cho phép nó kích hoạt PI3 kinase và các con đường truyền tín hiệu khác.');
-card('pi3koff', 'PI3 kinase (không hoạt động)', 'PI3K tắt', 'sigstate', ['PI3 kinase', '(không hoạt động)'],
+card('pi3koff', 'PI3 kinase (inactive)', 'PI3K off', 'sigstate', ['PI3 kinase', '(inactive)'],
 ['pi3 kinase (inactive)', 'inactive pi3 kinase', 'pi3k (inactive)', 'pi3-kinase (inactive)'],
 'Dạng không hoạt động, tồn tại tự do trong bào tương cho đến khi IRS-1 tuyển dụng và kích hoạt nó.');
-card('pi3kon', 'PI3 kinase (hoạt động)', 'PI3K hoạt động', 'sigstate', ['PI3 kinase', '(tích cực)'],
+card('pi3kon', 'PI3 kinase (active)', 'PI3K active', 'sigstate', ['PI3 kinase', '(active)'],
 ['pi3 kinase (active)', 'active pi3 kinase', 'pi3k (active)', 'pi3 kinase activation', 'activated pi3 kinase'],
 'Dạng hoạt động, liên kết với IRS-1 hoạt động tại màng tế bào, nơi nó có thể tiếp cận chất nền lipid của mình.');
 card('pip3', 'PIP3 (phosphatidylinositol 3,4,5-trisphosphate)', 'PIP3', 'siglipid', ['PIP3', '(PI 3,4,5-trisphosphate)'],
 ['pip3', 'phosphatidylinositol 3,4,5-trisphosphate', 'phosphatidylinositol trisphosphate', 'pi 3,4,5-trisphosphate', 'ptdins(3,4,5)p3', 'pip3 formation'],
 'Lipid có nhóm phosphate thứ ba trên carbon 3 của vòng inositol, được tạo ra từ PIP2 bởi PI3 kinase. Nó tồn tại trong màng tế bào và thu hút PDK1 và Akt đến đó.');
-card('pdk1off', 'PDK1 (không hoạt động)', 'PDK1 tắt', 'sigstate', ['PDK1', '(không hoạt động)'],
+card('pdk1off', 'PDK1 (inactive)', 'PDK1 off', 'sigstate', ['PDK1', '(inactive)'],
 ['pdk1 (inactive)', 'inactive pdk1', 'pdk-1 (inactive)'],
 'Dạng chưa được đưa đến màng tế bào. Trong tế bào, PIP3 chủ yếu đưa PDK1 đến gần Akt.');
-card('pdk1on', 'PDK1 (hoạt động)', 'PDK1 hoạt động', 'sigstate', ['PDK1', '(tích cực)'],
+card('pdk1on', 'PDK1 (active)', 'PDK1 active', 'sigstate', ['PDK1', '(active)'],
 ['pdk1 (active)', 'active pdk1', 'pdk1 activation', 'activated pdk1'],
 'Dạng hoạt động, liên kết với PIP3 tại màng tế bào và hoạt động như một kinase.');
-card('aktoff', 'Kinase Akt (không hoạt động)', 'Akt tắt', 'sigstate', ['kinase Akt', '(không hoạt động)'],
+card('aktoff', 'Akt kinase (inactive)', 'Akt off', 'sigstate', ['Akt kinase', '(inactive)'],
 ['akt kinase (inactive)', 'inactive akt', 'akt (inactive)', 'inactive akt kinase', 'protein kinase b (inactive)'],
 'Dạng không hoạt động, tồn tại tự do trong bào tương cho đến khi PIP3 và PDK1 tác động lên nó.');
-card('akton', 'Kinase Akt (hoạt động)', 'Akt hoạt động', 'sigstate', ['kinase Akt', '(tích cực)'],
+card('akton', 'Akt kinase (active)', 'Akt active', 'sigstate', ['Akt kinase', '(active)'],
 ['akt kinase (active)', 'active akt', 'akt kinase activation', 'akt (active)', 'activated akt', 'active akt kinase'],
 'Dạng hoạt động được phosphoryl hóa bởi PDK1 tại màng tế bào. Nó kích thích sự di chuyển của GLUT4 đến màng huyết tương.');
-card('glut4ves', 'GLUT4 trong túi vận chuyển', 'GLUT4 (bên trong)', 'sigstate', ['GLUT4', 'trong túi'],
+card('glut4ves', 'GLUT4 in vesicles', 'GLUT4 (inside)', 'sigstate', ['GLUT4', 'in vesicles'],
 ['glut4 in vesicles', 'glut4 (inside)', 'glut4 in the cytoplasm', 'glut4 in cytoplasmic vesicles', 'intracellular glut4', 'glut4 in the cytosol'],
 'Chất vận chuyển glucose GLUT4 được lưu trữ trong các túi nhỏ bên trong tế bào, nơi nó không thể hấp thụ glucose.');
-card('glut4pm', 'GLUT4 trong màng tế bào', 'GLUT4 (màng)', 'sigstate', ['GLUT4 trong', 'màng huyết tương'],
+card('glut4pm', 'GLUT4 in the plasma membrane', 'GLUT4 (membrane)', 'sigstate', ['GLUT4 in the', 'plasma membrane'],
 ['glut4 in the plasma membrane', 'glut4 (membrane)', 'glut4 at the cell surface', 'plasma membrane glut4', 'glut4 moved to the membrane'],
 'GLUT4 sau khi các túi chứa của nó đã hợp nhất với màng tế bào, sẵn sàng vận chuyển glucose vào bên trong tế bào.');
-card('glcout', 'lượng đường trong máu', 'lượng đường trong máu', 'sigstate', ['Glucose', 'bên ngoài tế bào'],
+card('glcout', 'Blood glucose', 'Blood glucose', 'sigstate', ['Glucose', 'outside the cell'],
 ['blood glucose', 'glucose outside the cell', 'extracellular glucose', 'glucose in the blood', 'blood glucose levels'],
 'Glucose trong máu bên ngoài tế bào. Nồng độ glucose này được insulin làm giảm xuống.');
-card('glcin', 'Glucose bên trong tế bào', 'Glucose (trong)', 'sigstate', ['Glucose', 'bên trong tế bào'],
+card('glcin', 'Glucose inside the cell', 'Glucose (in)', 'sigstate', ['Glucose', 'inside the cell'],
 ['glucose inside the cell', 'intracellular glucose', 'glucose taken up by the cell', 'glucose uptake', 'cells take up glucose'],
 'Glucose đi qua màng tế bào nhờ GLUT4, làm giảm nồng độ glucose trong máu.');
-card('ppoff', 'Phosphoprotein phosphatase (không hoạt động)', 'PP1 tắt', 'sigstate', ['Phosphoprotein', 'phosphatase (không hoạt động)'],
+card('ppoff', 'Phosphoprotein phosphatase (inactive)', 'PP1 off', 'sigstate', ['Phosphoprotein', 'phosphatase (inactive)'],
 ['phosphoprotein phosphatase (inactive)', 'inactive phosphoprotein phosphatase', 'protein phosphatase (inactive)', 'pp1 (inactive)'],
 'Dạng không hoạt động, tồn tại trước khi tín hiệu insulin kích hoạt nó.');
-card('ppon', 'Phosphoprotein phosphatase (hoạt động)', 'PP1 trên', 'sigstate', ['Phosphoprotein', 'phosphatase (hoạt động)'],
+card('ppon', 'Phosphoprotein phosphatase (active)', 'PP1 on', 'sigstate', ['Phosphoprotein', 'phosphatase (active)'],
 ['phosphoprotein phosphatase (active)', 'phosphoprotein phosphatase activated', 'active phosphoprotein phosphatase', 'protein phosphatase (active)', 'pp1 (active)'],
 'Đây là dạng mà tín hiệu insulin được kích hoạt. Nó loại bỏ các nhóm phosphate, làm cho phosphorylase kinase và glycogen phosphorylase trở nên không hoạt động và glycogen synthase hoạt động, do đó glycogen được tạo ra.');
 enzyme.gpcrp = {
-name: 'thụ thể liên kết protein G (GPCR)', short: 'GPCR', family: 'receptor', region: 'sig', lines: ['protein liên kết G', 'thụ thể (GPCR)'],
+name: 'G protein-coupled receptor (GPCR)', short: 'GPCR', family: 'receptor', region: 'sig', lines: ['G protein-coupled', 'receptor (GPCR)'],
 aliases: ['gpcr', 'g protein-coupled receptor', 'g-protein coupled receptor', 'g protein coupled receptor', 'seven transmembrane receptor', 'heptahelical receptor', 'g protein-coupled receptor (gpcr)'],
 note: 'Một protein thụ thể trên màng sinh chất có bảy vòng xoắn xuyên màng. Gần 800 gen ở người mã hóa loại thụ thể này. Sự gắn kết của hormone làm thay đổi cấu hình phía bào tương của nó, từ đó tác động lên một protein G.'
 };
 enzyme.gprot = {
-name: 'Protein G (dị tam phân)', short: 'Protein G', family: 'gprotein', region: 'sig', lines: ['Protein G', '(heterotrimer)'],
+name: 'G protein (heterotrimer)', short: 'G protein', family: 'gprotein', region: 'sig', lines: ['G protein', '(heterotrimer)'],
 aliases: ['g protein', 'g-protein', 'heterotrimeric g protein', 'g protein (heterotrimer)', 'guanine nucleotide-binding protein', 'gtp-binding protein', 'trimeric g protein'],
 note: 'Một protein gồm ba tiểu đơn vị khác nhau — alpha, beta và gamma — được giữ cạnh thụ thể ở mặt trong màng. Tiểu đơn vị alpha gắn GDP khi nghỉ và gắn GTP khi hoạt động, khiến toàn bộ protein đóng vai trò một công tắc phân tử.'
 };
 enzyme.galpha = {
-name: 'Tiểu đơn vị alpha của protein G (G alpha)', short: 'G alpha', family: 'gprotein', region: 'sig', lines: ['protein G alpha', 'tiểu đơn vị (G alpha)'],
+name: 'G protein alpha subunit (G alpha)', short: 'G alpha', family: 'gprotein', region: 'sig', lines: ['G protein alpha', 'subunit (G alpha)'],
 acceptAlso: ['gsalpha', 'gialpha'],
 aliases: ['g alpha', 'galpha', 'g protein alpha subunit', 'g-alpha', 'g alpha subunit', 'alpha subunit of the g protein', 'g protein alpha subunit (g alpha)'],
 note: 'Tiểu đơn vị của protein G chuyên gắn GDP hoặc GTP. Khi gắn GTP, nó tách khỏi tiểu đơn vị beta và gamma để bật một enzyme, còn hoạt tính GTPase nội tại của chính nó từ từ chuyển GTP thành GDP để tự tắt trở lại.'
 };
 enzyme.gbg = {
-name: 'Các tiểu đơn vị beta-gamma của protein G (G beta-gamma)', short: 'G beta-gamma', family: 'gprotein', region: 'sig', lines: ['G beta-gamma', 'subunits'],
+name: 'G protein beta-gamma subunits (G beta-gamma)', short: 'G beta-gamma', family: 'gprotein', region: 'sig', lines: ['G beta-gamma', 'subunits'],
 aliases: ['g beta-gamma', 'g beta gamma', 'gbetagamma', 'g protein beta-gamma subunits', 'beta-gamma subunits', 'beta gamma complex', 'g beta-gamma subunits'],
 note: 'Các tiểu đơn vị beta và gamma của protein G, luôn đi cùng nhau. Chúng giữ tiểu đơn vị alpha khi nó mang GDP, và tiểu đơn vị alpha-GDP tái hợp với chúng ở cuối chu trình.'
 };
 enzyme.badr = {
-name: 'thụ thể beta-adrenergic', short: 'beta-AR', family: 'receptor', region: 'sig', lines: ['thụ thể beta-adrenergic', 'receptor'],
+name: 'Beta-adrenergic receptor', short: 'beta-AR', family: 'receptor', region: 'sig', lines: ['Beta-adrenergic', 'receptor'],
 aliases: ['beta-adrenergic receptor', 'beta adrenergic receptor', 'b-adrenergic receptor', 'beta receptor', 'beta-receptor', 'beta-ar', 'beta-adrenergic receptor (beta-ar)', 'stimulatory beta-receptor', 'stimulatory beta receptor'],
 note: 'Thụ thể GPCR gắn epinephrine với bảy vòng xoắn xuyên màng được đánh số. Protein G kích thích (Gs) của nó bật hoạt động của adenylate cyclase.'
 };
@@ -3163,7 +3163,7 @@ aliases: ['phospholipase c', 'plc', 'phosphoinositide phospholipase c', 'pi-plc'
 note: 'Enzyme được protein G bật lên để thủy phân PIP2 thành IP3 và diacylglycerol.'
 };
 enzyme.ip3r = {
-name: 'Thụ thể IP3 (kênh canxi ER)', short: 'thụ thể IP3', family: 'channel', region: 'sig', lines: ['thụ thể IP3', '(Kênh Ca2+ của lưới nội chất)'],
+name: 'IP3 receptor (ER calcium channel)', short: 'IP3 receptor', family: 'channel', region: 'sig', lines: ['IP3 receptor', '(ER Ca2+ channel)'],
 aliases: ['ip3 receptor', 'ip3r', 'inositol trisphosphate receptor', 'ip3-gated calcium channel', 'er calcium channel', 'ip3 receptor channel', 'calcium channel of the endoplasmic reticulum', 'ip3 receptor (er ca2+ channel)'],
 note: 'Một kênh trên màng lưới nội chất mở ra khi IP3 gắn vào, cho phép Ca²⁺ chảy từ lòng lưới nội chất ra bào tương.'
 };
@@ -3173,7 +3173,7 @@ aliases: ['calmodulin', 'cam', 'calcium-binding protein', 'calmodulin (cam)'],
 note: 'Một protein nhỏ gắn calci trong bào tương. Các ion Ca²⁺ gắn vào nó, và phức hợp Ca²⁺-calmodulin sau đó hoạt hóa một protein kinase bào tương.'
 };
 enzyme.camk = {
-name: 'kinase Ca2+-calmodulin', short: 'kinase CaM', ec: '2.7.11.17', family: 'kinase', region: 'sig',
+name: 'Ca2+-calmodulin kinase', short: 'CaM kinase', ec: '2.7.11.17', family: 'kinase', region: 'sig',
 aliases: ['cam kinase', 'camk', 'ca2+-calmodulin kinase', 'ca2+-calmodulin-dependent protein kinase', 'ca2+/calmodulin-dependent protein kinase', 'calmodulin-dependent protein kinase', 'calcium-calmodulin dependent protein kinase', 'camkii', 'cam kinase ii'],
 note: 'Kinase bào tương được phức hợp Ca²⁺-calmodulin hoạt hóa. Nó phosphoryl hóa một enzyme đích.'
 };
@@ -3183,22 +3183,22 @@ aliases: ['protein kinase c', 'pkc', 'protein kinase c (pkc)', 'ca2+-dependent p
 note: 'Một kinase gắn màng được diacylglycerol hoạt hóa. Nó phosphoryl hóa các protein kênh kiểm soát dòng Ca²⁺ đi vào và đi ra khỏi tế bào.'
 };
 enzyme.rtkp = {
-name: 'Thụ thể tyrosine kinase (RTK)', short: 'RTK', ec: '2.7.10.1', family: 'receptor', region: 'sig', lines: ['Tyrosine thụ thể', 'kinase (RTK)'],
+name: 'Receptor tyrosine kinase (RTK)', short: 'RTK', ec: '2.7.10.1', family: 'receptor', region: 'sig', lines: ['Receptor tyrosine', 'kinase (RTK)'],
 aliases: ['rtk', 'receptor tyrosine kinase', 'receptor tyrosine kinases', 'tyrosine kinase receptor', 'rtk (receptor tyrosine kinase)'],
 note: 'Một thụ thể màng có miền bào tương là tyrosine kinase. Sự gắn phối tử kéo hai thụ thể lại gần nhau, và mỗi thụ thể phosphoryl hóa các gốc tyrosine trên đuôi của thụ thể kia (tự phosphoryl hóa chéo).'
 };
 enzyme.insr = {
-name: 'thụ thể insulin', short: 'thụ thể insulin', ec: '2.7.10.1', family: 'receptor', region: 'sig', lines: ['Insulin', 'receptor'],
+name: 'Insulin receptor', short: 'Insulin receptor', ec: '2.7.10.1', family: 'receptor', region: 'sig', lines: ['Insulin', 'receptor'],
 aliases: ['insulin receptor', 'insulin receptor (ir)', 'insr', 'insulin receptor tyrosine kinase'],
 note: 'Thụ thể tyrosine kinase lớp II. Nó luôn tồn tại dạng dimer trên màng gồm hai chuỗi nối bằng cầu nối disulfide, mỗi chuỗi có một miền kinase; việc gắn insulin kích hoạt sự tự phosphoryl hóa các đuôi của nó.'
 };
 enzyme.sh2p = {
-name: 'Protein miền SH2', short: 'Protein SH2', family: 'adaptor', region: 'sig', lines: ['Miền SH2', 'protein'],
+name: 'SH2-domain protein', short: 'SH2 protein', family: 'adaptor', region: 'sig', lines: ['SH2-domain', 'protein'],
 aliases: ['sh2 protein', 'sh2-domain protein', 'sh2 domain protein', 'protein with an sh2 domain', 'sh2 domain', 'sh2-containing protein'],
 note: 'Một protein truyền tín hiệu có miền SH2 — vùng chuyên gắn phosphotyrosine. Nhiều protein như vậy tập hợp trên các đuôi đã phosphoryl hóa của thụ thể tyrosine kinase để tạo phức hợp truyền tín hiệu.'
 };
 enzyme.irs1 = {
-name: 'IRS-1 (chất nền thụ thể insulin 1)', short: 'IRS-1', family: 'adaptor', region: 'sig', lines: ['IRS-1', '(thụ thể insulin)', 'chất nền 1)'],
+name: 'IRS-1 (insulin receptor substrate 1)', short: 'IRS-1', family: 'adaptor', region: 'sig', lines: ['IRS-1', '(insulin receptor', 'substrate 1)'],
 aliases: ['irs-1', 'irs1', 'irs 1', 'insulin receptor substrate 1', 'insulin receptor substrate-1', 'irs-1 (insulin receptor substrate 1)'],
 note: 'Protein neo của thụ thể insulin. Nó gắn vào thụ thể đã phosphoryl hóa và được hoạt hóa tại đó; từ đây tín hiệu rẽ nhánh tới PI3 kinase và các con đường truyền tín hiệu khác.'
 };
@@ -3213,12 +3213,12 @@ aliases: ['pdk1', 'pdk-1', 'phosphoinositide-dependent kinase 1', '3-phosphoinos
 note: 'Một kinase được PIP3 kéo tới màng và hoạt hóa. Nó hoạt hóa Akt.'
 };
 enzyme.akt = {
-name: 'kinase Akt', short: 'Akt', ec: '2.7.11.1', family: 'kinase', region: 'sig',
+name: 'Akt kinase', short: 'Akt', ec: '2.7.11.1', family: 'kinase', region: 'sig',
 aliases: ['akt', 'akt kinase', 'protein kinase b', 'pkb', 'akt (protein kinase b)'],
 note: 'Kinase ở cuối chuỗi tín hiệu insulin: PDK1 hoạt hóa nó, và nó kích thích sự di chuyển của GLUT4 ra màng sinh chất.'
 };
 enzyme.glut4 = {
-name: 'Chất vận chuyển glucose GLUT4', short: 'GLUT4', family: 'transporter', region: 'sig', lines: ['Glucose GLUT4', 'transporter'],
+name: 'GLUT4 glucose transporter', short: 'GLUT4', family: 'transporter', region: 'sig', lines: ['GLUT4 glucose', 'transporter'],
 aliases: ['glut4', 'glut-4', 'glucose transporter 4', 'glut4 transporter', 'glut4 glucose transporter', 'slc2a4'],
 note: 'Chất vận chuyển glucose của tế bào cơ và tế bào mỡ. Insulin làm các túi mang nó hòa nhập vào màng sinh chất, giúp tế bào hấp thu glucose và làm giảm nồng độ glucose trong máu.'
 };
@@ -3249,215 +3249,215 @@ var rec = { name: name, short: short, family: family, region: 'sig', noStructure
 if (lines) { rec.lines = lines; }
 molecule[id] = rec;
 }
-card('beff', 'Bộ phận tác động Beta', 'Bộ phận tác động Beta', 'messenger', null,
+card('beff', 'Beta-effector', 'Beta-effector', 'messenger', null,
 ['beta-effector', 'beta effector', 'beta-adrenergic effector', 'beta agonist', 'stimulatory effector'],
 'Tín hiệu liên kết với thụ thể beta kích thích (vòng tròn màu xanh). Trong con đường dẫn truyền, đó là epinephrine.');
-card('aeff', 'Bộ phận tác động Alpha2', 'Bộ phận tác động Alpha2', 'messenger', null,
+card('aeff', 'Alpha2-effector', 'Alpha2-effector', 'messenger', null,
 ['alpha2-effector', 'alpha2 effector', 'alpha-2 effector', 'a2-effector', 'inhibitory effector'],
 'Tín hiệu liên kết với thụ thể alpha2 ức chế (vòng tròn màu cam).');
-card('a2act', 'Thụ thể alpha2 hoạt động với Gi liên kết', 'Thụ thể Alpha2 + Gi', 'sigstate', ['Alpha2 đang hoạt động', 'thụ thể + Gi'],
+card('a2act', 'Active alpha2-receptor with Gi bound', 'Alpha2-receptor + Gi', 'sigstate', ['Active alpha2', 'receptor + Gi'],
 ['active alpha2-receptor with gi bound', 'active alpha2 receptor', 'activated alpha2-receptor', 'alpha2-receptor with gi bound', 'active inhibitory receptor'],
 'Thụ thể alpha2 ức chế với chất tác động liên kết, ở dạng tác động lên protein G của nó, Gi.');
 card('gigtp', 'Gi alpha-GTP', 'Gi alpha-GTP', 'sigstate', null,
 ['gi alpha-gtp', 'gi alpha gtp', 'gialpha-gtp', 'gi-alpha-gtp', 'active gi alpha', 'gi alpha with gtp'],
 'Tiểu đơn vị alpha của Gi sau khi GTP thay thế GDP. Nó ức chế adenylate cyclase.');
-card('gbgfree', 'G beta-gamma tự do (từ Gi)', 'G beta-gamma tự do', 'sigstate', ['Bản beta G miễn phí-', 'gamma (từ Gi)'],
+card('gbgfree', 'Free G beta-gamma (from Gi)', 'Free G beta-gamma', 'sigstate', ['Free G beta-', 'gamma (from Gi)'],
 ['free g beta-gamma (from gi)', 'free g beta-gamma', 'free g beta gamma', 'g beta-gamma from gi', 'free beta-gamma subunits', 'released g beta-gamma'],
 'Các tiểu đơn vị beta và gamma của Gi được tách ra từ tiểu đơn vị alpha. Nhiều sách giáo khoa mô tả beta-gamma tự do tác động lên chính adenylate cyclase.');
-card('gstrimer', 'Trimer Gs ở trạng thái nghỉ', 'Trimer Gs', 'sigstate', ['Trimer Gs', '(nghỉ ngơi)'],
+card('gstrimer', 'Gs trimer at rest', 'Gs trimer', 'sigstate', ['Gs trimer', '(resting)'],
 ['gs trimer at rest', 'gs trimer', 'gs protein trimer', 'resting gs', 'gs protein at rest', 'resting gs trimer', 'resting state of gs'],
 'Protein G kích thích ở trạng thái nghỉ: tiểu đơn vị alpha của Gs với GDP, được giữ cùng với các tiểu đơn vị beta và gamma bên cạnh thụ thể.');
-card('gsblock', 'Trimer Gs được giữ ở trạng thái không hoạt động', 'Chữ G bị chặn', 'sigstate', ['Trimer Gs', 'được giữ ở trạng thái không hoạt động'],
+card('gsblock', 'Gs trimer held inactive', 'Blocked Gs', 'sigstate', ['Gs trimer', 'held inactive'],
 ['gs trimer held inactive', 'blocked gs trimer', 'inhibited gs trimer', 'blocked gs', 'inactive gs trimer', 'gs held inactive'],
 'Sau khi G beta-gamma tự do bị chặn lại, trimer Gs không thể truyền tín hiệu kích thích nữa.');
-card('acbasal', 'Adenylate cyclase (cơ bản)', 'AC (cơ bản)', 'sigstate', ['Adenylate cyclase', '(cơ sở)'],
+card('acbasal', 'Adenylate cyclase (basal)', 'AC (basal)', 'sigstate', ['Adenylate cyclase', '(basal)'],
 ['adenylate cyclase (basal)', 'basal adenylate cyclase', 'resting adenylate cyclase', 'adenylate cyclase at rest', 'unstimulated adenylate cyclase', 'adenylate cyclase before a g protein acts', 'inactive adenylate cyclase'],
 'Adenylate cyclase trước khi protein G tác động lên nó. Nó tạo ra rất ít cAMP.');
-card('acstim', 'Adenylate cyclase được kích thích', 'AC (được kích thích)', 'sigstate', ['Được kích thích', 'adenylate cyclase'],
+card('acstim', 'Stimulated adenylate cyclase', 'AC (stimulated)', 'sigstate', ['Stimulated', 'adenylate cyclase'],
 ['stimulated adenylate cyclase', 'active adenylate cyclase', 'adenylate cyclase (stimulated)', 'adenylate cyclase with gs alpha-gtp', 'activated adenylate cyclase'],
 'Adenylate cyclase với Gs alpha-GTP liên kết. Nó tạo ra cAMP từ ATP.');
-card('acinh', 'Ức chế adenylate cyclase', 'AC (bị ức chế)', 'sigstate', ['Ức chế', 'adenylate cyclase'],
+card('acinh', 'Inhibited adenylate cyclase', 'AC (inhibited)', 'sigstate', ['Inhibited', 'adenylate cyclase'],
 ['inhibited adenylate cyclase', 'adenylate cyclase (inhibited)', 'adenylate cyclase with gi alpha-gtp', 'blocked adenylate cyclase', 'turned-down adenylate cyclase'],
 'Adenylate cyclase với Gi alpha-GTP liên kết. Nó tạo ra rất ít cAMP.');
-card('boact', 'Thụ thể liên kết epinephrine', 'Bound beta-AR', 'sigstate', ['Epinephrine-', 'thụ thể liên kết'],
+card('boact', 'Epinephrine-bound receptor', 'Bound beta-AR', 'sigstate', ['Epinephrine-', 'bound receptor'],
 ['epinephrine-bound receptor', 'epinephrine bound receptor', 'beta-adrenergic receptor with epinephrine', 'agonist-occupied receptor', 'occupied receptor'],
 'Thụ thể beta-adrenergic với epinephrine liên kết, trước khi kinase tác động lên đuôi tế bào chất của nó.');
-card('bophos', 'Thụ thể được phosphoryl hóa', 'thụ thể P', 'sigstate', ['Photphoryl hóa', 'thụ thể'],
+card('bophos', 'Phosphorylated receptor', 'P-receptor', 'sigstate', ['Phosphorylated', 'receptor'],
 ['phosphorylated receptor', 'phosphorylated beta-adrenergic receptor', 'receptor-p', 'receptor with po4', 'receptor with a phosphate on its tail'],
 'Thụ thể có nhóm phosphate ở đuôi tế bào chất, được gắn vào bởi kinase thụ thể.');
-card('boarr', 'Thụ thể có gắn arrestin', 'Thụ thể + arrestin', 'sigstate', ['Thụ thể với', 'liên kết arrestin'],
+card('boarr', 'Receptor with arrestin bound', 'Receptor + arrestin', 'sigstate', ['Receptor with', 'arrestin bound'],
 ['receptor with arrestin bound', 'arrestin-bound receptor', 'arrestin bound receptor', 'receptor-arrestin complex', 'blocked receptor'],
 'Thụ thể được phosphoryl hóa với arrestin liên kết. Arrestin ngăn cản thụ thể tác động lên protein G của nó.');
 card('bagdp', 'Gs alpha-GDP', 'Gs alpha-GDP', 'sigstate', null,
 ['gs alpha-gdp', 'gs alpha gdp', 'gsalpha-gdp', 'inactive gs alpha', 'gs-alpha-gdp'],
 'Sau khi thực hiện hoạt động GTPase của chính nó, tiểu đơn vị alpha của Gs đã chuyển hóa GTP thành GDP. Nó tách khỏi adenylate cyclase và tái hợp với các tiểu đơn vị beta và gamma.');
-card('glact', 'Thụ thể glucagon liên kết với Gs', 'Thụ thể glucagon', 'sigstate', ['Thụ thể glucagon', 'với Gs liên kết'],
+card('glact', 'Glucagon receptor with Gs bound', 'Glucagon receptor', 'sigstate', ['Glucagon receptor', 'with Gs bound'],
 ['glucagon receptor with gs bound', 'glucagon-bound receptor', 'glucagon bound receptor', 'receptor with glucagon bound', 'active glucagon receptor'],
 'Thụ thể glucagon với glucagon liên kết, có hình dạng tác động lên protein G kích thích nằm cạnh nó.');
-card('pfk2on', 'Phosphofructokinase-2 (hoạt động)', 'PFK-2 hoạt động', 'sigstate', ['PFK-2', '(tích cực)'],
+card('pfk2on', 'Phosphofructokinase-2 (active)', 'PFK-2 active', 'sigstate', ['PFK-2', '(active)'],
 ['phosphofructokinase-2 (active)', 'pfk-2 (active)', 'active pfk-2', 'active phosphofructokinase-2', 'unphosphorylated pfk-2', 'pfk-2 before pka acts'],
 'Enzyme này tạo ra fructose 2,6-bisphosphate từ fructose 6-phosphate và ATP, trước khi PKA hoạt động. Nó không phải là phosphofructokinase-1 của quá trình đường phân. Trong gan, hoạt động của PFK-2 và FBPase-2 là hai phần của một protein lưỡng chức, do đó một nhóm phosphate làm thay đổi cả hai cùng một lúc.');
-card('pfk2p', 'PFK-2-P (hoạt tính giảm)', 'PFK-2-P', 'sigstate', ['PFK-2-P', '(ít hoạt động hơn)'],
+card('pfk2p', 'PFK-2-P (activity decreased)', 'PFK-2-P', 'sigstate', ['PFK-2-P', '(less active)'],
 ['pfk-2-p', 'pfk-2-p (activity decreased)', 'phosphorylated pfk-2', 'phosphorylated phosphofructokinase-2', 'pfk-2 with a phosphate', 'pfk-2 (less active)'],
 'PFK-2 được gắn thêm nhóm phosphate bởi PKA. Nhóm phosphate này làm giảm hoạt tính của PFK-2, do đó lượng fructose 2,6-bisphosphate được tạo ra cũng ít hơn.');
-card('fbp2off', 'FBPase-2 (hoạt tính thấp)', 'FBPase-2 thấp', 'sigstate', ['FBPase-2', '(hoạt động thấp)'],
+card('fbp2off', 'FBPase-2 (low activity)', 'FBPase-2 low', 'sigstate', ['FBPase-2', '(low activity)'],
 ['fbpase-2 (low activity)', 'fructose-bisphosphatase-2 (low activity)', 'fbpase-2 before pka acts', 'unphosphorylated fbpase-2', 'fbpase-2 (less active)'],
 'Enzyme này thủy phân fructose 2,6-bisphosphate thành fructose 6-phosphate trước khi PKA hoạt động.');
-card('fbp2p', 'FBPase-2-P (hoạt tính tăng lên)', 'FBPase-2-P', 'sigstate', ['FBPase-2-P', '(năng động hơn)'],
+card('fbp2p', 'FBPase-2-P (activity increased)', 'FBPase-2-P', 'sigstate', ['FBPase-2-P', '(more active)'],
 ['fbpase-2-p', 'fbpase-2-p (activity increased)', 'phosphorylated fbpase-2', 'phosphorylated fructose-bisphosphatase-2', 'fbpase-2 with a phosphate', 'fbpase-2 (more active)'],
 'FBPase-2 được gắn thêm nhóm phosphate bởi PKA. Nhóm phosphate này làm tăng hoạt tính của enzyme, do đó lượng fructose 2,6-bisphosphate bị phân giải nhiều hơn.');
-card('f26hi', 'Fructose 2,6-bisphosphate (mức bình thường)', 'F2,6P', 'sigstate', ['Fructose 2,6-', 'bisphosphate'],
+card('f26hi', 'Fructose 2,6-bisphosphate (normal level)', 'F2,6P', 'sigstate', ['Fructose 2,6-', 'bisphosphate'],
 ['fructose 2,6-bisphosphate', 'f2,6p', 'f2,6bp', 'fructose 2,6-bisphosphate (normal level)', 'normal f2,6p', 'f2,6p (normal level)'],
 'Fructose 2,6-bisphosphate ở nồng độ bình thường. Nó là chất điều hòa, không phải là chất trung gian của quá trình đường phân: nó kích hoạt phosphofructokinase-1 và ức chế fructose 1,6-bisphosphatase.');
-card('f26lo', 'Hạ F2,6P', 'Hạ F2,6P', 'sigstate', ['Thấp hơn', 'F2,6P'],
+card('f26lo', 'Lower F2,6P', 'Lower F2,6P', 'sigstate', ['Lower', 'F2,6P'],
 ['lower f2,6p', 'lower [f2,6p]', 'low f2,6p', 'lower fructose 2,6-bisphosphate', 'decreased f2,6p', 'lower level of f2,6p'],
 'Nồng độ fructose 2,6-bisphosphate sau khi PKA phosphoryl hóa cả hai enzyme: PFK-2 được phosphoryl hóa tạo ra ít hơn và FBPase-2 được phosphoryl hóa phân giải nhiều hơn.');
-card('pfkact', 'Phosphofructokinase cùng với chất hoạt hóa của nó', 'PFK + F2,6P', 'sigstate', ['Phosphofructo-', 'kinase + F2,6P'],
+card('pfkact', 'Phosphofructokinase with its activator', 'PFK + F2,6P', 'sigstate', ['Phosphofructo-', 'kinase + F2,6P'],
 ['phosphofructokinase with its activator', 'phosphofructokinase with f2,6p', 'pfk with f2,6p', 'activated phosphofructokinase', 'phosphofructokinase (activated)', 'pfk-1 with f2,6p'],
 'Phosphofructokinase-1 hoạt động khi fructose 2,6-bisphosphate liên kết: F2,6P là chất hoạt hóa dị lập thể của nó, do đó quá trình đường phân diễn ra nhanh chóng.');
-card('glysupp', 'Quá trình đường phân bị ức chế', 'Quá trình đường phân bị ức chế', 'sigstate', ['Bị đàn áp', 'quá trình đường phân'],
+card('glysupp', 'Suppressed glycolysis', 'Suppressed glycolysis', 'sigstate', ['Suppressed', 'glycolysis'],
 ['suppressed glycolysis', 'glycolysis suppressed', 'decreased glycolysis', 'less glycolysis', 'glycolysis turned down'],
 'Kết quả (nhãn màu đỏ): quá trình đường phân bị ức chế vì phosphofructokinase đã mất chất hoạt hóa dị lập thể của nó.');
-card('fbpoff', 'Fructose bisphosphatase bị ức chế', 'FBPase bị kìm hãm', 'sigstate', ['Fructose', 'bisphosphatase'],
+card('fbpoff', 'Fructose bisphosphatase held back', 'FBPase held back', 'sigstate', ['Fructose', 'bisphosphatase'],
 ['fructose bisphosphatase held back', 'fructose bisphosphatase (held back)', 'fructose bisphosphatase inhibited by f2,6p', 'inhibited fructose bisphosphatase', 'fbpase held back', 'fructose-1,6-bisphosphatase held back'],
 'Khi có mặt F2,6P, fructose 1,6-bisphosphatase ức chế nó. Nồng độ F2,6P thấp hơn sẽ giải phóng sự ức chế này.');
-card('gngup', 'Tăng quá trình tân tạo glucose', 'Tăng cường quá trình tân tạo glucose', 'sigstate', ['Tăng', 'tân tạo glucose'],
+card('gngup', 'Increased gluconeogenesis', 'More gluconeogenesis', 'sigstate', ['Increased', 'gluconeogenesis'],
 ['increased gluconeogenesis', 'gluconeogenesis increased', 'more gluconeogenesis', 'gluconeogenesis turned up', 'increased glucose synthesis'],
 'Kết quả (nhãn màu xanh lá cây): quá trình tân tạo glucose tăng lên do fructose 1,6-bisphosphatase được giải phóng khỏi trạng thái ức chế của nó.');
-card('egf', 'EGF (yếu tố tăng trưởng biểu bì)', 'EGF', 'messenger', null,
+card('egf', 'EGF (epidermal growth factor)', 'EGF', 'messenger', null,
 ['egf', 'epidermal growth factor', 'egf (epidermal growth factor)'],
 'Yếu tố tăng trưởng biểu bì, một loại hormone protein nhỏ liên kết với thụ thể EGF.');
-card('egfrmono', 'Các monome EGFR', 'Các monome EGFR', 'sigstate', null,
+card('egfrmono', 'EGFR monomers', 'EGFR monomers', 'sigstate', null,
 ['egfr monomers', 'egfr monomer', 'egf receptor monomers', 'single egfr chains'],
 'Hai chuỗi thụ thể EGF riêng biệt trong màng tế bào, mỗi chuỗi đều có miền kinase vẫn chưa hoạt động.');
-card('egfrdimer', 'Dimer EGFR liên kết với EGF', 'Dimer EGFR', 'sigstate', null,
+card('egfrdimer', 'EGF-bound EGFR dimer', 'EGFR dimer', 'sigstate', null,
 ['egf-bound egfr dimer', 'egfr dimer', 'egf bound egfr dimer', 'egf receptor dimer', 'dimerized egfr'],
 'Sau khi EGF liên kết với thụ thể, hai chuỗi đã kết hợp lại với nhau. Các miền kinase của nó hiện đang hoạt động.');
-card('grb2sos', 'GRB2 và SOS (miễn phí)', 'GRB2 và SOS', 'sigstate', ['GRB2 và SOS', '(miễn phí)'],
+card('grb2sos', 'GRB2 and SOS (free)', 'GRB2 and SOS', 'sigstate', ['GRB2 and SOS', '(free)'],
 ['grb2 and sos', 'grb2 and sos (free)', 'free grb2 and sos', 'grb2 sos', 'grb2 and sos in the cytosol'],
 'Bộ chuyển đổi GRB2 và đối tác SOS của nó trước khi gặp thụ thể, nằm tự do trong bào tương.');
-card('egfrcx', 'Phức hợp GRB2-SOS trên thụ thể', 'Tổ hợp GRB2-SOS', 'sigstate', ['Tổ hợp GRB2-SOS', 'trên thụ thể'],
+card('egfrcx', 'GRB2-SOS complex on the receptor', 'GRB2-SOS complex', 'sigstate', ['GRB2-SOS complex', 'on the receptor'],
 ['grb2-sos complex on the receptor', 'grb2-sos complex', 'grb2 sos complex', 'egfr signaling complex', 'complex assembled on phosphotyrosines'],
 'GRB2 và SOS được lắp ráp trên các phosphotyrosine của thụ thể EGF.');
-card('rasgdp', 'RAS-GDP (không hoạt động)', 'RAS-GDP', 'sigstate', ['RAS-GDP', '(không hoạt động)'],
+card('rasgdp', 'RAS-GDP (inactive)', 'RAS-GDP', 'sigstate', ['RAS-GDP', '(inactive)'],
 ['ras-gdp', 'ras gdp', 'ras-gdp (inactive)', 'inactive ras', 'gdp-bound ras', 'ras bound to gdp'],
 'RAS với GDP ràng buộc: dạng không hoạt động.');
-card('rasgtp', 'RAS-GTP (hoạt động)', 'RAS-GTP', 'sigstate', ['RAS-GTP', '(tích cực)'],
+card('rasgtp', 'RAS-GTP (active)', 'RAS-GTP', 'sigstate', ['RAS-GTP', '(active)'],
 ['ras-gtp', 'ras gtp', 'ras-gtp (active)', 'active ras', 'gtp-bound ras', 'ras bound to gtp'],
 'RAS liên kết với GTP: đây là dạng hoạt động. Nó kích hoạt RAF, kích thích sự phân chia tế bào và từ từ phân giải GTP thành GDP.');
-card('rafoff', 'Không quân Hoàng gia Anh (không hoạt động)', 'Không quân Hoàng gia Anh (không hoạt động)', 'sigstate', ['Không quân Hoàng gia', '(không hoạt động)'],
+card('rafoff', 'RAF (inactive)', 'RAF (inactive)', 'sigstate', ['RAF', '(inactive)'],
 ['raf (inactive)', 'inactive raf', 'raf kinase (inactive)', 'unactivated raf'],
-'Không quân Hoàng gia Anh (RAF) đã hành động trước khi RAS-GTP thực hiện việc này.');
-card('rafon', 'Không quân Hoàng gia Anh (đang hoạt động)', 'Không quân Hoàng gia Anh (đang hoạt động)', 'sigstate', ['Không quân Hoàng gia', '(tích cực)'],
+'RAF đã hoạt động trước khi RAS-GTP tác động lên nó.');
+card('rafon', 'RAF (active)', 'RAF (active)', 'sigstate', ['RAF', '(active)'],
 ['raf (active)', 'active raf', 'raf kinase (active)', 'raf activated by ras', 'ras-raf complex'],
 'RAF được kích hoạt bởi RAS-GTP.');
-card('mekoff', 'MEK (không hoạt động)', 'MEK (không hoạt động)', 'sigstate', ['MEK', '(không hoạt động)'],
+card('mekoff', 'MEK (inactive)', 'MEK (inactive)', 'sigstate', ['MEK', '(inactive)'],
 ['mek (inactive)', 'inactive mek', 'unphosphorylated mek', 'mek before raf acts'],
 'MEK đã hành động trước khi RAF thực hiện điều đó.');
-card('mekon', 'MEK-P (hoạt chất)', 'MEK-P', 'sigstate', ['MEK-P', '(tích cực)'],
+card('mekon', 'MEK-P (active)', 'MEK-P', 'sigstate', ['MEK-P', '(active)'],
 ['mek-p (active)', 'mek-p', 'mek p', 'phosphorylated mek', 'active mek', 'mek (phosphorylated)'],
 'MEK có nhóm phosphate gắn vào, được vẽ dưới dạng P ("RAF/RAS kích hoạt kinase MEK").');
-card('mapkoff', 'MAPK (không hoạt động)', 'MAPK (không hoạt động)', 'sigstate', ['MAPK', '(không hoạt động)'],
+card('mapkoff', 'MAPK (inactive)', 'MAPK (inactive)', 'sigstate', ['MAPK', '(inactive)'],
 ['mapk (inactive)', 'inactive mapk', 'unphosphorylated mapk', 'inactive map kinase', 'inactive erk', 'erk (inactive)'],
 'MAP kinase trước khi MEK tác động lên nó.');
-card('mapkon', 'MAPK-P (hoạt động)', 'MAPK-P', 'sigstate', ['MAPK-P', '(tích cực)'],
+card('mapkon', 'MAPK-P (active)', 'MAPK-P', 'sigstate', ['MAPK-P', '(active)'],
 ['mapk-p (active)', 'mapk-p', 'mapk p', 'phosphorylated mapk', 'active mapk', 'erk-p', 'phosphorylated erk', 'active erk'],
 'MAP kinase có nhóm phosphate gắn vào. Nó phosphoryl hóa MNK, RSK và MYC.');
-card('mnkoff', 'MNK (không hoạt động)', 'MNK (không hoạt động)', 'sigstate', ['MNK', '(không hoạt động)'],
+card('mnkoff', 'MNK (inactive)', 'MNK (inactive)', 'sigstate', ['MNK', '(inactive)'],
 ['mnk (inactive)', 'inactive mnk', 'unphosphorylated mnk'],
 'MNK đã hành động trước khi MAPK thực hiện điều đó.');
-card('mnkon', 'MNK-P (hoạt động)', 'MNK-P', 'sigstate', ['MNK-P', '(tích cực)'],
+card('mnkon', 'MNK-P (active)', 'MNK-P', 'sigstate', ['MNK-P', '(active)'],
 ['mnk-p (active)', 'mnk-p', 'mnk p', 'phosphorylated mnk', 'active mnk'],
 'MNK với một nhóm phosphate được MAPK gắn vào. Trong nhiều sơ đồ, nó truyền tín hiệu đến CREB.');
-card('rskoff', 'RSK (không hoạt động)', 'RSK (không hoạt động)', 'sigstate', ['RSK', '(không hoạt động)'],
+card('rskoff', 'RSK (inactive)', 'RSK (inactive)', 'sigstate', ['RSK', '(inactive)'],
 ['rsk (inactive)', 'inactive rsk', 'unphosphorylated rsk'],
 'RSK trước khi MAPK hành động về vấn đề này.');
-card('rskon', 'RSK-P (hoạt động)', 'RSK-P', 'sigstate', ['RSK-P', '(tích cực)'],
+card('rskon', 'RSK-P (active)', 'RSK-P', 'sigstate', ['RSK-P', '(active)'],
 ['rsk-p (active)', 'rsk-p', 'rsk p', 'phosphorylated rsk', 'active rsk'],
 'RSK với nhóm phosphate được MAPK gắn vào. Trong nhiều sơ đồ, nó truyền tín hiệu đến S6.');
-card('mycoff', 'MYC (không hoạt động)', 'MYC (không hoạt động)', 'sigstate', ['MYC', '(không hoạt động)'],
+card('mycoff', 'MYC (inactive)', 'MYC (inactive)', 'sigstate', ['MYC', '(inactive)'],
 ['myc (inactive)', 'inactive myc', 'unphosphorylated myc'],
 'MYC trước khi MAPK tác động lên nó. MYC là một yếu tố phiên mã.');
-card('mycon', 'MYC-P (hoạt động)', 'MYC-P', 'sigstate', ['MYC-P', '(tích cực)'],
+card('mycon', 'MYC-P (active)', 'MYC-P', 'sigstate', ['MYC-P', '(active)'],
 ['myc-p (active)', 'myc-p', 'myc p', 'phosphorylated myc', 'active myc'],
 'MYC với một nhóm phosphate được MAPK gắn vào. Các yếu tố phiên mã được phosphoryl hóa sẽ kích hoạt biểu hiện gen.');
-card('creboff', 'CREB (không hoạt động)', 'CREB (không hoạt động)', 'sigstate', ['CREB', '(không hoạt động)'],
+card('creboff', 'CREB (inactive)', 'CREB (inactive)', 'sigstate', ['CREB', '(inactive)'],
 ['creb (inactive)', 'inactive creb', 'unphosphorylated creb'],
 'CREB trước khi MNK tác động lên nó. CREB là một yếu tố phiên mã.');
-card('crebon', 'CREB-P (hoạt chất)', 'CREB-P', 'sigstate', ['CREB-P', '(tích cực)'],
+card('crebon', 'CREB-P (active)', 'CREB-P', 'sigstate', ['CREB-P', '(active)'],
 ['creb-p (active)', 'creb-p', 'creb p', 'phosphorylated creb', 'active creb'],
 'CREB có gắn nhóm phosphate. Các yếu tố phiên mã được phosphoryl hóa sẽ kích hoạt quá trình biểu hiện gen.');
-card('s6off', 'S6 (không hoạt động)', 'S6 (không hoạt động)', 'sigstate', ['S6', '(không hoạt động)'],
+card('s6off', 'S6 (inactive)', 'S6 (inactive)', 'sigstate', ['S6', '(inactive)'],
 ['s6 (inactive)', 'inactive s6', 'unphosphorylated s6', 'ribosomal protein s6 (inactive)'],
 'S6 trước khi RSK hành động về vấn đề này.');
-card('s6on', 'S6-P (hoạt động)', 'S6-P', 'sigstate', ['S6-P', '(tích cực)'],
+card('s6on', 'S6-P (active)', 'S6-P', 'sigstate', ['S6-P', '(active)'],
 ['s6-p (active)', 's6-p', 's6 p', 'phosphorylated s6', 'active s6', 'phosphorylated ribosomal protein s6'],
 'S6 với nhóm phosphate được gắn vào bởi RSK. S6 là một protein ribosome, không phải là yếu tố phiên mã.');
-card('gexpr', 'Biểu hiện gen (phiên mã)', 'Biểu hiện gen', 'sigstate', ['Biểu hiện gen', '(phiên âm)'],
+card('gexpr', 'Gene expression (transcription)', 'Gene expression', 'sigstate', ['Gene expression', '(transcription)'],
 ['gene expression', 'transcription', 'gene expression (transcription)', 'transcription of target genes', 'activated gene expression', 'activation of gene expression'],
 'Kết thúc của chuỗi phản ứng: "Quá trình phosphoryl hóa yếu tố phiên mã kích hoạt biểu hiện gen".');
-card('divide', 'Phân chia tế bào', 'Phân chia tế bào', 'sigstate', null,
+card('divide', 'Cell division', 'Cell division', 'sigstate', null,
 ['cell division', 'division', 'cell proliferation', 'proliferation', 'the cell divides', 'prepares cell for division', 'stimulates cell division'],
 'Kết quả: RAS được hoạt hóa chuẩn bị cho tế bào phân chia và kích thích sự phân chia tế bào.');
-card('rasmutgtp', 'RAS-GTP đột biến (luôn hoạt động)', 'RAS-GTP đột biến', 'sigstate', ['RAS-GTP đột biến', '(luôn bật)'],
+card('rasmutgtp', 'Mutant RAS-GTP (always on)', 'Mutant RAS-GTP', 'sigstate', ['Mutant RAS-GTP', '(always on)'],
 ['mutant ras-gtp', 'mutant ras-gtp (always on)', 'mutated ras-gtp', 'mutant ras gtp', 'ras-gtp with blocked gtpase', 'constitutively active ras'],
 'RAS-GTP được tạo ra từ một gen bị đột biến tại codon 12, 13 hoặc 61. Nó phân giải GTP quá chậm, do đó nó vẫn tồn tại và tiếp tục kích thích sự phân chia tế bào. RAS đột biến được tìm thấy trong 90% trường hợp ung thư tuyến tụy và 20% tổng số các loại ung thư.');
-card('sthormout', 'Hormone steroid (trong máu)', 'Hormone trong máu', 'messenger', ['Hormone steroid', '(trong máu)'],
+card('sthormout', 'Steroid hormone (in the blood)', 'Hormone in the blood', 'messenger', ['Steroid hormone', '(in the blood)'],
 ['steroid hormone (in the blood)', 'steroid hormone in the blood', 'steroid hormone outside the cell', 'hormone in the blood', 'hormone outside the cell'],
 'Hormone steroid được giải phóng vào máu và vận chuyển đến các tế bào đích.');
-card('sthormin', 'Hormone steroid (trong tế bào)', 'Hormone trong tế bào', 'sigstate', ['Hormone steroid', '(trong tế bào)'],
+card('sthormin', 'Steroid hormone (in the cell)', 'Hormone in the cell', 'sigstate', ['Steroid hormone', '(in the cell)'],
 ['steroid hormone (in the cell)', 'steroid hormone in the cell', 'steroid hormone in the cytoplasm', 'steroid hormone inside the cell', 'hormone in the cytoplasm'],
 'Hormone steroid sau khi đã vượt qua lớp màng lipid kép của màng tế bào.');
-card('nrhsp', 'Phức hợp NR/HSP', 'Phức hợp NR/HSP', 'sigstate', ['NR/HSP', 'tổ hợp'],
+card('nrhsp', 'NR/HSP complex', 'NR/HSP complex', 'sigstate', ['NR/HSP', 'complex'],
 ['nr/hsp complex', 'nr hsp complex', 'nr-hsp complex', 'nuclear receptor hsp complex', 'receptor bound to hsp', 'receptor held by hsp'],
-'Thụ thể nội bào ở trạng thái nghỉ: thụ thể hạt nhân (NR) được giữ bởi protein hỗ trợ HSP trong tế bào chất.');
-card('nrhsph', 'Phức hợp NR/HSP với hormone', 'NR/HSP + hormone', 'sigstate', ['Phức hợp NR/HSP', 'với hormone'],
+'Thụ thể nội bào ở trạng thái nghỉ: thụ thể nhân (NR) được giữ bởi protein hỗ trợ HSP trong bào tương.');
+card('nrhsph', 'NR/HSP complex with hormone', 'NR/HSP + hormone', 'sigstate', ['NR/HSP complex', 'with hormone'],
 ['nr/hsp complex with hormone', 'nr/hsp complex with hormone bound', 'hormone-bound nr/hsp complex', 'nr/hsp/hormone complex'],
 'Thụ thể có hormone liên kết, vẫn được giữ bởi HSP, ngay trước khi HSP được giải phóng.');
-card('nrhorm', 'Phức hợp NR/hormone', 'Phức hợp NR/hormone', 'sigstate', ['NR/hormone', 'tổ hợp'],
+card('nrhorm', 'NR/hormone complex', 'NR/hormone complex', 'sigstate', ['NR/hormone', 'complex'],
 ['nr/hormone complex', 'nr hormone complex', 'nr-hormone complex', 'hormone-bound nr', 'receptor with hormone and no hsp'],
 'Thụ thể với hormone liên kết và HSP biến mất: hình dạng của nó đã thay đổi để có thể tạo thành dimer và liên kết với DNA.');
-card('hspfree', 'Đã phát hành HSP', 'Đã phát hành HSP', 'sigstate', ['Phát hành', 'HSP'],
+card('hspfree', 'Released HSP', 'Released HSP', 'sigstate', ['Released', 'HSP'],
 ['released hsp', 'free hsp', 'hsp70 (released)', 'hsp (released)', 'released heat shock protein'],
 'Protein HSP sau khi được giải phóng khỏi thụ thể.');
-card('nrdimer', 'Dimer NR (tế bào chất)', 'Dimer NR', 'sigstate', ['Dimer NR', '(tế bào chất)'],
+card('nrdimer', 'NR dimer (cytoplasm)', 'NR dimer', 'sigstate', ['NR dimer', '(cytoplasm)'],
 ['nr dimer', 'nr dimer (cytoplasm)', 'nr dimer in the cytoplasm', 'nuclear receptor dimer', 'dimerized nr', 'dimer of nuclear receptors'],
 'Hai thụ thể gắn với hormone nằm cạnh nhau, vẫn còn trong tế bào chất.');
-card('nrdimernuc', 'Dimer NR (hạt nhân)', 'Dimer NR trong nhân tế bào', 'sigstate', ['Dimer NR', '(hạt nhân)'],
+card('nrdimernuc', 'NR dimer (nucleus)', 'NR dimer in the nucleus', 'sigstate', ['NR dimer', '(nucleus)'],
 ['nr dimer (nucleus)', 'nr dimer in the nucleus', 'nuclear nr dimer', 'nr dimer inside the nucleus', 'receptor dimer in the nucleus'],
 'Cấu trúc dimer của thụ thể sau khi đã di chuyển qua lỗ màng nhân vào trong nhân tế bào.');
-card('hre', 'HRE của gen mục tiêu', 'HRE', 'sigstate', ['Đế chế La Mã Thần thánh của', 'gen mục tiêu'],
+card('hre', 'HRE of the target gene', 'HRE', 'sigstate', ['HRE of the', 'target gene'],
 ['hre', 'hormone response element', 'hre (hormone response element)', 'hre of the target gene', 'response element', 'dna response element'],
 'Yếu tố đáp ứng hormone: trình tự DNA nằm cạnh gen đích mà dimer thụ thể liên kết.');
-card('hrecomplex', 'Dimer NR trên HRE với chất hoạt hóa và RNA polymerase', 'Phức hợp phiên mã', 'sigstate', ['Dimer NR trên HRE', 'với các chất đồng hoạt hóa'],
+card('hrecomplex', 'NR dimer on the HRE with coactivator and RNA polymerase', 'Transcription complex', 'sigstate', ['NR dimer on HRE', 'with coactivators'],
 ['transcription complex', 'nr dimer on the hre', 'nr dimer on the hre with coactivator and rna polymerase', 'nr dimer bound to the hre', 'transcription complex on the hre', 'receptor dimer on the hre'],
 'Phân tử thụ thể dimer liên kết với HRE cùng với chất hoạt hóa và RNA polymerase tập trung bên cạnh: quá trình phiên mã được kích hoạt.');
 card('mrna', 'mRNA', 'mRNA', 'sigstate', null,
 ['mrna', 'messenger rna', 'messenger ribonucleic acid', 'mrna (in the nucleus)', 'new mrna', 'mrna in the nucleus'],
 'RNA thông tin được sao chép từ gen đích.');
-card('mrnacyt', 'mRNA (trong tế bào chất)', 'mRNA trong tế bào chất', 'sigstate', ['mRNA', '(trong tế bào chất)'],
+card('mrnacyt', 'mRNA (in the cytoplasm)', 'mRNA in the cytoplasm', 'sigstate', ['mRNA', '(in the cytoplasm)'],
 ['mrna in the cytoplasm', 'mrna (in the cytoplasm)', 'cytoplasmic mrna', 'mrna outside the nucleus', 'exported mrna'],
 'Phân tử mRNA sau khi rời khỏi nhân tế bào qua lỗ màng nhân và đến được ribosome.');
-card('newprot', 'Protein mới (làm thay đổi chức năng tế bào)', 'Protein mới', 'sigstate', ['Protein mới', 'chức năng đã thay đổi'],
+card('newprot', 'New protein (changed cell function)', 'New protein', 'sigstate', ['New protein', 'changed function'],
 ['new protein', 'protein', 'new protein (changed cell function)', 'changed cell function', 'protein made from the mrna', 'newly made protein'],
 'Protein được tạo ra trên ribosome từ mRNA. Sự hiện diện của nó dẫn đến sự thay đổi chức năng tế bào ở giai đoạn cuối.');
 enzyme.gsalpha = {
-name: 'Tiểu đơn vị alpha Gs', short: 'Gs alpha', family: 'gprotein', region: 'sig', lines: ['Gs alpha', 'subunit'],
+name: 'Gs alpha subunit', short: 'Gs alpha', family: 'gprotein', region: 'sig', lines: ['Gs alpha', 'subunit'],
 aliases: ['gs alpha', 'gsalpha', 'gs-alpha', 'gs alpha subunit', 'stimulatory g protein alpha subunit', 'alpha subunit of gs', 'gs protein', 'stimulatory g protein', 'g alpha s'],
 note: 'Tiểu đơn vị alpha của protein G kích thích (Gs). Khi gắn GTP nó kích thích adenylate cyclase; hoạt tính GTPase nội tại của nó chuyển GTP thành GDP để tự tắt.'
 };
 enzyme.gialpha = {
-name: 'Tiểu đơn vị alpha Gi', short: 'Gi alpha', family: 'gprotein', region: 'sig', lines: ['Gi alpha', 'subunit'],
+name: 'Gi alpha subunit', short: 'Gi alpha', family: 'gprotein', region: 'sig', lines: ['Gi alpha', 'subunit'],
 aliases: ['gi alpha', 'gialpha', 'gi-alpha', 'gi alpha subunit', 'inhibitory g protein alpha subunit', 'alpha subunit of gi', 'gi protein', 'inhibitory g protein', 'g alpha i'],
 note: 'Tiểu đơn vị alpha của protein G ức chế (Gi). Khi gắn GTP nó ức chế adenylate cyclase.'
 };
 enzyme.a2r = {
-name: 'Thụ thể alpha2-adrenergic (ức chế)', short: 'Thụ thể Alpha2', family: 'receptor', region: 'sig', lines: ['thụ thể alpha2-adrenergic', 'receptor', '(inhibitory)'],
+name: 'Alpha2-adrenergic receptor (inhibitory)', short: 'Alpha2 receptor', family: 'receptor', region: 'sig', lines: ['Alpha2-adrenergic', 'receptor', '(inhibitory)'],
 aliases: ['alpha2 receptor', 'alpha2-receptor', 'alpha-2 receptor', 'alpha2-adrenergic receptor', 'alpha 2 adrenergic receptor', 'inhibitory alpha2-receptor', 'inhibitory receptor', 'inhibitory alpha2 receptor', 'alpha2-adrenergic receptor (inhibitory)'],
 note: 'Thụ thể ức chế. Chất tác động của nó hoạt hóa Gi làm giảm hoạt tính adenylate cyclase; ngược lại, thụ thể beta kích thích hoạt hóa Gs.'
 };
 enzyme.grk = {
-name: 'kinase thụ thể liên kết protein G (GRK)', short: 'GRK', ec: '2.7.11.16', family: 'kinase', region: 'sig', lines: ['protein liên kết G', 'kinase thụ thể', '(GRK)'],
+name: 'G protein-coupled receptor kinase (GRK)', short: 'GRK', ec: '2.7.11.16', family: 'kinase', region: 'sig', lines: ['G protein-coupled', 'receptor kinase', '(GRK)'],
 aliases: ['grk', 'g protein-coupled receptor kinase', 'g-protein receptor kinase', 'g protein receptor kinase', 'receptor kinase', 'bark', 'beta-adrenergic receptor kinase', 'grk2', 'g protein-coupled receptor kinase (grk)'],
 note: 'Enzyme kinase dùng ATP gắn một nhóm phosphat lên đuôi bào tương của thụ thể đã hoạt hóa.'
 };
@@ -3477,7 +3477,7 @@ aliases: ['fbpase-2', 'fbpase2', 'fructose-bisphosphatase-2', 'fructose bisphosp
 note: 'Enzyme phân giải fructose 2,6-bisphosphate thành fructose 6-phosphate. PKA phosphoryl hóa nó và làm tăng hoạt tính của nó. Đây không phải fructose 1,6-bisphosphatase (enzyme của tân tạo đường).'
 };
 enzyme.egfrp = {
-name: 'thụ thể EGF (EGFR)', short: 'EGFR', ec: '2.7.10.1', family: 'receptor', region: 'sig', lines: ['thụ thể EGF', '(EGFR)'],
+name: 'EGF receptor (EGFR)', short: 'EGFR', ec: '2.7.10.1', family: 'receptor', region: 'sig', lines: ['EGF receptor', '(EGFR)'],
 aliases: ['egfr', 'egf receptor', 'epidermal growth factor receptor', 'egf receptor (egfr)', 'erbb1', 'her1'],
 note: 'Một thụ thể tyrosine kinase lớp I có hai miền giàu cysteine. Nó dimer hóa khi gắn EGF và tự phosphoryl hóa các gốc tyrosine trên đuôi của mình.'
 };
@@ -3487,17 +3487,17 @@ aliases: ['grb2', 'grb-2', 'growth factor receptor-bound protein 2', 'grb2 adapt
 note: 'Protein tiếp hợp gắn vào một gốc phosphotyrosine trên thụ thể EGF và đưa SOS tới đó. Nó gắn thông qua một miền SH2.'
 };
 enzyme.sos = {
-name: 'SOS (Hệ số quy đổi RAS)', short: 'SOS', family: 'sigprotein', region: 'sig', lines: ['SOS (RAS', 'hệ số trao đổi)'],
+name: 'SOS (RAS exchange factor)', short: 'SOS', family: 'sigprotein', region: 'sig', lines: ['SOS (RAS', 'exchange factor)'],
 aliases: ['sos', 'son of sevenless', 'ras exchange factor', 'guanine nucleotide exchange factor', 'gef', 'ras gef', 'sos (ras exchange factor)', 'rasgef'],
 note: 'SOS được GRB2 đưa tới thụ thể và khiến RAS trao đổi GDP lấy GTP — đúng vai trò của yếu tố trao đổi nucleotide guanine (GEF).'
 };
 enzyme.rasp = {
-name: 'RAS (protein G nhỏ)', short: 'RAS', ec: '3.6.5.2', family: 'gprotein', region: 'sig',
+name: 'RAS (small G protein)', short: 'RAS', ec: '3.6.5.2', family: 'gprotein', region: 'sig',
 aliases: ['ras', 'ras protein', 'h-ras', 'ras gtpase', 'small g protein', 'monomeric g protein', 'ras (small g protein)'],
 note: 'Một protein G đơn phân giống tiểu đơn vị G alpha. RAS-GDP bất hoạt, gắn GTP sẽ hoạt hóa nó, và nó từ từ cắt GTP thành GDP. RAS hoạt động kích hoạt RAF và thúc đẩy phân chia tế bào.'
 };
 enzyme.rafp = {
-name: 'kinase RAF', short: 'RAF', ec: '2.7.11.1', family: 'kinase', region: 'sig',
+name: 'RAF kinase', short: 'RAF', ec: '2.7.11.1', family: 'kinase', region: 'sig',
 aliases: ['raf', 'raf kinase', 'c-raf', 'raf-1', 'raf1'],
 note: 'Enzyme kinase được RAS-GTP hoạt động bật lên. Nó hoạt hóa MEK.'
 };
@@ -3512,47 +3512,47 @@ aliases: ['mapk', 'map kinase', 'map kinase (mapk)', 'erk', 'erk1', 'erk2', 'mit
 note: 'Enzyme kinase được MEK hoạt hóa. Nó phosphoryl hóa MNK, RSK và MYC. Enzyme này còn được gọi là ERK.'
 };
 enzyme.mnkp = {
-name: 'MNK (kinase tương tác với MAPK)', short: 'MNK', ec: '2.7.11.1', family: 'kinase', region: 'sig',
+name: 'MNK (MAPK-interacting kinase)', short: 'MNK', ec: '2.7.11.1', family: 'kinase', region: 'sig',
 aliases: ['mnk', 'mnk kinase', 'mnk1', 'map kinase-interacting kinase', 'mapk-interacting kinase', 'mnk (mapk-interacting kinase)'],
 note: 'Một kinase được MAPK phosphoryl hóa. Trong nhiều sơ đồ, nó truyền tín hiệu tới CREB; các tài liệu khác nêu MSK hoặc RSK là kinase của CREB còn MNK phosphoryl hóa yếu tố dịch mã eIF4E.'
 };
 enzyme.rskp = {
-name: 'RSK (kinase S6 ribosome)', short: 'RSK', ec: '2.7.11.1', family: 'kinase', region: 'sig',
+name: 'RSK (ribosomal S6 kinase)', short: 'RSK', ec: '2.7.11.1', family: 'kinase', region: 'sig',
 aliases: ['rsk', 'rsk kinase', 'p90rsk', 'ribosomal s6 kinase', 'ribosomal protein s6 kinase', 'rsk1', 'rsk (ribosomal s6 kinase)'],
 note: 'Một kinase được MAPK phosphoryl hóa. Trong nhiều sơ đồ, nó truyền tín hiệu tới S6.'
 };
 enzyme.tfp = {
-name: 'Yếu tố phiên mã (CREB hoặc MYC)', short: 'Yếu tố phiên mã', family: 'sigprotein', region: 'sig', lines: ['Phiên âm', 'factor'],
+name: 'Transcription factor (CREB or MYC)', short: 'Transcription factor', family: 'sigprotein', region: 'sig', lines: ['Transcription', 'factor'],
 aliases: ['transcription factor', 'tf', 'transcription factors', 'phosphorylated transcription factor', 'transcription factor (creb or myc)', 'creb', 'myc', 'creb and myc', 'creb or myc'],
 note: 'Một protein mà sau khi được phosphoryl hóa sẽ bật sự biểu hiện của các gen. CREB và MYC là các yếu tố phiên mã; S6 thì không phải.'
 };
 enzyme.rasmut = {
-name: 'RAS bị đột biến (codon 12, 13 hoặc 61)', short: 'RAS đột biến', family: 'gprotein', region: 'sig', lines: ['RAS đột biến', '(codon 12, 13 hoặc 61)'],
+name: 'Mutated RAS (codon 12, 13 or 61)', short: 'Mutant RAS', family: 'gprotein', region: 'sig', lines: ['Mutated RAS', '(codon 12, 13 or 61)'],
 aliases: ['mutated ras', 'mutant ras', 'oncogenic ras', 'ras mutant', 'ras mutation', 'activating ras mutation', 'ras with a mutation at codon 12, 13 or 61'],
 note: 'RAS mang đột biến điểm tại codon 12, 13 hoặc 61 gần vùng gắn nucleotide, khiến hoạt tính GTPase của nó trở nên quá chậm và không còn đáp ứng với các protein giúp tăng tốc thủy phân GTP. RAS là tiền gen ung thư (oncogene) đột biến thường gặp nhất, dù TP53 bị đột biến ở nhiều loại ung thư hơn.'
 };
 enzyme.diffp = {
-name: 'Sự khuếch tán qua lớp màng lipid kép', short: 'Khuếch tán', family: 'nprocess', region: 'sig', lines: ['Sự khuếch tán qua', 'lớp màng lipid'],
+name: 'Khuếch tán qua lớp kép lipid', short: 'Khuếch tán', family: 'nprocess', region: 'sig', lines: ['Khuếch tán qua', 'lớp kép lipid'],
 aliases: ['diffusion', 'diffusion across the lipid bilayer', 'passive diffusion', 'simple diffusion', 'diffusion across the membrane', 'movement across the lipid bilayer', 'membrane diffusion'],
 note: 'Hormone steroid có tính không phân cực nên đi xuyên qua lớp kép lipid bằng khuếch tán đơn giản, không cần chất vận chuyển cũng không cần thụ thể mặt ngoài.'
 };
 enzyme.nr = {
-name: 'Thụ thể hạt nhân (NR)', short: 'NR', family: 'cellmachine', region: 'sig', lines: ['thụ thể hạt nhân', '(NR)'],
+name: 'Nuclear receptor (NR)', short: 'NR', family: 'cellmachine', region: 'sig', lines: ['Nuclear receptor', '(NR)'],
 aliases: ['nr', 'nuclear receptor', 'nuclear receptor (nr)', 'intracellular receptor', 'steroid receptor', 'steroid hormone receptor', 'glucocorticoid receptor', 'nuclear hormone receptor'],
 note: 'Thụ thể nội bào của hormone steroid, ký hiệu NR (minh họa bằng thụ thể glucocorticoid có miền gắn phối tử LBD và miền gắn DNA là DBD). Nó nằm nghỉ trong tế bào chất khi gắn với HSP; hormone làm thay đổi cấu hình, nó dimer hóa và trong nhân tế bào hoạt động như một yếu tố phiên mã gắn vào HRE.'
 };
 enzyme.hsp = {
-name: 'HSP (protein hỗ trợ Hsp70)', short: 'HSP', family: 'cellmachine', region: 'sig', lines: ['HSP', '(Protein Hsp70)'],
+name: 'HSP (Hsp70 chaperone)', short: 'HSP', family: 'cellmachine', region: 'sig', lines: ['HSP', '(Hsp70 chaperone)'],
 aliases: ['hsp', 'hsp70', 'heat shock protein', 'heat shock protein 70', 'hsp70 chaperone', 'chaperone', 'hsp (hsp70 chaperone)', 'hsp90', 'heat shock protein 90', 'hsp90 chaperone'],
 note: 'Protein chaperone sốc nhiệt giữ thụ thể trong tế bào chất. Nó được giải phóng khi hormone gắn vào, và nhiều sơ đồ ghi nhãn là Hsp70 hoặc đơn giản là HSP. Với các thụ thể steroid bào tương, chaperone được giải phóng thường là Hsp90 còn Hsp70 hỗ trợ lắp ghép, nên cả hai tên đều được chấp nhận.'
 };
 enzyme.nucpore = {
-name: 'Lỗ nhân', short: 'Lỗ nhân', family: 'cellmachine', region: 'sig',
+name: 'Nuclear pore', short: 'Nuclear pore', family: 'cellmachine', region: 'sig',
 aliases: ['nuclear pore', 'nuclear pore complex', 'npc', 'pore of the nuclear envelope', 'nuclear envelope pore'],
 note: 'Một phức hợp protein lớn tạo cổng xuyên qua màng kép của màng nhân. Dimer thụ thể đi vào qua đó và mRNA đi ra qua đó.'
 };
 enzyme.rnapol = {
-name: 'RNA polymerase', short: 'RNA polymerase', ec: '2.7.7.6', family: 'cellmachine', region: 'sig',
+name: 'RNA polymerase', short: 'RNA pol', ec: '2.7.7.6', family: 'cellmachine', region: 'sig',
 aliases: ['rna polymerase', 'rna pol', 'rnap', 'rna polymerase ii', 'rna pol ii', 'dna-directed rna polymerase'],
 note: 'Enzyme sao chép gen đích thành mRNA. Nó lắp ráp tại trình tự HRE cùng dimer thụ thể và một yếu tố đồng hoạt hóa (hoạt hóa phiên mã).'
 };
@@ -3595,26 +3595,26 @@ name: 'Pyridoxamine 5′-phosphate (PMP)', short: 'PMP', family: 'b6', region: '
 aliases: ['pmp', 'pyridoxamine phosphate', 'pyridoxamine 5-phosphate', 'pyridoxamine 5-phosphate (pmp)', 'pyridoxamine-5-phosphate', 'pyridoxamine-p', 'pyridoxamine 5-p'],
 note: 'Dạng mang nhóm amin của coenzyme: nó giữ nhóm amin giữa hai nửa của phản ứng chuyển amin. Nhóm aldehyde của PLP đã chuyển thành CH₂-NH₃⁺.'
 };
-card('plplys', 'PLP-Lys Schiff base (aldimine nội tại)', 'E-PLP', 'plpint', ['Nội bộ', 'aldimine (E-PLP)'],
+card('plplys', 'PLP-Lys Schiff base (internal aldimine)', 'E-PLP', 'plpint', ['Internal', 'aldimine (E-PLP)'],
 ['internal aldimine', 'e-plp', 'plp-lys schiff base', 'plp-lysine schiff base', 'plp-enzyme schiff base', 'plp-lys', 'enzyme-bound plp', 'internal aldimine (e-plp)', 'plp schiff base', 'schiff base with lysine', 'enzyme-plp'],
 'Dạng nghỉ của transaminase, với coenzyme liên kết với nhóm amino của lysine tại vị trí hoạt động thông qua liên kết C=N.');
-card('extald', 'Aldimine ngoại bào (PLP-amino acid Schiff base)', 'Aldimine ngoại bào', 'plpint', ['Axit amin PLP', 'Cơ sở Schiff'],
+card('extald', 'External aldimine (PLP-amino acid Schiff base)', 'External aldimine', 'plpint', ['PLP-amino acid', 'Schiff base'],
 ['external aldimine', 'plp-aspartate schiff base', 'plp-amino acid schiff base', 'amino acid-plp schiff base', 'aspartate-plp schiff base', 'external aldimine (plp-amino acid)', 'transaldimination product', 'plp-asp', 'external schiff base'],
-'PLP liên kết với nhóm amino của axit amin cơ chất thông qua liên kết C=N, sau khi cơ chất đã đẩy lysine ra ngoài.');
-card('quin', 'Chất trung gian quinonoid', 'Quinonoid', 'plpint', null,
+'PLP liên kết với nhóm amino của amino acid cơ chất thông qua liên kết C=N, sau khi cơ chất đã đẩy lysine ra ngoài.');
+card('quin', 'Quinonoid intermediate', 'Quinonoid', 'plpint', null,
 ['quinonoid', 'quinonoid intermediate', 'quinonoid form', 'the quinonoid', 'quinonoid species'],
-'Chất trung gian hình thành khi nguyên tử cacbon α của chất nền mất đi một proton: các electron được phân bố trên vòng PLP, hoạt động như một bẫy electron.');
+'Chất trung gian hình thành khi nguyên tử carbon α của chất nền mất đi một proton: các electron được phân bố trên vòng PLP, hoạt động như một bẫy electron.');
 card('ket', 'Ketimine', 'Ketimine', 'plpint', null,
 ['ketimine', 'ketimine intermediate', 'plp ketimine', 'the ketimine', 'pmp-keto acid schiff base'],
-'Chất trung gian với liên kết C=N hiện nằm ở cacbon α cũ, nơi khung cacbon đã trở thành một axit keto vẫn liên kết với PMP; nước phân tách nó thành PMP và axit keto.');
-card('mprot', 'Protein cơ bắp', 'Protein cơ bắp', 'tissuepool', null,
+'Chất trung gian với liên kết C=N hiện nằm ở carbon α cũ, nơi khung carbon đã trở thành một keto acid vẫn liên kết với PMP; nước phân tách nó thành PMP và keto acid.');
+card('mprot', 'Muscle protein', 'Muscle protein', 'tissuepool', null,
 ['muscle protein', 'muscle proteins', 'protein of the muscle', 'skeletal muscle protein', 'skeletal muscle proteins'],
-'Protein của cơ xương là nguồn cung cấp các axit amin và nhóm amin trong chu trình.');
-card('maa', 'Axit amin', 'Axit amin', 'tissuepool', null,
+'Protein của cơ xương là nguồn cung cấp các amino acid và nhóm amin trong chu trình.');
+card('maa', 'Amino acids', 'Amino acids', 'tissuepool', null,
 ['amino acids', 'amino acid', 'free amino acids', 'the amino acids', 'muscle amino acids', 'amino acid pool'],
-'Các axit amin tự do được giải phóng khi protein cơ bị phân giải, là nguồn cung cấp các nhóm amin của nó.');
+'Các amino acid tự do được giải phóng khi protein cơ bị phân giải, là nguồn cung cấp các nhóm amin của nó.');
 molecule.pglactone = {
-name: '6-Phosphoglucono-δ-lacton', short: '6PGL', family: 'sugar', region: 'nitro', lines: ['6-Phospho-', 'gluconolactone'],
+name: '6-Phosphoglucono-δ-lactone', short: '6PGL', family: 'sugar', region: 'nitro', lines: ['6-Phospho-', 'gluconolactone'],
 aliases: ['6-phosphoglucono-delta-lactone', '6-phosphoglucono-δ-lactone', '6-phosphoglucono-lactone', '6-phosphogluconolactone', '6-phosphoglucono-1,5-lactone', '6pgl', '6-pgl', '6-phospho-d-glucono-1,5-lactone', 'phosphogluconolactone', '6-phosphoglucono delta lactone'],
 note: 'Ester vòng do glucose 6-phosphate dehydrogenase tạo thành bằng cách oxi hóa carbon 1 của glucose 6-phosphate. Đây là sản phẩm đầu tiên của con đường và lactonase sẽ mở vòng của nó ở bước tiếp theo.'
 };
@@ -3634,7 +3634,7 @@ aliases: ['glycine', 'gly', 'aminoacetic acid', 'aminoethanoic acid', 'glycocoll
 note: 'Amino acid đơn giản nhất, chỉ có một nguyên tử hydro làm mạch bên. Trong tổng hợp purine, nó cung cấp bộ khung của vòng gồm C4, C5 và N7.'
 };
 molecule.pra = {
-name: 'Phosphoribosylamine (PRA)', short: 'PRA', family: 'nucint', region: 'nitro', lines: ['Phosphoribosyl-', 'amin (PRA)'],
+name: 'Phosphoribosylamine (PRA)', short: 'PRA', family: 'nucint', region: 'nitro', lines: ['Phosphoribosyl-', 'amine (PRA)'],
 aliases: ['pra', 'phosphoribosylamine', '5-phosphoribosylamine', '5-phospho-beta-d-ribosylamine', 'phosphoribosylamine (pra)', '5-phosphoribosyl-1-amine', 'phosphoribosyl amine', '5-phosphoribosylamine (pra)', 'beta-5-phosphoribosylamine'],
 note: 'Ribose 5-phosphate gắn nhóm amin ở carbon 1 dạng cấu hình β: nitơ amide của glutamine đã thay thế nhóm pyrophosphate của PRPP. Đây là chất trung gian đầu tiên của tổng hợp purine và là nguồn cung cấp N9 của vòng.'
 };
@@ -3649,7 +3649,7 @@ aliases: ['fgar', 'formylglycinamide ribonucleotide', 'formylglycinamide ribonuc
 note: 'GAR gắn thêm nhóm formyl lên nhóm amin của đơn vị glycine. Carbon formyl sẽ trở thành C8 của vòng.'
 };
 molecule.fgam = {
-name: 'Ribonucleotide formylglycinamidine (FGAM)', short: 'FGAM', family: 'nucint', region: 'nitro', lines: ['Formylglycinamidine', 'ribotide (FGAM)'],
+name: 'Formylglycinamidine ribonucleotide (FGAM)', short: 'FGAM', family: 'nucint', region: 'nitro', lines: ['Formylglycinamidine', 'ribotide (FGAM)'],
 aliases: ['fgam', 'formylglycinamidine ribonucleotide', 'formylglycinamidine ribonucleotide (fgam)', 'phosphoribosylformylglycinamidine', '5-phosphoribosyl-n-formylglycinamidine', 'formylglycinamidine ribotide', 'formylglycineamidine ribonucleotide', 'formylglycinamidine ribonucleotide (fgam)'],
 note: 'FGAR trong đó oxy amide được thay bằng một nitơ imine, tạo thành amidine. Nguyên tử nitơ đó lấy từ một phân tử glutamine thứ hai và sẽ trở thành N3 của vòng.'
 };
@@ -3709,22 +3709,22 @@ aliases: ['proteolysis', 'protein breakdown', 'protein degradation', 'protein ca
 note: 'Các protease phân cắt protein của mô thành các amino acid.'
 };
 enzyme.procdeam = {
-name: 'Khử amin của axit amin', short: 'Khử amin', family: 'nprocess', region: 'nitro', lines: ['Khử amin của', 'axit amin'],
+name: 'Khử amin của amino acid', short: 'Khử amin', family: 'nprocess', region: 'nitro', lines: ['Khử amin của', 'amino acid'],
 aliases: ['deamination', 'amino acid deamination', 'removal of amino groups', 'deamination of amino acids', 'amino group removal', 'release of ammonium', 'loss of amino groups'],
 note: 'Quá trình tách nhóm amin của amino acid để giải phóng dưới dạng NH₄⁺. Trong tế bào, quá trình này chủ yếu gồm phản ứng chuyển amin sang α-ketoglutarate tiếp nối bởi glutamate dehydrogenase.'
 };
 enzyme.procblood = {
-name: 'Vận chuyển trong máu', short: 'Máu', family: 'nprocess', region: 'nitro', lines: ['Vận tải trong', 'máu'],
+name: 'Vận chuyển trong máu', short: 'Máu', family: 'nprocess', region: 'nitro', lines: ['Vận chuyển', 'trong máu'],
 aliases: ['blood', 'bloodstream', 'the blood', 'transport in the blood', 'blood transport', 'circulation', 'blood circulation', 'carried by the blood', 'transport by the blood', 'via the blood', 'blood flow', 'through the blood'],
 note: 'Máu vận chuyển các phân tử từ mô này sang mô khác: lactate từ cơ về gan và glucose quay lại cơ, alanine từ cơ về gan. Đây là quá trình vận chuyển chứ không phải phản ứng hóa học, nên không có enzyme xúc tác.'
 };
 enzyme.procgng = {
-name: 'Quá trình tân tạo glucose', short: 'Quá trình tân tạo glucose', family: 'process', region: 'nitro',
+name: 'Tân tạo glucose', short: 'Tân tạo glucose', family: 'process', region: 'nitro',
 aliases: ['gluconeogenesis', 'glucose synthesis', 'glucose synthesis from pyruvate', 'gng', 'making glucose', 'de novo glucose synthesis', 'glucose production'],
 note: 'Con đường ở gan tổng hợp glucose từ pyruvate, lactate, alanine và glycerol. Nó tiêu tốn sáu liên kết phosphat giàu năng lượng cho mỗi phân tử glucose, gồm 4 ATP và 2 GTP.'
 };
 enzyme.procurea = {
-name: 'Chu trình urê', short: 'Chu trình urê', family: 'nprocess', region: 'nitro',
+name: 'Chu trình urea', short: 'Chu trình urea', family: 'nprocess', region: 'nitro',
 aliases: ['urea cycle', 'ornithine cycle', 'krebs-henseleit cycle', 'krebs henseleit cycle', 'urea synthesis', 'ureagenesis', 'urea cycle (ornithine cycle)', 'making urea'],
 note: 'Con đường ở gan chuyển NH₄⁺ thành ure để bài tiết. Nó bắt đầu bằng carbamoyl phosphate trong chất nền ty thể và kết thúc bằng arginase ở bào tương.'
 };
@@ -3784,7 +3784,7 @@ aliases: ['saicar synthetase', 'saicar synthase', 'phosphoribosylaminoimidazoles
 note: 'Enzyme tiêu tốn ATP để nối aspartate vào nhóm carboxylate của CAIR.'
 };
 enzyme.adsl = {
-name: 'Adenosuccinate lyase', short: 'Adenylosuccinate lyase', ec: '4.3.2.2', family: 'lyase', region: 'nitro', lines: ['Adenosuccinate', 'lyase'],
+name: 'Adenylosuccinate lyase', short: 'Adenylosuccinate lyase', ec: '4.3.2.2', family: 'lyase', region: 'nitro', lines: ['Adenylosuccinate', 'lyase'],
 aliases: ['adenylosuccinate lyase', 'adenylosuccinase', 'adsl', 'saicar lyase', 'succinylaminoimidazolecarboxamide ribotide lyase', 'adenylosuccinate lyase (adsl)'],
 note: 'Enzyme lyase tách fumarate khỏi SAICAR trong tổng hợp purine và khỏi adenylosuccinate trên nhánh tạo AMP. Cả hai phản ứng đều do cùng một enzyme xúc tác.'
 };
@@ -3809,7 +3809,7 @@ aliases: ['dhodh', 'dihydroorotate dehydrogenase', 'dho dehydrogenase', 'dhodh (
 note: 'Enzyme còn gọi là "DHO dehydrogenase". Nó oxi hóa dihydroorotate thành orotate với coenzyme Q làm chất nhận electron; ở người, enzyme này nằm trên màng trong ty thể.'
 };
 enzyme.oprt = {
-name: 'Ortate phosphoribosyltransferase', short: 'OPRT', ec: '2.4.2.10', family: 'transferase', region: 'nitro', lines: ['Orotate phospho-', 'ribosyltransferase'],
+name: 'Orotate phosphoribosyltransferase', short: 'OPRT', ec: '2.4.2.10', family: 'transferase', region: 'nitro', lines: ['Orotate phospho-', 'ribosyltransferase'],
 aliases: ['oprt', 'orotate phosphoribosyltransferase', 'orotate phosphoribosyl transferase', 'orotate pribosyltransferase', 'oprtase', 'orotate phosphoribosyltransferase (oprt)'],
 note: 'Enzyme gắn phần ribose phosphate của PRPP lên orotate và giải phóng pyrophosphate.'
 };
@@ -3854,7 +3854,7 @@ aliases: ['qh2', 'ubiquinol', 'coenzyme qh2', 'reduced coenzyme q', 'reduced ubi
 note: 'Dạng khử của coenzyme Q. Dihydroorotate dehydrogenase chuyển electron cho coenzyme Q tạo QH₂, sau đó chuỗi hô hấp sẽ tái oxi hóa chất này.'
 };
 molecule.adsucc = {
-name: 'Adenosuccinate', short: 'Adenylosuccinate', family: 'nucleotide', region: 'nitro', lines: ['Adenylo-', 'succinate'],
+name: 'Adenylosuccinate', short: 'Adenylosuccinate', family: 'nucleotide', region: 'nitro', lines: ['Adenylo-', 'succinate'],
 aliases: ['adenylosuccinate', 'adenylosuccinic acid', 'succinyl-amp', 'n6-succinyl-amp', 'succinoadenosine monophosphate', 'succinyladenosine monophosphate', 'amps', 's-amp', 'adenylosuccinate (s-amp)', 'n6-(1,2-dicarboxyethyl)-amp'],
 note: 'IMP đã gắn nhóm amin của aspartate tại C6 với bộ khung carbon của aspartate vẫn còn treo trên đó. Adenylosuccinate lyase cắt bộ khung đó ra thành fumarate, để lại AMP.'
 };
@@ -4039,7 +4039,7 @@ aliases: ['hmg-coa', 'hmgcoa', 'hmg coa', '3-hydroxy-3-methylglutaryl-coa', 'bet
 note: 'Thioester 6 carbon mang nhóm hydroxyl và nhóm methyl trên carbon 3, tạo thành khi nước cộng vào liên kết đôi của 3-methylglutaconyl-CoA. HMG-CoA lyase phân cắt nó thành acetoacetate và acetyl-CoA; chính phân tử này cũng là điểm rẽ nhánh của tổng hợp thể ceton và cholesterol.'
 };
 enzyme.adss = {
-name: 'Adenylosuccinate synthetase', short: 'Adenylosuccinate synthetase', ec: '6.3.4.4', family: 'ligase', region: 'nitro', lines: ['Adenosuccinate', 'synthetase'],
+name: 'Adenylosuccinate synthetase', short: 'Adenylosuccinate synthetase', ec: '6.3.4.4', family: 'ligase', region: 'nitro', lines: ['Adenylosuccinate', 'synthetase'],
 aliases: ['adenylosuccinate synthetase', 'adenylosuccinate synthase', 'adss', 'imp-aspartate ligase', 'adenylosuccinate synthetase (adss)', 'succinyl-amp synthetase', 'sadenylosuccinate synthetase'],
 note: 'Enzyme nối nhóm amin của aspartate vào C6 của IMP và tiêu tốn GTP chứ không phải ATP: GTP chuyển thành GDP và Pᵢ. Nhánh tạo AMP được trả bằng GTP còn nhánh tạo GMP được trả bằng ATP, giúp giữ cân bằng giữa hai loại nucleotide.'
 };
@@ -4079,7 +4079,7 @@ aliases: ['phenylalanine hydroxylase', 'pah', 'phenylalanine 4-hydroxylase', 'ph
 note: 'Enzyme monooxygenase gắn một nguyên tử của O₂ lên vòng của phenylalanine (ở vị trí para so với mạch bên) để tạo tyrosine; nguyên tử oxy còn lại đi vào nước. Tetrahydrobiopterin cung cấp electron và bị oxi hóa thành dihydrobiopterin. Thiếu hụt enzyme này gây phenylketon niệu.'
 };
 enzyme.tat = {
-name: 'Tyrosine aminotransferase', short: 'Tyr aminotransferase', ec: '2.6.1.5', family: 'transferase', region: 'nitro', lines: ['Tyrosin', 'aminotransferase'],
+name: 'Tyrosine aminotransferase', short: 'Tyr aminotransferase', ec: '2.6.1.5', family: 'transferase', region: 'nitro', lines: ['Tyrosine', 'aminotransferase'],
 aliases: ['tyrosine aminotransferase', 'tyrosine transaminase', 'tat', 'tyr aminotransferase', 'tyrosine aminotransferase (tat)', 'tyrosine-alpha-ketoglutarate aminotransferase', 'l-tyrosine aminotransferase'],
 note: 'Enzyme transaminase dùng PLP chuyển nhóm amin của tyrosine sang α-ketoglutarate, tạo glutamate và acid keto 4-hydroxyphenylpyruvate. Thiếu hụt nó gây tyrosin máu type II.'
 };
@@ -4104,12 +4104,12 @@ aliases: ['fumarylacetoacetase', 'fumarylacetoacetate hydrolase', 'fah', 'faah',
 note: 'Enzyme hydrolase dùng nước cắt fumarylacetoacetate thành fumarate và acetoacetate — bước cuối cùng của con đường. Thiếu hụt nó gây tyrosin máu type I, trong đó fumarylacetoacetate và sản phẩm phụ succinylacetone tích tụ.'
 };
 enzyme.bcat = {
-name: 'Aminotransferase chuỗi nhánh', short: 'BCAT', ec: '2.6.1.42', family: 'transferase', region: 'nitro', lines: ['Chuỗi nhánh', 'aminotransferase'],
+name: 'Branched-chain aminotransferase', short: 'BCAT', ec: '2.6.1.42', family: 'transferase', region: 'nitro', lines: ['Branched-chain', 'aminotransferase'],
 aliases: ['branched-chain aminotransferase', 'branched-chain amino acid aminotransferase', 'branched chain aminotransferase', 'bcat', 'bcat1', 'bcat2', 'branched-chain amino acid transaminase', 'branched-chain transaminase', 'bcaa aminotransferase', 'bcaa transaminase', 'branched-chain aminotransferase (bcat)'],
 note: 'Enzyme transaminase dùng PLP dùng chung cho valine, isoleucine và leucine: chuyển nhóm amin của chúng sang α-ketoglutarate, tạo glutamate và α-keto acid mạch nhánh. Nó hoạt động chủ yếu ở cơ, đó là lý do các amino acid mạch nhánh đi qua gan mà ít bị chuyển hóa sau bữa ăn.'
 };
 enzyme.bckdh = {
-name: 'Phức hợp dehydrogenase axit α-keto mạch nhánh', short: 'BCKDH', ec: '1.2.4.4', family: 'dehydrogenase', region: 'nitro', lines: ['α-keto mạch nhánh', 'dehydrogenase axit'],
+name: 'Branched-chain α-keto acid dehydrogenase complex', short: 'BCKDH', ec: '1.2.4.4', family: 'dehydrogenase', region: 'nitro', lines: ['Branched-chain α-keto', 'acid dehydrogenase'],
 aliases: ['branched-chain alpha-keto acid dehydrogenase complex', 'branched-chain α-keto acid dehydrogenase complex', 'branched-chain alpha-keto acid dehydrogenase', 'branched-chain keto acid dehydrogenase', 'branched chain alpha-keto acid dehydrogenase', 'bckdh', 'bckdh complex', 'bckd', 'bckad', 'bckdc', 'branched-chain alpha-ketoacid dehydrogenase', 'branched-chain 2-oxo acid dehydrogenase', 'bcka dehydrogenase', 'branched-chain alpha-keto acid dehydrogenase (bckdh)'],
 note: 'Phức hợp đa enzyme dùng chung cho cả ba acid keto: tách carbon carboxyl thành CO₂, oxi hóa phần còn lại bằng NAD⁺ và gắn lên coenzyme A, dùng cùng năm coenzyme (TPP, lipoate, FAD, NAD⁺, CoA) như pyruvate dehydrogenase. Khi nó khiếm khuyết, các acid keto tràn ra nước tiểu có mùi siro cây phong (bệnh nước tiểu mùi siro phong — MSUD).'
 };
@@ -4129,12 +4129,12 @@ aliases: ['3-hydroxyisobutyrate dehydrogenase', 'hydroxyisobutyrate dehydrogenas
 note: 'NAD⁺ dehydrogenase oxi hóa nhóm rượu của 3-hydroxyisobutyrate thành nhóm aldehyde của methylmalonate semialdehyde.'
 };
 enzyme.mmsdh = {
-name: 'Methylmalonate semialdehyde dehydrogenase', short: 'MMSA dehydrogenase', ec: '1.2.1.27', family: 'dehydrogenase', region: 'nitro', lines: ['Methylmalonate bán phần', 'aldehyde dehydrogenase'],
+name: 'Methylmalonate semialdehyde dehydrogenase', short: 'MMSA dehydrogenase', ec: '1.2.1.27', family: 'dehydrogenase', region: 'nitro', lines: ['Methylmalonate semi-', 'aldehyde dehydrogenase'],
 aliases: ['methylmalonate semialdehyde dehydrogenase', 'methylmalonate-semialdehyde dehydrogenase', 'methylmalonic semialdehyde dehydrogenase', 'mmsdh', 'mmsa dehydrogenase', 'aldh6a1', 'methylmalonate semialdehyde dehydrogenase (acylating)', 'mmsa dh', 'methylmalonate semialdehyde dehydrogenase (aldh6a1)'],
 note: 'Enzyme aldehyde dehydrogenase acyl hóa ở cuối con đường valine: oxi hóa nhóm aldehyde của methylmalonate semialdehyde gắn lên coenzyme A bằng NAD⁺ và giải phóng carbon carboxyl thành CO₂, tạo propionyl-CoA.'
 };
 enzyme.sbcad = {
-name: 'Dehydrogenase acyl-CoA chuỗi ngắn/nhánh', short: 'SBCAD', ec: '1.3.8.5', family: 'dehydrogenase', region: 'nitro', lines: ['Chuỗi ngắn/phân nhánh', 'acyl-CoA dehydrogenase'],
+name: 'Short/branched-chain acyl-CoA dehydrogenase', short: 'SBCAD', ec: '1.3.8.5', family: 'dehydrogenase', region: 'nitro', lines: ['Short/branched-chain', 'acyl-CoA dehydrogenase'],
 aliases: ['short/branched-chain acyl-coa dehydrogenase', 'short branched-chain acyl-coa dehydrogenase', 'short-branched chain acyl-coa dehydrogenase', 'sbcad', 'acadsb', '2-methylbutyryl-coa dehydrogenase', 'alpha-methylbutyryl-coa dehydrogenase', '2-methyl-branched-chain acyl-coa dehydrogenase', 'short/branched chain acyl-coa dehydrogenase (acadsb)', 'branched-chain acyl-coa dehydrogenase'],
 note: 'FAD dehydrogenase của con đường isoleucine: tách hai hydro khỏi 2-methylbutyryl-CoA để tạo liên kết đôi trans của tiglyl-CoA.'
 };

@@ -2631,6 +2631,12 @@ margin: 0;
 font: 700 13px/1.3 var(--mg-font);
 color: var(--mg-ink-soft);
 }
+.mgq-lang-tip {
+margin: 6px 0 0;
+font: 600 12px/1.35 var(--mg-font);
+color: var(--mg-ink-soft);
+opacity: 0.92;
+}
 .mgq-feedback {
 min-height: 1.3em;
 margin: 0;
@@ -3203,6 +3209,12 @@ border-color: var(--mg-wrong);
 width: 100%;
 min-height: 48px;
 font-size: 18px;
+}
+.mgq-typing-note {
+margin: 2px 0 0;
+font: 600 12px/1.35 var(--mg-font);
+color: var(--mg-ink-soft);
+text-align: center;
 }
 .mgq-leave {
 display: grid;

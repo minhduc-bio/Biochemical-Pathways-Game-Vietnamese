@@ -53,7 +53,7 @@ aliases: ['phosphoenolpyruvate', 'pep', 'phosphoenol pyruvate', 'phosphoenolpyru
 note: 'Sở hữu thế năng chuyển nhóm phosphoryl cao nhất trong tất cả các chất trung gian của đường phân, vì dạng enol của pyruvate bị khóa trong nó rất kém bền.'
 },
 pyruvate: {
-name: 'Pyruvat', short: 'Pyr', family: 'c3',
+name: 'Pyruvate', short: 'Pyr', family: 'c3',
 aliases: ['pyruvate', 'pyruvic acid', 'pyr'],
 note: 'Sản phẩm cuối cùng của đường phân. Khi có oxy, nó được vận chuyển vào ty thể và chuyển thành acetyl-CoA; khi không có oxy, nó trải qua lên men, ví dụ tạo thành lactate.'
 },
@@ -83,7 +83,7 @@ aliases: ['succinyl-coa', 'succinylcoa', 'succinyl coenzyme a', 'succ-coa'],
 note: 'Bốn carbon gắn trên liên kết thioester với coenzyme A. Liên kết thioester là nguồn năng lượng cho bước tiếp theo.'
 },
 succinate: {
-name: 'Succinat', short: 'Succ', family: 'acid',
+name: 'Succinate', short: 'Succ', family: 'acid',
 aliases: ['succinate', 'succinic acid', 'succ', 'succinic', 'butanedioic acid', 'butanedioate'],
 note: 'Một dicarboxylate 4 carbon đối xứng không có nhóm chức nào khác ngoài hai nhóm carboxylate.'
 },
@@ -103,7 +103,7 @@ aliases: ['oxaloacetate', 'oaa', 'oxaloacetic acid', 'oxalacetate', 'oxaloacetic
 note: 'Chất nhận 4 carbon. Mỗi vòng của chu trình đều tái tạo chất này, đó là lý do con đường này khép kín thành chu trình.'
 },
 ammonium: {
-name: 'Amoni', short: 'NH₄⁺', family: 'nitrogen',
+name: 'Ammonium', short: 'NH₄⁺', family: 'nitrogen',
 aliases: ['ammonium', 'ammonium ion', 'nh4+', 'nh4', 'nh4 ion', 'ammonium cation', 'ammonia'],
 note: 'Chất thải nitơ độc hại từ quá trình phân giải amino acid. Ở pH tế bào hầu như toàn bộ tồn tại ở dạng proton hóa (như hình vẽ); gan chuyển nó thành ure trước khi nó kịp tích tụ trong máu.'
 },
@@ -133,7 +133,7 @@ aliases: ['arginine', 'arg', 'l-arginine', '2-amino-5-guanidinopentanoic acid'],
 note: 'Amino acid mang nhóm guanidino ở mạch bên. Gan tổng hợp nó trong chu trình ure, nhưng nó cũng được hấp thu từ protein thức ăn và dùng để tạo nitric oxide, creatine và protein.'
 },
 urea: {
-name: 'Urê', short: 'Urê', family: 'nitrogen',
+name: 'Urea', short: 'Urea', family: 'nitrogen',
 aliases: ['urea', 'carbamide', 'carbonyl diamide', 'methanediamide', 'nh2conh2', 'h2nconh2', 'co(nh2)2', 'ch4n2o'],
 note: 'Một phân tử nhỏ, trung hòa, tan rất tốt với hai nguyên tử nitơ (một từ ammonium và một từ aspartate) và một carbon từ bicarbonate. Nó rời gan vào máu và được thận bài tiết qua nước tiểu.'
 },
@@ -159,22 +159,22 @@ aliases: ['nadh', 'nadh + h+', 'reduced nad', 'nicotinamide adenine dinucleotide
 note: 'Chất mang electron dạng khử được tạo ra từ đường phân, phản ứng nối và chu trình TCA. Nó chuyển hai electron của mình cho Phức hợp I. Được vẽ dưới dạng vòng nicotinamide khử; R đại diện cho phần ADP-ribose.'
 },
 etcfadh2: {
-name: 'FADH\u2082', short: 'FADH\u2082', family: 'etc', formula: 'C27H35N9O15P2', twin: { kind: 'cofactor', id: 'fadh2' },
+name: 'FADH₂', short: 'FADH₂', family: 'etc', formula: 'C27H35N9O15P2', twin: { kind: 'cofactor', id: 'fadh2' },
 aliases: ['fadh2', 'reduced fad', 'flavin adenine dinucleotide (reduced)'],
 note: 'Flavin dạng khử do succinate dehydrogenase tạo ra. Các electron của nó đi vào chuỗi ở Phức hợp II, thấp hơn Phức hợp I, nên mỗi FADH₂ tạo ra ít ATP hơn NADH (khoảng 1,5 so với 2,5). Được vẽ dưới dạng vòng flavin khử; R đại diện cho phần ribityl-ADP.'
 },
 ubiquinol: {
-name: 'Ubiquinol (QH\u2082)', short: 'QH\u2082', family: 'etc', formula: 'C9H11O4-R',
+name: 'Ubiquinol (QH₂)', short: 'QH₂', family: 'etc', formula: 'C9H11O4-R',
 aliases: ['ubiquinol', 'qh2', 'coqh2', 'coenzyme q (reduced)', 'reduced coenzyme q', 'reduced ubiquinone', 'ubiquinol-10', 'coenzyme qh2', 'uqh2', 'ubiquinol (uqh2)'],
 note: 'Dạng khử của coenzyme Q (vẽ phần đầu, đuôi isoprenoid dài là R). Là chất mang tan trong lipid khuếch tán trong màng trong ty thể, thu gom electron từ Phức hợp I và II rồi chuyển tới Phức hợp III.'
 },
 cytcred: {
-name: 'Cytochrome c (dạng khử)', short: 'Cyt c', family: 'etc',
+name: 'Cytochrome c (reduced)', short: 'Cyt c', family: 'etc',
 aliases: ['cytochrome c', 'cyt c', 'cytochrome c (fe2+)', 'reduced cytochrome c', 'ferrocytochrome c', 'cytochrome c reduced', 'cyt c red', 'cyt c (fe2+)'],
 note: 'Một protein heme nhỏ vận chuyển từng electron một qua khoang gian màng từ Phức hợp III sang Phức hợp IV. Ion sắt của nó luân chuyển giữa Fe²⁺ (dạng khử) và Fe³⁺ (dạng oxi hóa). Được vẽ dưới dạng nhóm heme (sắt trong vòng porphyrin); phần còn lại của phân tử là protein.'
 },
 etcwater: {
-name: 'Nước', short: 'H\u2082O', family: 'etc', twin: { kind: 'cofactor', id: 'h2o' },
+name: 'Water', short: 'H₂O', family: 'etc', twin: { kind: 'cofactor', id: 'h2o' },
 aliases: ['water', 'h2o'],
 note: 'Sản phẩm cuối cùng của chuỗi: oxy — chất nhận electron cuối cùng — bị khử thành nước.'
 },
@@ -194,12 +194,12 @@ aliases: ['ubiquinone', 'coenzyme q', 'coq', 'coq10', 'coenzyme q10', 'q10', 'ox
 note: 'Dạng oxi hóa của coenzyme Q, chất nhận electron tại Phức hợp I và II.'
 },
 cytcoxm: {
-name: 'Cytochrome c (dạng oxy hóa)', short: 'Cyt c ox', family: 'etc', twin: { kind: 'cofactor', id: 'cytcox' }, decoy: true,
+name: 'Cytochrome c (oxidized)', short: 'Cyt c ox', family: 'etc', twin: { kind: 'cofactor', id: 'cytcox' }, decoy: true,
 aliases: ['cytochrome c (fe3+)', 'cytochrome c oxidized', 'oxidized cytochrome c', 'ferricytochrome c', 'cyt c ox', 'cyt c (fe3+)'],
 note: 'Cytochrome c với sắt ở trạng thái Fe³⁺, sẵn sàng nhận một electron từ Phức hợp III. Được vẽ dưới dạng nhóm heme (sắt trong vòng porphyrin); phần còn lại của phân tử là protein.'
 },
 etcnad: {
-name: 'NAD\u207a', short: 'NAD\u207a', family: 'etc', formula: 'C21H28N7O14P2+', twin: { kind: 'cofactor', id: 'nad' }, decoy: true,
+name: 'NAD⁺', short: 'NAD⁺', family: 'etc', formula: 'C21H28N7O14P2+', twin: { kind: 'cofactor', id: 'nad' }, decoy: true,
 aliases: ['nad+', 'nad', 'nad(+)', 'oxidized nad', 'nicotinamide adenine dinucleotide'],
 note: 'Dạng oxi hóa, được tái tạo tại Phức hợp I. Được vẽ dưới dạng vòng nicotinamide oxi hóa; R đại diện cho phần ADP-ribose.'
 },
@@ -209,7 +209,7 @@ aliases: ['fad', 'oxidized fad', 'flavin adenine dinucleotide'],
 note: 'Flavin dạng oxi hóa, được tái tạo tại Phức hợp II. Được vẽ dưới dạng vòng flavin oxi hóa; R đại diện cho phần ribityl-ADP.'
 },
 etco2: {
-name: 'Oxy (O₂)', short: 'O\u2082', family: 'etc', twin: { kind: 'cofactor', id: 'o2' }, decoy: true,
+name: 'Oxygen (O₂)', short: 'O₂', family: 'etc', twin: { kind: 'cofactor', id: 'o2' }, decoy: true,
 aliases: ['o2', 'oxygen', 'molecular oxygen', 'dioxygen'],
 note: 'Chất nhận electron cuối cùng của hô hấp hiếu khí.'
 },
@@ -219,7 +219,7 @@ aliases: ['fmn', 'fmnh2', 'fmnh\u2082', 'flavin mononucleotide', 'reduced fmn', 
 note: 'Flavin mononucleotide, dẫn xuất của riboflavin (vitamin B2) gắn trong Phức hợp I. Đây là chất nhận đầu tiên: nó nhận hai electron và hai H⁺ từ NADH rồi chuyển từng electron một tới các trung tâm sắt-lưu huỳnh. Được vẽ ở dạng FMNH₂ (dạng đã nhận electron); R đại diện cho phần ribityl phosphate.'
 },
 fes: {
-name: 'Trung tâm sắt-lưu huỳnh (Fe-S)', short: 'Fe-S', family: 'etc',
+name: 'Iron-sulfur center (Fe-S)', short: 'Fe-S', family: 'etc',
 aliases: ['iron-sulfur center', 'iron sulfur center', 'iron-sulfur cluster', 'iron sulfur cluster', 'fe-s', 'fes', 'fe-s center', 'fe-s cluster', 'fe-s protein', 'iron-sulfur protein', 'iron sulfur protein', '2fe-2s', '4fe-4s', '[2fe-2s]', '[4fe-4s]', 'iron-sulfur', 'iron sulfur', 'iron-sulphur', 'iron sulphur'],
 note: 'Một cụm kim loại được gắn vào protein nhờ các gốc cysteine (không phải heme) dưới dạng [2Fe-2S] hoặc [4Fe-4S]. Sắt của nó liên kết với lưu huỳnh vô cơ. Mỗi trung tâm chỉ nhận hoặc nhường từng electron một. Nhiều trung tâm như vậy dẫn electron trong Phức hợp I từ flavin tới ubiquinone. Ở đây được vẽ là trung tâm [2Fe-2S], mỗi nguyên tử sắt được giữ bởi hai gốc cysteine.'
 },
@@ -229,7 +229,7 @@ aliases: ['cytochrome b', 'cyt b', 'cytb', 'cytochrome b (reduced)', 'cyt b (fe2
 note: 'Một protein heme thuộc Phức hợp III nhận electron từ ubiquinol. Sắt trong heme của nó luân chuyển giữa Fe³⁺ và Fe²⁺. Antimycin A gắn ngay cạnh các heme b và phong bế phức hợp.'
 },
 cytc1: {
-name: 'Cytochrome c\u2081', short: 'Cyt c\u2081', family: 'etc', noStructure: true,
+name: 'Cytochrome c₁', short: 'Cyt c₁', family: 'etc', noStructure: true,
 aliases: ['cytochrome c1', 'cyt c1', 'cytc1', 'cytochrome c 1', 'cytochrome c1 (reduced)'],
 note: 'Protein heme cuối cùng của Phức hợp III. Nó nằm phía khoang gian màng và trao electron cho chất mang di động cytochrome c. Thứ tự thẳng hàng dùng ở đây là cách đơn giản hóa trong sách giáo khoa: trong chu trình quinone, protein sắt-lưu huỳnh (Rieske) của phức hợp lấy một electron từ ubiquinol đưa sang heme này, trong khi hai heme b dẫn electron còn lại quay về ubiquinone.'
 },
@@ -239,7 +239,7 @@ aliases: ['cytochrome a', 'cyt a', 'cyta', 'cytochrome a (reduced)', 'cyt a (fe2
 note: 'Một trung tâm heme a của Phức hợp IV (cytochrome c oxidase). Nó nhận electron từ cytochrome c thông qua cặp nguyên tử đồng gọi là CuA rồi chuyển tới cytochrome a₃.'
 },
 cyta3: {
-name: 'Cytochrome a\u2083', short: 'Cyt a\u2083', family: 'etc', noStructure: true,
+name: 'Cytochrome a₃', short: 'Cyt a₃', family: 'etc', noStructure: true,
 aliases: ['cytochrome a3', 'cyt a3', 'cyta3', 'heme a3', 'cytochrome a3 (reduced)'],
 note: 'Heme thứ hai của phức hợp bơm proton cuối cùng trong chuỗi. Thuộc Phức hợp IV (cytochrome c oxidase), cùng với nguyên tử đồng CuB tạo thành trung tâm hai nhân nơi oxy gắn vào và bị khử thành nước; cần bốn electron cho mỗi phân tử O₂.'
 },
@@ -259,12 +259,12 @@ aliases: ['triacylglycerol', 'triglyceride', 'triacylglycerols', 'triglycerides'
 note: 'Dạng dự trữ của chất béo: glycerol được ester hóa với ba acid béo. Được vẽ là glycerol với ba gốc ester acid béo; mỗi R là một mạch acid béo.'
 },
 fattyacid: {
-name: 'Axit béo', short: 'FA', family: 'lipid',
+name: 'Fatty acid', short: 'FA', family: 'lipid',
 aliases: ['fatty acid', 'fatty acids', 'free fatty acid', 'free fatty acids', 'ffa', 'fa', 'long-chain fatty acid'],
 note: 'Một mạch hydrocarbon dài có nhóm carboxyl (vẽ R đại diện cho phần còn lại của mạch). Được giải phóng từ chất béo nhờ các lipase.'
 },
 acylcoa: {
-name: 'Axit béo acyl-CoA', short: 'Acyl-CoA', family: 'lipid',
+name: 'Fatty acyl-CoA', short: 'Acyl-CoA', family: 'lipid',
 aliases: ['fatty acyl-coa', 'acyl-coa', 'acyl coa', 'fatty acyl coa', 'acylcoa', 'acyl coenzyme a', 'fatty acyl coenzyme a'],
 note: 'Acid béo nối với coenzyme A qua liên kết thioester. Là cơ chất của mỗi vòng beta-oxi hóa; sau mỗi vòng sẽ trả lại một acyl-CoA ngắn đi hai carbon.'
 },
@@ -279,7 +279,7 @@ aliases: ['l-beta-hydroxyacyl-coa', 'l-β-hydroxyacyl-coa', 'beta-hydroxyacyl-co
 note: 'Nước đã được cộng vào liên kết đôi, gắn một nhóm hydroxyl (cấu hình L) lên carbon beta.'
 },
 ketoacylcoa: {
-name: 'β-Ketoacyl-CoA', short: 'Keto-acyl-CoA', family: 'lipid', lines: ['β-Ketoacyl-', 'Giấy chứng nhận'],
+name: 'β-Ketoacyl-CoA', short: 'Keto-acyl-CoA', family: 'lipid', lines: ['β-Ketoacyl-', 'CoA'],
 aliases: ['beta-ketoacyl-coa', 'β-ketoacyl-coa', 'ketoacyl-coa', '3-ketoacyl-coa', 'ketoacyl coa', '3-oxoacyl-coa', 'beta-keto acyl-coa'],
 note: 'Nhóm beta-hydroxyl đã bị oxi hóa thành ketone. Liên kết giữa carbon alpha và beta lúc này sẵn sàng bị thiolase cắt đứt.'
 },
@@ -294,19 +294,19 @@ aliases: ['fused mitochondria', 'fused mitochondrion', 'fused mitochondrial netw
 note: 'Các ty thể dài, nối liền nhau giúp chia sẻ thành phần bên trong (protein, lipid và mtDNA). Quá trình hợp nhất được kích thích bởi nhu cầu năng lượng và stress.'
 },
 mtfissioned: {
-name: 'ty thể phân chia', short: 'Phân hạch', family: 'organelle', noStructure: true,
+name: 'Ty thể phân đôi', short: 'Phân đôi', family: 'organelle', noStructure: true,
 aliases: ['fissioned mitochondria', 'fissioned mitochondrion', 'fragmented mitochondria', 'fragmented mitochondrion', 'daughter mitochondria', 'two daughter mitochondria', 'divided mitochondria', 'small mitochondria', 'mitochondrial fragments'],
-note: 'Các ty thể nhỏ, tách rời. Phân hạch làm tăng số lượng ty thể, tạo các bào quan mới và hỗ trợ kiểm soát chất lượng: phần bị tổn thương có thể bị cắt rời và loại bỏ qua tự thực ty thể (mitophagy).'
+note: 'Các ty thể nhỏ, tách rời. Phân đôi làm tăng số lượng ty thể, tạo các bào quan mới và hỗ trợ kiểm soát chất lượng: phần bị tổn thương có thể bị cắt rời và loại bỏ qua tự thực ty thể (mitophagy).'
 },
 mtouterfused: {
-name: 'Các màng ngoài hợp nhất', short: 'Bên ngoài hợp nhất', family: 'organelle', noStructure: true,
+name: 'Màng ngoài hợp nhất', short: 'Hợp nhất màng ngoài', family: 'organelle', noStructure: true,
 aliases: ['mitochondria with fused outer membranes', 'fused outer membranes', 'outer membranes fused', 'outer membrane fusion', 'outer-fused mitochondria', 'mitochondria joined at the outer membrane', 'OMM fusion', 'outer membrane fused mitochondria', 'mitochondria fused at the outer membrane'],
 note: 'Hai ty thể có màng ngoài đã hợp nhất nhưng màng trong vẫn tách biệt.'
 },
 mtdamaged: {
-name: 'Ty thể bị tổn thương', short: 'Bị hư hại', family: 'organelle', noStructure: true, decoy: true,
+name: 'Ty thể tổn thương', short: 'Tổn thương', family: 'organelle', noStructure: true, decoy: true,
 aliases: ['damaged mitochondria', 'damaged mitochondrion', 'depolarized mitochondria', 'depolarized mitochondrion', 'dysfunctional mitochondria'],
-note: 'Các ty thể đã mất điện thế màng. Chúng bị cắt rời nhờ phân hạch và loại bỏ qua tự thực ty thể (PINK1 và Parkin).'
+note: 'Các ty thể đã mất điện thế màng. Chúng bị cắt rời nhờ phân đôi và loại bỏ qua tự thực ty thể (PINK1 và Parkin).'
 },
 mtphagosome: {
 name: 'Mitophagosome', short: 'Mitophagosome', family: 'organelle', noStructure: true, decoy: true,
@@ -314,19 +314,19 @@ aliases: ['mitophagosome', 'autophagosome', 'autophagosome with mitochondria', '
 note: 'Túi màng kép đã bao bọc một ty thể bị tổn thương và sẽ hợp nhất với lysosome.'
 },
 mtnew: {
-name: 'Các ty thể mới', short: 'Mới', family: 'organelle', noStructure: true, decoy: true,
+name: 'Ty thể mới', short: 'Mới', family: 'organelle', noStructure: true, decoy: true,
 aliases: ['new mitochondria', 'newly made mitochondria', 'nascent mitochondria', 'mitochondrial biogenesis product'],
 note: 'Được tạo thành nhờ sự sinh trưởng và phân chia của các ty thể sẵn có (sinh tổng hợp ty thể — biogenesis), do PGC-1α kích hoạt.'
 },
 mtperinuclear: {
-name: 'Ty thể quanh nhân', short: 'Vùng quanh nhân', family: 'organelle', noStructure: true, decoy: true,
+name: 'Ty thể quanh nhân', short: 'Quanh nhân', family: 'organelle', noStructure: true, decoy: true,
 aliases: ['perinuclear mitochondria', 'perinuclear clustering', 'perinuclear cluster', 'mitochondria around the nucleus', 'clustered mitochondria'],
 note: 'Các ty thể tập trung quanh nhân tế bào, thường gặp khi thiếu oxy, stress oxi hóa hoặc biến đổi calci. Đây là sự thay đổi vị trí, không phải sự phân chia hay hợp nhất bào quan.'
 },
 mtswollen: {
-name: 'Ty thể sưng phồng', short: 'Sưng lên', family: 'organelle', noStructure: true, decoy: true,
+name: 'Ty thể trương phồng', short: 'Trương phồng', family: 'organelle', noStructure: true, decoy: true,
 aliases: ['swollen mitochondria', 'swollen mitochondrion', 'mitochondria with an open permeability pore', 'mptp open mitochondria'],
-note: 'Các ty thể đã mở lỗ chuyển tiếp tính thấm (mPTP) và mất điện thế màng: đây là dấu hiệu tổn thương, không phải phân hạch hay hợp nhất.'
+note: 'Các ty thể đã mở lỗ chuyển tiếp tính thấm (mPTP) và mất điện thế màng: đây là dấu hiệu tổn thương, không phải phân đôi hay hợp nhất.'
 },
 mtapoptotic: {
 name: 'Ty thể giải phóng cytochrome c', short: 'Giải phóng cyt c', family: 'organelle', noStructure: true, decoy: true,
@@ -334,17 +334,17 @@ aliases: ['mitochondria releasing cytochrome c', 'mitochondria that release cyto
 note: 'Các ty thể có màng ngoài bị thấm hóa trong quá trình apoptosis, khiến cytochrome c, Diablo và AIF thoát ra ngoài.'
 },
 dnadmg: {
-name: 'Tổn thương DNA nghiêm trọng', short: 'Tổn thương DNA', family: 'apop', noStructure: true, lines: ['Nghiêm trọng', 'Tổn thương DNA'],
+name: 'Tổn thương DNA nghiêm trọng', short: 'Tổn thương DNA', family: 'apop', noStructure: true, lines: ['Tổn thương DNA', 'nghiêm trọng'],
 aliases: ['severe dna damage', 'dna damage', 'irreparable dna damage', 'severe damage to dna', 'damaged dna', 'genotoxic stress', 'unrepairable dna damage'],
 note: 'Tổn thương hệ gen mà tế bào không thể sửa chữa. Nó bật các yếu tố thúc đẩy apoptosis và tắt các yếu tố ức chế apoptosis, khởi phát con đường nội sinh.'
 },
 cytcrel: {
-name: 'Cytochrome c trong bào tương', short: 'Cyt c (bào tương)', family: 'apop', noStructure: true, lines: ['Cytochrome c', 'trong bào tương'],
+name: 'Cytochrome c in the cytosol', short: 'Cyt c (cytosol)', family: 'apop', noStructure: true, lines: ['Cytochrome c', 'in the cytosol'],
 aliases: ['cytochrome c in the cytosol', 'cytosolic cytochrome c', 'released cytochrome c', 'cytochrome c (released)', 'cytochrome c release', 'release of cytochrome c', 'cytochrome c', 'cyt c', 'cytochrome c released into the cytosol', 'cytochrome c in cytosol', 'cytosolic cyt c'],
 note: 'Protein heme nhỏ bình thường làm nhiệm vụ vận chuyển electron trong khoang gian màng ty thể. Khi các lỗ mở trên màng ngoài, nó thoát vào bào tương và trở thành tín hiệu gây chết tế bào.'
 },
 procasp9: {
-name: 'Procaspase-9', short: 'Procaspase-9', family: 'apop', noStructure: true,
+name: 'Procaspase-9', short: 'Procaspase‑9', family: 'apop', noStructure: true,
 aliases: ['procaspase-9', 'pro-caspase-9', 'procaspase 9', 'pro-caspase 9', 'procasp9', 'inactive caspase-9', 'caspase-9 zymogen', 'caspase-9 precursor'],
 note: 'Một tiền chất protease bất hoạt (zymogen) được tuyển mộ tới một bệ đỡ protein và được hoạt hóa tại đó.'
 },
@@ -354,27 +354,27 @@ aliases: ['apoptosome', 'the apoptosome', 'apoptosome complex', 'apaf-1 apoptoso
 note: 'Một phức hợp hình bánh xe hình thành trong bào tương, đóng vai trò bệ đỡ cho protease đầu tiên. Nó gồm bảy phân tử Apaf-1, mỗi phân tử gắn một cytochrome c và một dATP. Procaspase-9 gắn vào bánh xe ở bước kế tiếp.'
 },
 casp9a: {
-name: 'Caspase-9 hoạt động', short: 'Caspase-9', family: 'apop', noStructure: true, twin: { kind: 'enzyme', id: 'casp9' },
+name: 'Active caspase-9', short: 'Caspase‑9', family: 'apop', noStructure: true, twin: { kind: 'enzyme', id: 'casp9' },
 aliases: ['active caspase-9', 'caspase-9', 'caspase 9', 'activated caspase-9', 'casp9', 'caspase-9 (active)', 'cleaved caspase-9'],
 note: 'Protease hoạt động đầu tiên của con đường nội sinh, tạo thành khi tiền chất của nó được hoạt hóa trên bệ đỡ ở bước trước.'
 },
 procexec: {
-name: 'Thủ tục thi hành án', short: 'Procaspases', family: 'apop', noStructure: true, lines: ['Đao phủ', 'procaspases'],
+name: 'Executioner procaspases', short: 'Procaspases', family: 'apop', noStructure: true, lines: ['Executioner', 'procaspases'],
 aliases: ['executioner procaspases', 'executioner procaspase', 'procaspase-3', 'pro-caspase-3', 'procaspase 3', 'pro-caspase 3', 'procaspase-3/7', 'procaspases-3, -6 and -7', 'inactive executioner caspases', 'executioner pro-caspases', 'inactive caspase-3', 'effector procaspases', 'caspase-3 precursor'],
 note: 'Các tiền chất bất hoạt của nhóm protease tháo dỡ tế bào, chủ yếu là procaspase-3 cùng procaspase-6 và -7. Caspase khởi phát cắt procaspase-3 một nhát giữa hai tiểu đơn vị để hoạt hóa nó; procaspase-6 chủ yếu do caspase-3 hoạt động hoạt hóa.'
 },
 execcasp: {
-name: 'Kẻ hành quyết caspase', short: 'Caspase-3', family: 'apop', noStructure: true, twin: { kind: 'enzyme', id: 'casp3' }, lines: ['Đao phủ', 'caspases'],
+name: 'Executioner caspases', short: 'Caspase‑3', family: 'apop', noStructure: true, twin: { kind: 'enzyme', id: 'casp3' }, lines: ['Executioner', 'caspases'],
 aliases: ['executioner caspases', 'executioner caspase', 'caspase-3', 'caspase 3', 'active caspase-3', 'caspase-3/7', 'caspases-3, -6 and -7', 'effector caspases', 'effector caspase', 'caspase-7', 'active executioner caspases', 'activated caspase-3', 'casp3', 'executioner caspase-3', 'executioner caspase 3', 'caspase-3 (active)'],
 note: 'Các protease hoạt động chịu trách nhiệm tháo dỡ tế bào. Cả con đường ngoại sinh và nội sinh đều kết thúc bằng việc hoạt hóa chúng.'
 },
 cellprot: {
-name: 'Protein tế bào', short: 'Protein tế bào', family: 'apop', noStructure: true, lines: ['Tế bào', 'proteins'],
+name: 'Protein tế bào', short: 'Protein tế bào', family: 'apop', noStructure: true, lines: ['Protein', 'tế bào'],
 aliases: ['cellular proteins', 'cell proteins', 'cellular substrates', 'cell substrates', 'death substrates', 'proteins of the cell', 'structural proteins', 'target proteins', 'caspase substrates', 'lamins and cytoskeletal proteins'],
 note: 'Hàng loạt protein bị nhóm protease cuối cùng cắt đứt: lamin nhân, protein bộ khung tế bào, các enzyme sửa chữa DNA như PARP và chất ức chế của enzyme cắt DNA. Việc cắt chúng sẽ tháo dỡ tế bào.'
 },
 apoptosis: {
-name: 'Sự chết tế bào theo chương trình (Apoptosis)', short: 'Apoptosis', family: 'apop', noStructure: true, lines: ['Sự chết tế bào', '(Apoptosis)'],
+name: 'Apoptosis (chết tế bào theo chương trình)', short: 'Apoptosis', family: 'apop', noStructure: true, lines: ['Apoptosis', '(chết theo chương trình)'],
 aliases: ['apoptosis', 'programmed cell death', 'apoptotic cell death', 'genetically programmed cell death', 'pcd', 'cell suicide'],
 note: 'Tế bào co rút, DNA bị cắt nhỏ và tế bào vỡ thành các mảnh có màng bao bọc được các tế bào lân cận dọn sạch mà không gây viêm. Cả hai con đường đều kết thúc tại đây, ở cùng nhóm caspase hành quyết.'
 },
@@ -384,17 +384,17 @@ aliases: ['tnf', 'tnf-alpha', 'tnf-\u03b1', 'tnf alpha', 'tnf-a', 'tumor necrosi
 note: 'Yếu tố hoại tử khối u (Tumor necrosis factor), một protein tín hiệu do các tế bào khác tiết ra. Đây là phối tử gây chết (death ligand) gắn vào các thụ thể trên tế bào đích.'
 },
 deathrc: {
-name: 'phức hợp thụ thể chết', short: 'Phức hợp thụ thể', family: 'apop', noStructure: true, lines: ['thụ thể chết', 'complex'],
+name: 'Phức hợp thụ thể gây chết', short: 'Phức hợp thụ thể', family: 'apop', noStructure: true, lines: ['Phức hợp', 'thụ thể gây chết'],
 aliases: ['death receptor complex', 'death-domain complex', 'death domain complex', 'tnf-tnfr1 complex', 'tnfr1 complex', 'tnf receptor complex', 'receptor complex', 'tnf-bound receptor', 'activated death receptor', 'tnfr1 trimer', 'death receptor trimer', 'trimerized receptor', 'TNF-TNFR1', 'TNFR1-TNF', 'TNF/TNFR1', 'TNF-bound TNFR1', 'activated TNFR1'],
 note: 'Ba chuỗi thụ thể được phối tử của chúng kéo lại với nhau. Các miền chết (death domain) ở đuôi của chúng hướng vào trong tế bào và sẵn sàng gắn các protein tiếp hợp.'
 },
 procasp8: {
-name: 'Procaspase-8', short: 'Procaspase-8', family: 'apop', noStructure: true,
+name: 'Procaspase-8', short: 'Procaspase‑8', family: 'apop', noStructure: true,
 aliases: ['procaspase-8', 'pro-caspase-8', 'procaspase 8', 'pro-caspase 8', 'procasp8', 'inactive caspase-8', 'caspase-8 zymogen', 'caspase-8 precursor'],
 note: 'Một tiền chất protease bất hoạt được protein tiếp hợp đưa tới thụ thể và được hoạt hóa tại đó.'
 },
 casp8a: {
-name: 'Caspase-8 khởi phát', short: 'Caspase-8', family: 'apop', noStructure: true, twin: { kind: 'enzyme', id: 'casp8' },
+name: 'Initiator caspase-8', short: 'Caspase‑8', family: 'apop', noStructure: true, twin: { kind: 'enzyme', id: 'casp8' },
 aliases: ['initiator caspase-8', 'active caspase-8', 'caspase-8', 'caspase 8', 'activated caspase-8', 'casp8', 'caspase-8 (active)', 'cleaved caspase-8'],
 note: 'Protease hoạt động đầu tiên của con đường ngoại sinh, tạo thành khi các phân tử tiền chất của nó được đưa lại gần nhau trên bệ đỡ ở bước trước.'
 }
@@ -451,7 +451,7 @@ aliases: ['pyruvate kinase', 'pk', 'pyk'],
 note: 'Phosphoryl hóa ở mức cơ chất: PEP nhường nhóm phosphat cho ADP. Không thuận nghịch. Fructose 1,6-bisphosphate hoạt hóa nó theo cơ chế điều hòa xuôi (feed-forward); ATP và alanine ức chế nó.'
 },
 pdc: {
-name: 'phức hợp pyruvate dehydrogenase', short: 'PDC', ec: '1.2.4.1', family: 'dehydrogenase',
+name: 'Pyruvate dehydrogenase complex', short: 'PDC', ec: '1.2.4.1', family: 'dehydrogenase',
 aliases: ['pyruvate dehydrogenase complex', 'pyruvate dehydrogenase', 'pdh', 'pdc', 'pdh complex', 'pyruvate dehydrogenase multienzyme complex', 'PDHc', 'PDHC'],
 note: 'Gồm ba enzyme (E1, E2, E3) và năm đồng yếu tố, trong đó có TPP, lipoamide và FAD. Cầu nối không thuận nghịch giữa đường phân và chu trình TCA; bị ức chế bởi acetyl-CoA, NADH và ATP.'
 },
@@ -471,7 +471,7 @@ aliases: ['isocitrate dehydrogenase', 'idh', 'idh3', 'nad-dependent isocitrate d
 note: 'Phản ứng khử carboxyl oxi hóa đầu tiên: giải phóng CO₂ và khử NAD⁺. Là điểm điều hòa then chốt, được hoạt hóa bởi ADP và Ca²⁺, bị ức chế bởi ATP và NADH.'
 },
 kgdh: {
-name: 'phức hợp α-ketoglutarate dehydrogenase', short: 'KGDH', ec: '1.2.4.2', family: 'dehydrogenase',
+name: 'α-Ketoglutarate dehydrogenase complex', short: 'KGDH', ec: '1.2.4.2', family: 'dehydrogenase',
 aliases: ['alpha-ketoglutarate dehydrogenase complex', 'α-ketoglutarate dehydrogenase', 'alpha-ketoglutarate dehydrogenase', 'alpha ketoglutarate dehydrogenase', 'kgdh', 'akgdh', 'ogdh', '2-oxoglutarate dehydrogenase', '2-oxoglutarate dehydrogenase complex', 'akg dehydrogenase', 'alpha-kg dehydrogenase', 'α-kg dehydrogenase', 'αKGDH', 'alpha-KGDH', 'OGDC', 'KGDHC', 'ketoglutarate dehydrogenase', 'oxoglutarate dehydrogenase', 'oxoglutarate dehydrogenase complex', 'ketoglutarate dehydrogenase complex', 'a-ketoglutarate dehydrogenase', 'a-ketoglutarate dehydrogenase complex', '2-OGDH'],
 note: 'Phản ứng khử carboxyl oxi hóa thứ hai. Có cấu trúc giống phức hợp pyruvate dehydrogenase và dùng cùng năm đồng yếu tố. Bị ức chế bởi succinyl-CoA, NADH và ATP.'
 },
@@ -481,7 +481,7 @@ aliases: ['succinyl-coa synthetase', 'scs', 'succinate thiokinase', 'succinyl-co
 note: 'Phosphoryl hóa ở mức cơ chất trong chu trình: năng lượng liên kết thioester của succinyl-CoA tạo ra GTP (hoặc ATP tùy đồng dạng enzyme).'
 },
 sdh: {
-name: 'Phức hợp II (succinate dehydrogenase)', short: 'SDH', ec: '1.3.5.1', family: 'dehydrogenase',
+name: 'Complex II (succinate dehydrogenase)', short: 'SDH', ec: '1.3.5.1', family: 'dehydrogenase',
 aliases: ['succinate dehydrogenase', 'sdh', 'complex ii', 'complex 2', 'succinate-coq reductase', 'succinate ubiquinone oxidoreductase', 'succinic dehydrogenase', 'succinate dehydrogenase complex', 'SQR', 'SDHA', 'Respiratory complex II', 'succinate dehydrogenase (ubiquinone)'],
 note: 'Enzyme duy nhất của chu trình gắn trong màng trong ty thể (Phức hợp II của chuỗi truyền electron). FAD của nó gắn cộng hóa trị và truyền electron cho ubiquinone; khác với Phức hợp I, III và IV, nó không bơm proton. Bị ức chế cạnh tranh bởi malonate.'
 },
@@ -497,13 +497,13 @@ note: 'Oxi hóa malate thành oxaloacetate. Phản ứng bất lợi về năng 
 },
 g6pase: { name: 'Glucose-6-phosphatase', short: 'G6Pase', ec: '3.1.3.9', family: 'phosphatase', aliases: ['glucose-6-phosphatase', 'g6pase', 'glucose 6-phosphatase'], note: 'Enzyme của gluconeogenesis giúp tách nhóm phosphate khỏi glucose 6-phosphate.' },
 fbpase: { name: 'Fructose-1,6-bisphosphatase', short: 'FBPase', ec: '3.1.3.11', family: 'phosphatase', aliases: ['fructose-1,6-bisphosphatase', 'fbpase', 'fbpase-1', 'fructose bisphosphatase'], note: 'Enzyme của gluconeogenesis đối kháng với PFK-1.' },
-pglucomutase: { name: 'Phosphoglucomutase', short: 'PgluM', ec: '5.4.2.2', family: 'isomerase', aliases: ['phosphoglucomutase', 'pgluM', 'pgmu', 'pgm', 'pgm1'], note: 'Chuyển hóa qua lại giữa glucose 1-phosphate và glucose 6-phosphate.' },
+pglucomutase: { name: 'Phosphoglucomutase', short: 'PGluM', ec: '5.4.2.2', family: 'isomerase', aliases: ['phosphoglucomutase', 'pgluM', 'pgmu', 'pgm', 'pgm1'], note: 'Chuyển hóa qua lại giữa glucose 1-phosphate và glucose 6-phosphate.' },
 g6pdh: { name: 'Glucose-6-phosphate dehydrogenase', short: 'G6PD', family: 'dehydrogenase', decoy: true, aliases: ['glucose-6-phosphate dehydrogenase', 'g6pd', 'g6pdh'], note: 'Enzyme đầu tiên của pentose phosphate pathway.' },
 ldh: { name: 'Lactate dehydrogenase', short: 'LDH', ec: '1.1.1.27', family: 'dehydrogenase', aliases: ['lactate dehydrogenase', 'ldh'], note: 'Khử pyruvate thành lactate và tái tạo NAD⁺ cho bước glyceraldehyde 3-phosphate dehydrogenase, giúp glycolysis tiếp tục chạy khi không có oxygen. Ở gan và tim, phản ứng chủ yếu diễn ra theo chiều ngược lại.' },
 pc: { name: 'Pyruvate carboxylase', short: 'PC', ec: '6.4.1.1', family: 'ligase', aliases: ['pyruvate carboxylase', 'pc'], note: 'Tạo oxaloacetate từ pyruvate, bước đầu tiên của gluconeogenesis. Cần biotin.' },
 pepck: { name: 'PEP carboxykinase', short: 'PEPCK', ec: '4.1.1.32', family: 'lyase', aliases: ['pep carboxykinase', 'pepck', 'phosphoenolpyruvate carboxykinase'], note: 'Chuyển oxaloacetate thành PEP trong gluconeogenesis.' },
-adh: { name: 'Alcohol Dehydrogenase', short: 'ADH', ec: '1.1.1.1', family: 'dehydrogenase', aliases: ['alcohol dehydrogenase', 'adh'], note: 'Khử acetaldehyde thành ethanol trong lên men.' },
-pyrdecarb: { name: 'Pyruvate decarboxylase', short: 'PDC (men)', ec: '4.1.1.1', family: 'lyase', aliases: ['pyruvate decarboxylase', 'pdc'], note: 'Enzyme của nấm men biến đổi pyruvate thành acetaldehyde.' },
+adh: { name: 'Alcohol dehydrogenase', short: 'ADH', ec: '1.1.1.1', family: 'dehydrogenase', aliases: ['alcohol dehydrogenase', 'adh'], note: 'Khử acetaldehyde thành ethanol trong lên men.' },
+pyrdecarb: { name: 'Pyruvate decarboxylase', short: 'PDC (yeast)', ec: '4.1.1.1', family: 'lyase', aliases: ['pyruvate decarboxylase', 'pdc'], note: 'Enzyme của nấm men biến đổi pyruvate thành acetaldehyde.' },
 glycerol3pdh: { name: 'Glycerol-3-phosphate dehydrogenase', short: 'GPDH', ec: '1.1.1.8', family: 'dehydrogenase', aliases: ['glycerol-3-phosphate dehydrogenase', 'gpdh', 'glycerol 3-phosphate dehydrogenase', 'cytosolic glycerol-3-phosphate dehydrogenase', 'gpd1', 'cytoplasmic glycerol-3-phosphate dehydrogenase', 'g3pdh', 'glycerol phosphate dehydrogenase', 'glycerol-3-p dehydrogenase', 'cytosolic glycerol-3-p dehydrogenase', 'cytosolic gpdh', 'gpdh1', 'nad-linked glycerol phosphate dehydrogenase'], note: 'Enzyme phụ thuộc NAD của cytosol. Khử dihydroxyacetone phosphate thành glycerol 3-phosphate bằng electrons từ cytosolic NADH, là bước đầu của glycerol phosphate shuttle; đồng thời kết nối glycolysis với tổng hợp lipid.' },
 gdh: { name: 'Glutamate dehydrogenase', short: 'GDH', ec: '1.4.1.3', family: 'dehydrogenase', aliases: ['glutamate dehydrogenase', 'gdh', 'gdh1', 'glud1', 'glutamic dehydrogenase', 'glutamate dehydrogenase 1', 'glutamate dehydrogenase-1'], note: 'Enzyme kết nối chuyển hóa amino acid với TCA cycle: tách nhóm amino của glutamate dưới dạng ammonium (oxidative deamination) và theo chiều ngược lại, gắn ammonium vào alpha-ketoglutarate để tạo glutamate. Dùng NAD⁺ cho deamination và NADPH cho amination, hoạt động trong ty thể của gan.' },
 alt: { name: 'Alanine aminotransferase', short: 'ALT', ec: '2.6.1.2', family: 'transferase', aliases: ['alanine aminotransferase', 'alt', 'alanine transaminase', 'gpt', 'glutamate-pyruvate transaminase', 'glutamic pyruvic transaminase', 'alat', 'sgpt'], note: 'Enzyme dùng vitamin B6 chuyển nhóm amino giữa alanine và glutamate: alanine nhường nhóm amino cho alpha-ketoglutarate, tạo pyruvate và glutamate. Trong glucose-alanine cycle, nó chạy theo chiều tạo alanine ở cơ và quay lại tạo pyruvate ở gan; nồng độ ALT cao trong máu là dấu hiệu tổn thương gan.' },
@@ -511,54 +511,54 @@ ast: { name: 'Aspartate aminotransferase', short: 'AST', ec: '2.6.1.1', family: 
 icl: { name: 'Isocitrate lyase', short: 'ICL', family: 'lyase', decoy: true, aliases: ['isocitrate lyase', 'icl'], note: 'Enzyme của chu trình glyoxylate giúp đi vòng qua các bước khử carboxyl.' },
 acl: { name: 'ATP-citrate lyase', short: 'ACLY', family: 'lyase', decoy: true, aliases: ['atp-citrate lyase', 'acly', 'acl', 'atp citrate lyase'], note: 'Tái tạo acetyl-CoA trong bào tương bằng cách phân cắt citrate được xuất ra từ ty thể.' },
 ndpk: { name: 'Nucleoside diphosphate kinase', short: 'NDPK', family: 'kinase', decoy: true, aliases: ['nucleoside diphosphate kinase', 'ndpk', 'ndk'], note: 'Chuyển nhóm phosphate tận cùng giữa các nucleoside diphosphates và triphosphates, ví dụ GTP + ADP thành GDP + ATP.' },
-malic: { name: 'Enzyme malic', short: 'ME', family: 'dehydrogenase', decoy: true, aliases: ['malic enzyme', 'me', 'malate decarboxylase'], note: 'Khử carboxyl (decarboxylates) malate thành pyruvate.' },
+malic: { name: 'Malic enzyme', short: 'ME', family: 'dehydrogenase', decoy: true, aliases: ['malic enzyme', 'me', 'malate decarboxylase'], note: 'Khử carboxyl (decarboxylates) malate thành pyruvate.' },
 complex1: {
-name: 'Phức hợp I (NADH dehydrogenase)', short: 'Phức hợp I', ec: '7.1.1.2', family: 'etc',
+name: 'Complex I (NADH dehydrogenase)', short: 'Complex I', ec: '7.1.1.2', family: 'etc',
 aliases: ['complex i', 'complex 1', 'nadh dehydrogenase', 'nadh:ubiquinone oxidoreductase', 'nadh-ubiquinone oxidoreductase', 'nadh-q oxidoreductase', 'nadh:q oxidoreductase', 'nadh coq reductase', 'nadh-coq reductase', 'nadh ubiquinone reductase', 'nadh-q reductase', 'nadh dehydrogenase complex', 'respiratory complex i'],
 note: 'Phức hợp lớn nhất của chuỗi, gồm 45 tiểu đơn vị ở động vật có vú. NADH truyền electron qua FMN và chuỗi cụm sắt-lưu huỳnh tới ubiquinone, đồng thời enzyme bơm 4 H⁺ từ chất nền ra khoang gian màng cho mỗi 2 electron. Rotenone và amytal ức chế phức hợp này.'
 },
 complex3: {
-name: 'Phức hợp III (phức hợp cytochrome bc₁)', short: 'Phức hợp III', ec: '7.1.1.8', family: 'etc',
+name: 'Complex III (cytochrome bc₁ complex)', short: 'Complex III', ec: '7.1.1.8', family: 'etc',
 aliases: ['complex iii', 'complex 3', 'cytochrome bc1 complex', 'cytochrome bc1', 'bc1 complex', 'cytochrome b-c1 complex', 'coenzyme q-cytochrome c oxidoreductase', 'ubiquinol-cytochrome c oxidoreductase', 'ubiquinol:cytochrome c oxidoreductase', 'q-cytochrome c oxidoreductase', 'cytochrome c reductase', 'respiratory complex iii', 'ubiquinol cytochrome c reductase', 'ubiquinol-cytochrome c reductase', 'coenzyme q-cytochrome c reductase', 'bc1', 'qcr'],
 note: 'Gồm 11 tiểu đơn vị khác nhau ở động vật có vú. Chu trình quinone truyền từng electron một từ ubiquinol sang cytochrome c và vận chuyển 4 H⁺ vào khoang gian màng cho mỗi ubiquinol bị oxi hóa. Antimycin A ức chế phức hợp này.'
 },
 complex4: {
-name: 'Phức hợp IV (cytochrome c oxidase)', short: 'Phức hợp IV', ec: '7.1.1.9', family: 'etc',
+name: 'Complex IV (cytochrome c oxidase)', short: 'Complex IV', ec: '7.1.1.9', family: 'etc',
 aliases: ['complex iv', 'complex 4', 'cytochrome c oxidase', 'cytochrome oxidase', 'cox', 'cco', 'respiratory complex iv', 'cytochrome aa3', 'cyt aa3', 'cytochrome c oxidase complex'],
 note: 'Gồm 13 tiểu đơn vị ở động vật có vú, với hai nhóm heme và ba ion đồng. Nó truyền electron từ cytochrome c qua các trung tâm đồng và heme tới O₂ để tạo nước, đồng thời bơm 4 H⁺ cho mỗi O₂ (2 H⁺ cho mỗi cặp electron). Cyanide, azide và carbon monoxide ức chế phức hợp này.'
 },
 atpsynthase: {
-name: 'Phức hợp V (ATP synthase)', short: 'ATP synthase', ec: '7.1.2.2', family: 'etc',
+name: 'Complex V (ATP synthase)', short: 'ATP synthase', ec: '7.1.2.2', family: 'etc',
 aliases: ['atp synthase', 'complex v', 'complex 5', 'f1fo atp synthase', 'f0f1 atp synthase', 'f1f0 atp synthase', 'f1fo atpase', 'f0f1 atpase', 'f1f0 atpase', 'atp synthetase', 'f-type atpase'],
 note: 'F₁F₀ ATP synthase. Dòng proton chảy xuôi gradient qua vòng F₀ làm quay rotor, và đầu F₁ tổng hợp ATP từ ADP và phosphat vô cơ (khoảng 4 H⁺ cho mỗi ATP: vòng c nhận 12 proton mỗi vòng quay và mỗi vòng quay tạo 3 ATP). Oligomycin phong bế F₀; các chất tách cặp như DNP cho phép proton đi vòng qua nó.'
 },
-ucp1: { name: 'Protein tách cặp 1', short: 'UCP1', family: 'etc', decoy: true, aliases: ['uncoupling protein 1', 'ucp1', 'thermogenin', 'uncoupling protein'], note: 'Cho phép proton rò rỉ ngược qua màng trong ty thể ở mô mỡ nâu, nên năng lượng được giải phóng dưới dạng nhiệt thay vì tạo ATP.' },
-aox: { name: 'Oxitase thay thế', short: 'AOX', family: 'etc', decoy: true, aliases: ['alternative oxidase', 'aox', 'cyanide-resistant oxidase'], note: 'Có ở thực vật và nấm. Truyền electron từ ubiquinol thẳng tới O₂, bỏ qua Phức hợp III và IV.' },
-ant: { name: 'Chất vận chuyển ADP/ATP', short: 'ANT', family: 'translocase', aliases: ['adp/atp translocase', 'adp atp translocase', 'ant', 'adenine nucleotide translocase', 'atp/adp carrier', 'atp-adp translocase', 'atp adp translocase', 'atp/adp translocase', 'atp-adp carrier', 'atp-adp antiporter', 'adp-atp antiporter', 'adenine nucleotide carrier', 'adenine nucleotide transporter', 'aac', 'mitochondrial adp/atp carrier', 'atp-adp exchanger', 'adp/atp exchanger', 'slc25a4'], note: 'Một protein đối vận chiếm khoảng 14% lượng protein của màng trong ty thể. Nó trao đổi ATP tạo ra trong chất nền với ADP từ bào tương theo tỉ lệ 1:1, và điện thế màng thuận lợi cho việc xuất ATP (ATP mang nhiều hơn một điện tích âm). Sự trao đổi này tiêu tốn khoảng một phần tư năng lượng của chuỗi.' },
-mdh1: { name: 'Malate dehydrogenase trong tế bào chất', short: 'MDH1', ec: '1.1.1.37', family: 'dehydrogenase', acceptAlso: ['mdh'], aliases: ['cytosolic malate dehydrogenase', 'mdh1', 'cytoplasmic malate dehydrogenase', 'malate dehydrogenase (cytosolic)', 'malate dehydrogenase 1', 'mdhc', 'cytosolic mdh', 'cytoplasmic mdh'], note: 'Enzyme phụ thuộc NAD ở cytosol tác động lên các axit bốn carbon. Khử oxaloacetate thành malate bằng electrons của cytosolic NADH, bước đầu của malate-aspartate shuttle.' },
-mkat: { name: 'Chất vận chuyển ngược malate-α-ketoglutarate', short: 'OGC', family: 'translocase', aliases: ['malate-alpha-ketoglutarate antiporter', 'malate-a-ketoglutarate antiporter', 'malate alpha-ketoglutarate antiporter', 'malate-ketoglutarate antiporter', 'malate/alpha-ketoglutarate antiporter', 'oxoglutarate carrier', 'ogc', 'malate-\u03b1-ketoglutarate antiporter', 'malate alpha ketoglutarate carrier', 'malate-alpha-ketoglutarate transporter', 'malate/alpha-ketoglutarate transporter', 'malate-oxoglutarate carrier', 'malate-oxoglutarate antiporter', 'alpha-ketoglutarate/malate antiporter', 'oxoglutarate/malate carrier', 'malate-alpha-ketoglutarate translocase', 'slc25a11'], note: 'Một chất mang trên màng trong vận chuyển malate vào chất nền ty thể để đổi lấy α-ketoglutarate đi ra. Không có sự oxi hóa hay khử nào trong bước này.' },
-gaa: { name: 'Chất vận chuyển ngược glutamate-aspartate', short: 'AGC', family: 'translocase', aliases: ['glutamate-aspartate antiporter', 'glutamate aspartate antiporter', 'aspartate-glutamate carrier', 'aspartate glutamate carrier', 'agc', 'aralar', 'citrin', 'glutamate/aspartate antiporter', 'glutamate-aspartate transporter', 'glutamate-aspartate carrier', 'aspartate-glutamate antiporter', 'aspartate-glutamate transporter', 'glutamate-aspartate translocase', 'agc1', 'agc2', 'slc25a12', 'slc25a13'], note: 'Một chất mang trên màng trong xuất aspartate từ chất nền và nhập glutamate vào. Quá trình này do điện thế màng thúc đẩy, khiến con thoi malate-aspartate chỉ chạy theo một chiều.' },
-gpd2: { name: 'Dehydrogenase glycerol phosphate ty thể', short: 'GPD2', ec: '1.1.5.3', family: 'dehydrogenase', acceptAlso: ['glycerol3pdh'], aliases: ['mitochondrial glycerol-3-phosphate dehydrogenase', 'mitochondrial glycerol phosphate dehydrogenase', 'gpd2', 'mitochondrial glycerol 3-phosphate dehydrogenase', 'glycerol phosphate shuttle enzyme', 'mitochondrial glycerol-3-p dehydrogenase', 'mgpdh', 'mitochondrial gpdh', 'fad-linked glycerol phosphate dehydrogenase', 'glycerol-3-phosphate dehydrogenase (mitochondrial)', 'glycerol-3-phosphate:ubiquinone oxidoreductase'], note: 'Đưa electrons vào ubiquinol, bỏ qua Complex I (glycerol phosphate shuttle).' },
+ucp1: { name: 'Uncoupling protein 1', short: 'UCP1', family: 'etc', decoy: true, aliases: ['uncoupling protein 1', 'ucp1', 'thermogenin', 'uncoupling protein'], note: 'Cho phép proton rò rỉ ngược qua màng trong ty thể ở mô mỡ nâu, nên năng lượng được giải phóng dưới dạng nhiệt thay vì tạo ATP.' },
+aox: { name: 'Alternative oxidase', short: 'AOX', family: 'etc', decoy: true, aliases: ['alternative oxidase', 'aox', 'cyanide-resistant oxidase'], note: 'Có ở thực vật và nấm. Truyền electron từ ubiquinol thẳng tới O₂, bỏ qua Phức hợp III và IV.' },
+ant: { name: 'ADP/ATP translocase', short: 'ANT', family: 'translocase', aliases: ['adp/atp translocase', 'adp atp translocase', 'ant', 'adenine nucleotide translocase', 'atp/adp carrier', 'atp-adp translocase', 'atp adp translocase', 'atp/adp translocase', 'atp-adp carrier', 'atp-adp antiporter', 'adp-atp antiporter', 'adenine nucleotide carrier', 'adenine nucleotide transporter', 'aac', 'mitochondrial adp/atp carrier', 'atp-adp exchanger', 'adp/atp exchanger', 'slc25a4'], note: 'Một protein đối vận chiếm khoảng 14% lượng protein của màng trong ty thể. Nó trao đổi ATP tạo ra trong chất nền với ADP từ bào tương theo tỉ lệ 1:1, và điện thế màng thuận lợi cho việc xuất ATP (ATP mang nhiều hơn một điện tích âm). Sự trao đổi này tiêu tốn khoảng một phần tư năng lượng của chuỗi.' },
+mdh1: { name: 'Cytosolic malate dehydrogenase', short: 'MDH1', ec: '1.1.1.37', family: 'dehydrogenase', acceptAlso: ['mdh'], aliases: ['cytosolic malate dehydrogenase', 'mdh1', 'cytoplasmic malate dehydrogenase', 'malate dehydrogenase (cytosolic)', 'malate dehydrogenase 1', 'mdhc', 'cytosolic mdh', 'cytoplasmic mdh'], note: 'Enzyme phụ thuộc NAD ở cytosol tác động lên các acid bốn carbon. Khử oxaloacetate thành malate bằng electrons của cytosolic NADH, bước đầu của malate-aspartate shuttle.' },
+mkat: { name: 'Malate-α-ketoglutarate antiporter', short: 'OGC', family: 'translocase', aliases: ['malate-alpha-ketoglutarate antiporter', 'malate-a-ketoglutarate antiporter', 'malate alpha-ketoglutarate antiporter', 'malate-ketoglutarate antiporter', 'malate/alpha-ketoglutarate antiporter', 'oxoglutarate carrier', 'ogc', 'malate-\u03b1-ketoglutarate antiporter', 'malate alpha ketoglutarate carrier', 'malate-alpha-ketoglutarate transporter', 'malate/alpha-ketoglutarate transporter', 'malate-oxoglutarate carrier', 'malate-oxoglutarate antiporter', 'alpha-ketoglutarate/malate antiporter', 'oxoglutarate/malate carrier', 'malate-alpha-ketoglutarate translocase', 'slc25a11'], note: 'Một chất mang trên màng trong vận chuyển malate vào chất nền ty thể để đổi lấy α-ketoglutarate đi ra. Không có sự oxi hóa hay khử nào trong bước này.' },
+gaa: { name: 'Glutamate-aspartate antiporter', short: 'AGC', family: 'translocase', aliases: ['glutamate-aspartate antiporter', 'glutamate aspartate antiporter', 'aspartate-glutamate carrier', 'aspartate glutamate carrier', 'agc', 'aralar', 'citrin', 'glutamate/aspartate antiporter', 'glutamate-aspartate transporter', 'glutamate-aspartate carrier', 'aspartate-glutamate antiporter', 'aspartate-glutamate transporter', 'glutamate-aspartate translocase', 'agc1', 'agc2', 'slc25a12', 'slc25a13'], note: 'Một chất mang trên màng trong xuất aspartate từ chất nền và nhập glutamate vào. Quá trình này do điện thế màng thúc đẩy, khiến con thoi malate-aspartate chỉ chạy theo một chiều.' },
+gpd2: { name: 'Mitochondrial glycerol phosphate dehydrogenase', short: 'GPD2', ec: '1.1.5.3', family: 'dehydrogenase', acceptAlso: ['glycerol3pdh'], aliases: ['mitochondrial glycerol-3-phosphate dehydrogenase', 'mitochondrial glycerol phosphate dehydrogenase', 'gpd2', 'mitochondrial glycerol 3-phosphate dehydrogenase', 'glycerol phosphate shuttle enzyme', 'mitochondrial glycerol-3-p dehydrogenase', 'mgpdh', 'mitochondrial gpdh', 'fad-linked glycerol phosphate dehydrogenase', 'glycerol-3-phosphate dehydrogenase (mitochondrial)', 'glycerol-3-phosphate:ubiquinone oxidoreductase'], note: 'Đưa electrons vào ubiquinol, bỏ qua Complex I (glycerol phosphate shuttle).' },
 glycogensynthase: { name: 'Glycogen synthase', short: 'GYS', ec: '2.4.1.11', family: 'transferase', aliases: ['glycogen synthase', 'gys', 'gys1', 'glycogen synthetase', 'udp-glucose glycogen glucosyltransferase'], note: 'Gắn glucose từ UDP-glucose vào đầu không khử (non-reducing end) của chuỗi glycogen (liên kết alpha-1,4). Đây là enzyme điều hòa chính của quá trình tổng hợp glycogen, bị ức chế bởi phosphorylation.' },
 glycogenphosphorylase: { name: 'Glycogen phosphorylase', short: 'GP', ec: '2.4.1.1', family: 'transferase', aliases: ['glycogen phosphorylase', 'gp', 'phosphorylase', 'glycogen phosphorylase a', 'glycogen phosphorylase b', 'pygl', 'pygm', 'phosphorylase a', 'phosphorylase b'], note: 'Phân giải glycogen từ các đầu không khử bằng phosphorolysis: inorganic phosphate (chứ không phải nước) cắt liên kết, nên glucose được giải phóng ở dạng đã phosphoryl hóa (glucose 1-phosphate) mà không tốn ATP. Cần pyridoxal phosphate.' },
 ugpase: { name: 'UDP-glucose pyrophosphorylase', short: 'UGP', ec: '2.7.7.9', family: 'transferase', aliases: ['udp-glucose pyrophosphorylase', 'ugp', 'ugpase', 'udp glucose pyrophosphorylase', 'udp-glucose phosphorylase', 'glucose-1-phosphate uridylyltransferase', 'udpg pyrophosphorylase', 'g1p uridylyltransferase', 'udp-glucose pyrophosphorylase (ugpase)'], note: 'Gắn glucose 1-phosphate vào phần UMP của UTP, giải phóng pyrophosphate. Sự phân giải pyrophosphate bởi pyrophosphatase kéo phản ứng tiến về phía trước. Đơn vị UMP được chuyển lên đường chứ không bị giải phóng.' },
-lipase: { name: 'Lipase', short: 'Lipase', ec: '3.1.1.3', family: 'hydrolase', aliases: ['lipases', 'lipase', 'triacylglycerol lipase', 'triglyceride lipase', 'hormone-sensitive lipase', 'hsl', 'atgl', 'adipose triglyceride lipase', 'pancreatic lipase', 'lipoprotein lipase'], note: 'Thủy phân các liên kết ester của triacylglycerol, giải phóng free fatty acids và glycerol. Trong tế bào mỡ, hormone-sensitive lipase được bật lên bởi epinephrine và glucagon.' },
-acs: { name: 'Fatty acyl-CoA synthetase', short: 'ACS', ec: '6.2.1.3', family: 'ligase', aliases: ['fatty acyl-coa synthetase', 'acyl-coa synthetase', 'acyl coa synthetase', 'acsl', 'long-chain acyl-coa synthetase', 'thiokinase', 'fatty acid thiokinase', 'fatty acid coa ligase', 'acyl-coa ligase', 'acyl-coa synthase', 'fatty acid activation enzyme', 'long chain fatty acid coa ligase'], note: 'Hoạt hóa một fatty acid bằng cách nối nó với coenzyme A. ATP bị cắt thành AMP và pyrophosphate (tiêu tốn hai liên kết giàu năng lượng), sau đó chuỗi đã hoạt hóa được đưa vào ty thể qua carnitine shuttle. Lipases giải phóng axit từ chất béo, còn enzyme này hoạt hóa chúng.' },
+lipase: { name: 'Lipases', short: 'Lipase', ec: '3.1.1.3', family: 'hydrolase', aliases: ['lipases', 'lipase', 'triacylglycerol lipase', 'triglyceride lipase', 'hormone-sensitive lipase', 'hsl', 'atgl', 'adipose triglyceride lipase', 'pancreatic lipase', 'lipoprotein lipase'], note: 'Thủy phân các liên kết ester của triacylglycerol, giải phóng free fatty acids và glycerol. Trong tế bào mỡ, hormone-sensitive lipase được bật lên bởi epinephrine và glucagon.' },
+acs: { name: 'Fatty acyl-CoA synthetase', short: 'ACS', ec: '6.2.1.3', family: 'ligase', aliases: ['fatty acyl-coa synthetase', 'acyl-coa synthetase', 'acyl coa synthetase', 'acsl', 'long-chain acyl-coa synthetase', 'thiokinase', 'fatty acid thiokinase', 'fatty acid coa ligase', 'acyl-coa ligase', 'acyl-coa synthase', 'fatty acid activation enzyme', 'long chain fatty acid coa ligase'], note: 'Hoạt hóa một fatty acid bằng cách nối nó với coenzyme A. ATP bị cắt thành AMP và pyrophosphate (tiêu tốn hai liên kết giàu năng lượng), sau đó chuỗi đã hoạt hóa được đưa vào ty thể qua carnitine shuttle. Lipases giải phóng acid từ chất béo, còn enzyme này hoạt hóa chúng.' },
 acadh: { name: 'Acyl-CoA dehydrogenase', short: 'ACAD', ec: '1.3.8.7', family: 'dehydrogenase', aliases: ['acyl-coa dehydrogenase', 'acad', 'acyl coa dehydrogenase', 'vlcad', 'lcad', 'mcad', 'scad', 'fatty acyl-coa dehydrogenase', 'acyl-coa dehydrogenase (fad)'], note: 'Bước đầu tiên của mỗi vòng beta-oxidation: loại bỏ hai hydro khỏi các carbon alpha và beta, tạo thành một trans double bond. FAD của nó truyền electrons tới electron transport chain (qua ETF).' },
 enoylh: { name: 'Enoyl-CoA hydratase', short: 'ECH', ec: '4.2.1.17', family: 'lyase', aliases: ['enoyl-coa hydratase', 'ech', 'crotonase', 'enoyl coa hydratase', 'enoyl-coa hydrase', 'enoylcoa hydratase'], note: 'Cộng nước vào trans double bond, gắn một nhóm L-hydroxyl vào beta carbon.' },
 hadh: { name: 'L-Hydroxyacyl-CoA dehydrogenase', short: 'HADH', ec: '1.1.1.35', family: 'dehydrogenase', aliases: ['l-hydroxyacyl-coa dehydrogenase', 'hadh', 'l-3-hydroxyacyl-coa dehydrogenase', '3-hydroxyacyl-coa dehydrogenase', 'beta-hydroxyacyl-coa dehydrogenase', 'β-hydroxyacyl-coa dehydrogenase', 'hydroxyacyl-coa dehydrogenase', 'l-hydroxyacyl coa dehydrogenase', 'hydroxyacyl coa dehydrogenase'], note: 'Oxy hóa nhóm beta-hydroxyl thành ketone bằng NAD⁺, tạo thành beta-ketoacyl-CoA.' },
 thiolase: { name: 'β-Ketoacyl-CoA thiolase', short: 'Thiolase', ec: '2.3.1.16', family: 'transferase', aliases: ['thiolase', 'beta-ketoacyl-coa thiolase', 'β-ketoacyl-coa thiolase', 'ketoacyl-coa thiolase', 'acetyl-coa acyltransferase', 'acyl-coa acetyltransferase', '3-ketoacyl-coa thiolase', 'thiolase i', 'acaa', 'acaa2', 'beta-ketothiolase', 'β-ketothiolase', 'beta ketoacyl coa thiolase'], note: 'Cắt beta-ketoacyl-CoA giữa carbon alpha và beta bằng một coenzyme A mới: acetyl-CoA được giải phóng và acyl-CoA, ngắn đi hai carbons, quay lại đầu vòng xoắn.' },
 acc: { name: 'Acetyl-CoA carboxylase', short: 'ACC', ec: '6.4.1.2', family: 'ligase', decoy: true, aliases: ['acetyl-coa carboxylase', 'acc', 'acc1', 'acc2'], note: 'Bước cam kết (committed step) của quá trình TỔNG HỢP fatty acid (acetyl-CoA thành malonyl-CoA), ngược chiều với beta-oxidation.' },
 cpt1: { name: 'Carnitine palmitoyltransferase I', short: 'CPT1', ec: '2.3.1.21', family: 'transferase', decoy: true, aliases: ['carnitine palmitoyltransferase i', 'cpt1', 'cpt-1', 'carnitine acyltransferase i', 'cpt i'], note: 'Chuyển các nhóm acyl mạch dài lên carnitine để chúng có thể đi vào ty thể; là điểm kiểm soát chính của beta-oxidation.' },
-debranch: { name: 'Enzyme phân nhánh glycogen', short: 'GDE', ec: '3.2.1.33', family: 'transferase', decoy: true, aliases: ['glycogen debranching enzyme', 'debranching enzyme', 'gde', 'agl'], note: 'Loại bỏ các nhánh alpha-1,6 để glycogen phosphorylase có thể tiếp tục hoạt động.' },
-branching: { name: 'Enzyme phân nhánh glycogen', short: 'GBE', ec: '2.4.1.18', family: 'transferase', decoy: true, aliases: ['glycogen branching enzyme', 'branching enzyme', 'gbe', 'amylo-(1,4 to 1,6) transglycosylase'], note: 'Tạo các nhánh alpha-1,6 của glycogen.' },
+debranch: { name: 'Glycogen debranching enzyme', short: 'GDE', ec: '3.2.1.33', family: 'transferase', decoy: true, aliases: ['glycogen debranching enzyme', 'debranching enzyme', 'gde', 'agl'], note: 'Loại bỏ các nhánh alpha-1,6 để glycogen phosphorylase có thể tiếp tục hoạt động.' },
+branching: { name: 'Glycogen branching enzyme', short: 'GBE', ec: '2.4.1.18', family: 'transferase', decoy: true, aliases: ['glycogen branching enzyme', 'branching enzyme', 'gbe', 'amylo-(1,4 to 1,6) transglycosylase'], note: 'Tạo các nhánh alpha-1,6 của glycogen.' },
 porin: {
 name: 'Porin (VDAC)', short: 'Porin', family: 'channel',
 aliases: ['porin', 'porins', 'vdac', 'vdac1', 'voltage-dependent anion channel', 'voltage dependent anion channel', 'mitochondrial porin', 'outer membrane porin', 'outer membrane channel', 'outer mitochondrial membrane channel', 'mitochondrial outer membrane channel', 'outer membrane pore', 'porin channel', 'porin channels', 'voltage-dependent anion-selective channel', 'outer mitochondrial membrane porin'],
 note: 'Một thùng gồm các sợi beta tạo kênh chứa nước trên màng ngoài ty thể. Các phân tử nhỏ như pyruvate, ADP và ATP đi qua tự do, nên màng ngoài không cản trở chúng. Protein này không xúc tác phản ứng hóa học.'
 },
 pyrsym: {
-name: 'chất vận chuyển đồng thời H⁺/pyruvate', short: 'MPC', family: 'symporter',
+name: 'H⁺/pyruvate symporter', short: 'MPC', family: 'symporter',
 aliases: ['h+/pyruvate symporter', 'h+ pyruvate symporter', 'pyruvate/h+ symporter', 'proton/pyruvate symporter', 'proton pyruvate symporter', 'pyruvate-proton symporter', 'h+/pyruvate cotransporter', 'pyruvate symporter', 'pyruvate carrier', 'mitochondrial pyruvate carrier', 'mpc', 'mpc1', 'mpc2', 'mpc1/mpc2', 'pyruvate transporter', 'mitochondrial pyruvate transporter', 'pyruvate translocase', 'hydrogen/pyruvate symporter', 'h+/pyruvate symport', 'proton/pyruvate symport'],
 note: 'Màng trong không thấm với acid này, nên một chất mang vận chuyển nó vào chất nền cùng với một ion dương nhỏ nhờ gradient do chuỗi truyền electron tạo ra. Chất mang gồm hai protein nhỏ là MPC1 và MPC2.'
 },
@@ -580,12 +580,12 @@ note: 'Một GTPase trên màng trong có nhiệm vụ hợp nhất hai màng tr
 mff: {
 name: 'Mff', short: 'Mff', family: 'adaptor', decoy: true,
 aliases: ['mff', 'mitochondrial fission factor'],
-note: 'Yếu tố phân hạch ty thể (Mitochondrial fission factor), một protein tiếp hợp trên màng ngoài có nhiệm vụ tuyển mộ Drp1 (Fis1 và các protein MiD có vai trò tương tự). Bản thân nó không phải GTPase.'
+note: 'Yếu tố phân đôi ty thể (Mitochondrial fission factor), một protein tiếp hợp trên màng ngoài có nhiệm vụ tuyển mộ Drp1 (Fis1 và các protein MiD có vai trò tương tự). Bản thân nó không phải GTPase.'
 },
 fis1: {
 name: 'Fis1', short: 'Fis1', family: 'adaptor', decoy: true,
 aliases: ['fis1', 'fission 1', 'mitochondrial fission 1 protein'],
-note: 'Protein phân hạch ty thể 1 (Mitochondrial fission protein 1), một protein tiếp hợp màng ngoài giúp tuyển mộ Drp1. Bản thân nó không phải GTPase.'
+note: 'Protein phân đôi ty thể 1 (Mitochondrial fission protein 1), một protein tiếp hợp màng ngoài giúp tuyển mộ Drp1. Bản thân nó không phải GTPase.'
 },
 pink1: {
 name: 'PINK1', short: 'PINK1', ec: '2.7.11.1', family: 'kinase', decoy: true,
@@ -663,7 +663,7 @@ aliases: ['ornithine transcarbamoylase', 'otc', 'ornithine carbamoyltransferase'
 note: 'Chuyển một nhóm carbamoyl lên nhóm amin mạch bên của một amino acid kiềm 5 carbon trong chất nền ty thể. Thiếu hụt OTC là rối loạn chu trình ure phổ biến nhất, di truyền liên kết nhiễm sắc thể X và gây tăng amoniac máu.'
 },
 ornt1: {
-name: 'Chất mang ornithine/citrulline', short: 'ORNT1', family: 'translocase',
+name: 'Ornithine/citrulline carrier', short: 'ORNT1', family: 'translocase',
 aliases: ['ornithine/citrulline carrier', 'ornithine citrulline carrier', 'ornt1', 'ornithine translocase', 'ornithine/citrulline antiporter', 'ornithine citrulline antiporter', 'ornithine transporter', 'slc25a15', 'ornithine carrier', 'citrulline-ornithine antiporter', 'mitochondrial ornithine carrier', 'ornithine-citrulline carrier', 'orc1', 'citrulline/ornithine carrier', 'citrulline ornithine carrier', 'ornithine/citrulline transporter'],
 note: 'Một protein đối vận trên màng trong ty thể. Nó đưa ornithine từ bào tương vào chất nền để đổi lấy citrulline theo tỉ lệ 1:1; khiếm khuyết ở protein này gây hội chứng HHH (tăng amoniac máu, tăng ornithine máu và homocitrulline niệu).'
 },
@@ -684,7 +684,7 @@ note: 'Bước cuối cùng, diễn ra trong bào tương tế bào gan: một e
 },
 cps2: { name: 'Carbamoyl phosphate synthetase II', short: 'CPS II', ec: '6.3.5.5', family: 'ligase', decoy: true, aliases: ['carbamoyl phosphate synthetase ii', 'cps2', 'cps ii', 'carbamoyl phosphate synthetase 2', 'cad'], note: 'Isoform ở cytosol của quá trình tổng hợp pyrimidine. Tạo carbamoyl phosphate từ glutamine thay vì ammonium và không được hoạt hóa bởi N-acetylglutamate.' },
 atcase: { name: 'Aspartate transcarbamoylase', short: 'ATCase', ec: '2.1.3.2', family: 'transferase', decoy: true, aliases: ['aspartate transcarbamoylase', 'atcase', 'aspartate carbamoyltransferase', 'aspartate transcarbamylase', 'atc'], note: 'Enzyme cam kết đầu tiên của quá trình tổng hợp pyrimidine: chuyển nhóm carbamoyl của carbamoyl phosphate lên aspartate thay vì ornithine.' },
-nos: { name: 'enzyme nitric oxide synthase', short: 'NOS', ec: '1.14.13.39', family: 'dehydrogenase', decoy: true, aliases: ['nitric oxide synthase', 'nos', 'nos2', 'inos', 'enos', 'nnos', 'nitric-oxide synthase'], note: 'Sử dụng arginine, NADPH và oxygen để tạo nitric oxide và citrulline: một số phận khác của arginine.' },
+nos: { name: 'Nitric oxide synthase', short: 'NOS', ec: '1.14.13.39', family: 'dehydrogenase', decoy: true, aliases: ['nitric oxide synthase', 'nos', 'nos2', 'inos', 'enos', 'nnos', 'nitric-oxide synthase'], note: 'Sử dụng arginine, NADPH và oxygen để tạo nitric oxide và citrulline: một số phận khác của arginine.' },
 urease: { name: 'Urease', short: 'Urease', ec: '3.5.1.5', family: 'hydrolase', decoy: true, aliases: ['urease', 'urea amidohydrolase'], note: 'Một nickel enzyme của vi khuẩn và thực vật (không có ở người) phân cắt urea thành ammonia và CO₂.' },
 nags: { name: 'N-Acetylglutamate synthase', short: 'NAGS', ec: '2.3.1.1', family: 'transferase', decoy: true, aliases: ['n-acetylglutamate synthase', 'nags', 'acetylglutamate synthase', 'n-acetylglutamate synthetase', 'amino acid acetyltransferase'], note: 'Tổng hợp N-acetylglutamate từ glutamate và acetyl-CoA; arginine kích hoạt nó, và sản phẩm của nó hoạt hóa carbamoyl phosphate synthetase I.' },
 gs: { name: 'Glutamine synthetase', short: 'GS', ec: '6.3.1.2', family: 'ligase', aliases: ['glutamine synthetase', 'gs', 'glutamine synthase', 'glul'], note: 'Bắt giữ ammonium dưới dạng glutamine với sự trợ giúp của ATP; não và cơ xuất khẩu ammonia dưới dạng glutamine (cơ cũng xuất khẩu dưới dạng alanine).' },
@@ -712,12 +712,12 @@ hplus: { name: 'H⁺', display: 'H⁺', family: 'small', aliases: ['h+', 'proton
 o2: { name: 'O₂', display: 'O₂', family: 'small', aliases: ['o2', 'oxygen', 'molecular oxygen'] },
 mg: { name: 'Mg²⁺', display: 'Mg²⁺', family: 'small', decoy: true, noDistractor: true, aliases: ['mg2+', 'mg', 'magnesium', 'magnesium ion'] },
 q: { name: 'Ubiquinone (Q)', display: 'Q', family: 'redox', aliases: ['q', 'ubiquinone', 'coenzyme q', 'coq', 'coq10', 'coenzyme q10', 'q10', 'oxidized coenzyme q', 'oxidized ubiquinone', 'coenzyme q (oxidized)', 'uq', 'ubiquinone (oxidized)', 'oxidized uq'] },
-cytcox: { name: 'Cytochrome c (dạng oxy hóa)', display: 'Cyt c (ox)', family: 'redox', aliases: ['cytochrome c (fe3+)', 'cytochrome c oxidized', 'oxidized cytochrome c', 'ferricytochrome c', 'cyt c ox', 'cyt c (fe3+)'] },
+cytcox: { name: 'Cytochrome c (oxidized)', display: 'Cyt c (ox)', family: 'redox', aliases: ['cytochrome c (fe3+)', 'cytochrome c oxidized', 'oxidized cytochrome c', 'ferricytochrome c', 'cyt c ox', 'cyt c (fe3+)'] },
 utp: { name: 'UTP', display: 'UTP', family: 'adenylate', aliases: ['utp', 'uridine triphosphate'] },
 udp: { name: 'UDP', display: 'UDP', family: 'adenylate', aliases: ['udp', 'uridine diphosphate'] },
 ump: { name: 'UMP', display: 'UMP', family: 'adenylate', decoy: true, aliases: ['ump', 'uridine monophosphate'] },
 glutc: { name: 'Glutamate', display: 'Glu', family: 'small', aliases: ['glutamate', 'glu', 'l-glutamate', 'glutamic acid'] },
-akgc: { name: '\u03b1-Ketoglutarate', display: '\u03b1-KG', family: 'small', aliases: ['alpha-ketoglutarate', '\u03b1-ketoglutarate', 'akg', '\u03b1-kg', 'alpha-kg', '2-oxoglutarate', 'oxoglutarate', 'ketoglutarate', '2-ketoglutarate', 'a-ketoglutarate', 'alpha-ketoglutaric acid', '2-oxoglutaric acid', 'alpha-oxoglutarate', '\u03b1-oxoglutarate', '2-OG', '2OG', 'oxoglutaric acid', '2-ketoglutaric acid', 'alpha-oxoglutaric acid', 'ketoglutaric acid'] },
+akgc: { name: 'α-Ketoglutarate', display: 'α-KG', family: 'small', aliases: ['alpha-ketoglutarate', '\u03b1-ketoglutarate', 'akg', '\u03b1-kg', 'alpha-kg', '2-oxoglutarate', 'oxoglutarate', 'ketoglutarate', '2-ketoglutarate', 'a-ketoglutarate', 'alpha-ketoglutaric acid', '2-oxoglutaric acid', 'alpha-oxoglutarate', '\u03b1-oxoglutarate', '2-OG', '2OG', 'oxoglutaric acid', '2-ketoglutaric acid', 'alpha-oxoglutaric acid', 'ketoglutaric acid'] },
 hco3: { name: 'HCO₃⁻', display: 'HCO₃⁻', family: 'small', acceptAlso: ['co2'], aliases: ['hco3-', 'hco3', 'bicarbonate', 'hydrogen carbonate', 'bicarbonate ion', 'hydrogencarbonate', 'bicarb', 'hydrogen carbonate ion', 'bicarbonate anion'] },
 };
 [['molecule', molecule], ['enzyme', enzyme], ['cofactor', cofactor]].forEach(function (pair) {

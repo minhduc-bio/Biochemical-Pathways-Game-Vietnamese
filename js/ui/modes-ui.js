@@ -263,11 +263,13 @@ class: 'mg-progress mgq-bar', role: 'progressbar', 'aria-label': 'Tiến độ c
 var statEl = review ? null : h('span', { class: 'mgq-stat', text: '0 đã trả lời, 0 còn lại' });
 var barRow = h('div', { class: 'mgq-barrow' }, barEl, statEl);
 var side = h('div', { class: 'mgq-side' });
+var LANG_TIP = 'Lưu ý: Tên chất và enzyme dùng chuẩn tiếng Anh (IUPAC); hãy nhập tiếng Anh hoặc công thức hóa học để đạt chất lượng học tốt nhất.';
 var eqCard = h('div', { class: 'mg-card mg-card--question mgq-eq-card' });
 var promptEl = h('h2', { class: 'mg-outlined mgq-prompt' });
 var eqBody = h('div', { class: 'mgq-eq' });
 eqCard.appendChild(promptEl);
 eqCard.appendChild(eqBody);
+eqCard.appendChild(h('p', { class: 'mgq-lang-tip', text: LANG_TIP }));
 var gridEl = h('div', { class: 'mg-grid mgq-grid mg-grid--2x3' });
 var buildHint = makeHintPanel(hintBuild, revealBuild);
 var feedbackEl = h('p', { class: 'mgq-feedback', role: 'status' });
@@ -278,14 +280,16 @@ h('div', { class: 'mgq-map-card__text' },
 h('h2', { class: 'mgq-prompt', text: mode === 'pick' ? 'Điền vào bản đồ' : 'Điền vào chỗ trống' }),
 h('p', {
 class: 'mgq-context',
-text: mode === 'pick' ? 'Chạm vào ô trống trên bản đồ, rồi chọn đáp án từ 6 phương án.' : 'Chạm vào ô trống trên bản đồ, rồi gõ tên đáp án.'
-})),
+text: mode === 'pick' ? 'Chạm vào ô trống trên bản đồ, rồi chọn đáp án từ 6 phương án.' : 'Chạm vào ô trống trên bản đồ, rồi gõ tên tiếng Anh (IUPAC) hoặc công thức hóa học.'
+}),
+h('p', { class: 'mgq-lang-tip', text: LANG_TIP })),
 readoutEl, nextBtn);
 var reviewCard = h('div', { class: 'mg-card mg-card--question mgq-map-card' },
 h('div', { class: 'mgq-map-card__text' },
 h('h2', { class: 'mgq-prompt', text: 'Bản đồ hoàn chỉnh' }),
 h('p', { class: 'mgq-context', text: Object.keys(enzWords).length > 1 ? 'Chạm vào phân tử, enzyme hoặc protein trên bản đồ để xem chi tiết.'
-: 'Chạm vào phân tử hoặc ' + (Object.keys(enzWords)[0] === 'enzyme' ? 'enzyme' : Object.keys(enzWords)[0]) + ' trên bản đồ để xem chi tiết.' })));
+: 'Chạm vào phân tử hoặc ' + (Object.keys(enzWords)[0] === 'enzyme' ? 'enzyme' : Object.keys(enzWords)[0]) + ' trên bản đồ để xem chi tiết.' }),
+h('p', { class: 'mgq-lang-tip', text: LANG_TIP })));
 var whyLabel = h('span', { class: 'mgq-why__label', text: 'Giải thích' });
 var whyText = h('span', { class: 'mgq-why__text' });
 var whyNext = !review && mode === 'build' ? h('button', { type: 'button', class: 'mg-btn mg-btn--ghost mgq-why__next', on: { click: skipWhy } }, 'Tiếp') : null;
@@ -310,7 +314,7 @@ if (!review && !coachSeen) {
 var coachText = mode === 'build'
 ? 'Chọn đáp án cho ô màu vàng. "Gợi ý" cho manh mối, "Hiện đáp án" tính 1 lỗi.'
 : (mode === 'type'
-? 'Chạm ô trống trên bản đồ và tự gõ chính xác tên chất.'
+? 'Chạm ô trống trên bản đồ và gõ tên tiếng Anh (IUPAC) hoặc công thức hóa học.'
 : 'Chạm ô trống trên bản đồ, rồi chọn 1 trong 6 đáp án.');
 coach = h('div', { class: 'mgq-coach', role: 'note' },
 h('p', { class: 'mgq-coach__text', text: coachText }),
@@ -680,7 +684,7 @@ var heading = chooserHeading(q);
 var body;
 if (mode === 'type') {
 ui.input = h('input', {
-class: 'mg-input mgq-input', type: 'text', placeholder: 'Nhập câu trả lời của bạn', 'aria-label': 'Nhập câu trả lời của bạn',
+class: 'mg-input mgq-input', type: 'text', placeholder: 'Nhập tên tiếng Anh (IUPAC) hoặc công thức hóa học...', 'aria-label': 'Nhập tên tiếng Anh (IUPAC) hoặc công thức hóa học',
 autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
 on: {
 keydown: function (e) { if (e.key === 'Enter') { e.preventDefault(); submitTyped(); } },
@@ -688,7 +692,10 @@ input: function () { ui.input.classList.remove('is-error'); }
 }
 });
 ui.submit = h('button', { type: 'button', class: 'mg-btn mg-btn--primary mgq-submit', on: { click: submitTyped } }, 'Gửi');
-body = h('div', { class: 'mgq-typing' }, ui.input, ui.submit);
+body = h('div', { class: 'mgq-typing' },
+ui.input,
+ui.submit,
+h('p', { class: 'mgq-typing-note', text: 'Mẹo: Nhập tên tiếng Anh (IUPAC) hoặc công thức hóa học (vd: Pyruvate, ATP, NAD+) để đồng bộ với chu trình.' }));
 } else {
 body = ui.grid;
 }
@@ -990,7 +997,7 @@ var banner = h('div', { class: 'mg-card mg-card--question mgq-banner', role: 'st
 mascot,
 h('h2', { class: 'mgq-banner__title mg-outlined', text: 'Chúc mừng bạn!' }),
 h('p', { class: 'mgq-banner__lead', text: 'Lộ trình đã hoàn tất!' }),
-h('p', { class: 'mgq-banner__text', text: st.right + ' right, ' + st.wrong + ' wrong' }),
+h('p', { class: 'mgq-banner__text', text: st.right + ' đúng, ' + st.wrong + ' sai' }),
 why ? h('p', { class: 'mgq-banner__why' }, h('span', { class: 'mgq-why__label', text: 'Tại sao' }), ' ', why) : null,
 h('button', { type: 'button', class: 'mg-btn mg-btn--primary mgq-banner__go', 'data-key': 'celebrate:continue', on: { click: moveOn } }, 'Tiếp tục'));
 if (isWide()) { panel.appendChild(banner); }
@@ -1395,8 +1402,8 @@ var tiles = [];
 MG.atp.scenarios.forEach(function (sc) {
 if (sc.group !== g) { return; }
 if (sc.id === 'fattyacid') {
-tiles.push(scenarioTile('fattyacid', 'Axit béo bão hòa', 'Các chuỗi không có liên kết đôi C=C', 'saturated'));
-tiles.push(scenarioTile('fattyacid', 'Axit béo không bão hòa', 'Chuỗi có một hoặc nhiều liên kết đôi C=C', 'unsaturated'));
+tiles.push(scenarioTile('fattyacid', 'Acid béo bão hòa', 'Các chuỗi không có liên kết đôi C=C', 'saturated'));
+tiles.push(scenarioTile('fattyacid', 'Acid béo không bão hòa', 'Chuỗi có một hoặc nhiều liên kết đôi C=C', 'unsaturated'));
 } else {
 tiles.push(scenarioTile(sc.id, sc.title, sc.subtitle));
 }
@@ -1414,7 +1421,7 @@ h('button', { type: 'button', class: 'mg-btn mg-btn--ghost mg-atp-back', 'data-k
 h('h1', { class: 'mg-title', text: 'Máy tính ATP' }),
 h('button', {
 type: 'button', class: 'mg-btn mg-btn--ghost mg-atp-explainer-open', 'data-key': 'atp:explainer', on: { click: function () { renderExplainer('atp:ex:' + explainId, false); } },
-title: 'Ví dụ minh họa: axit béo bão hòa, axit béo không bão hòa và glucose'
+title: 'Ví dụ minh họa: acid béo bão hòa, acid béo không bão hòa và glucose'
 }, 'Người giải thích')),
 h('div', { class: 'mg-atp-body' },
 h('div', { class: 'mg-section mg-atp-area-count' },
@@ -1478,7 +1485,7 @@ on: { click: function () { setShuttle(b.id); } }
 if (opts2.indexOf('fattyacid') >= 0) {
 var fa = MG.atp.fattyAcid(state.carbons, state.doubleBonds);
 var unsat = fa.doubleBonds > 0;
-inner.push(h('p', { class: 'mg-label', text: 'Axit béo' }));
+inner.push(h('p', { class: 'mg-label', text: 'Acid béo' }));
 inner.push(h('div', { class: 'mg-atp-stepper' },
 h('button', { type: 'button', class: 'mg-btn mg-atp-step', 'data-key': 'atp:carbons:minus', 'aria-label': 'Ít carbon hơn', disabled: fa.carbons <= 4,
 on: { click: function () { setFattyAcid(fa.carbons - 2, fa.doubleBonds); } } }, '−'),
@@ -2601,9 +2608,9 @@ PPP: 'triphosphate, chất này bám vào oxy của chính nó.', UDP: 'uridine 
 var ELEMENT_NAMES = { C: 'carbon', O: 'oxygen', N: 'nitrogen', S: 'sulfur', P: 'phosphorus' };
 var STAMPS = [
 { id: 'phosphate', label: 'Phosphate ', tip: 'Photphat: một nhóm gồm một nguyên tử phốt pho và bốn nguyên tử oxy.' },
-{ id: 'carboxyl', label: 'Carboxyl', tip: 'Carboxyl: một nguyên tử cacbon có liên kết đôi với một nguyên tử oxy và một nguyên tử oxy có liên kết đơn.' },
-{ id: 'ring6', label: '6-ring', tip: 'Vòng 6: một vòng gồm sáu nguyên tử cacbon' },
-{ id: 'ring5', label: '5-ring', tip: 'Vòng 5: một vòng gồm năm nguyên tử cacbon' }
+{ id: 'carboxyl', label: 'Carboxyl', tip: 'Carboxyl: một nguyên tử carbon có liên kết đôi với một nguyên tử oxy và một nguyên tử oxy có liên kết đơn.' },
+{ id: 'ring6', label: '6-ring', tip: 'Vòng 6: một vòng gồm sáu nguyên tử carbon' },
+{ id: 'ring5', label: '5-ring', tip: 'Vòng 5: một vòng gồm năm nguyên tử carbon' }
 ];
 var TOOLS = [
 { id: 'add', label: '+', tip: 'Thêm: ghi rõ các nguyên tử và liên kết' },

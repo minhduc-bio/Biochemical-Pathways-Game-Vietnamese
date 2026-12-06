@@ -20,15 +20,15 @@ camp: ['ampmol', 'cgmp'], cgmp: ['camp', 'ampmol'], ampmol: ['camp', 'cgmp'], ip
 };
 var FACE = {
 camp: {
-hints: ['Hãy nhìn vào cấu trúc cơ bản: một purin với nhóm amino, cùng loại cơ bản như trong ATP.', 'Hãy nhìn vào nhóm phosphate: nó liên kết với đường hai lần, do đó tạo thành một vòng khép kín.'],
+hints: ['Hãy nhìn vào cấu trúc cơ bản: một purine với nhóm amino, cùng loại cơ bản như trong ATP.', 'Hãy nhìn vào nhóm phosphate: nó liên kết với đường hai lần, do đó tạo thành một vòng khép kín.'],
 explain: 'Cyclic AMP: adenine, ribose và một nhóm phosphate khép kín thành vòng giữa oxy ở vị trí 3′ và 5′. AMP có cùng gốc và đường, nhưng nhóm phosphate của nó không được gắn kết.'
 },
 cgmp: {
-hints: ['Hãy nhìn vào cấu trúc cơ bản: một purin với nhóm C=O trong vòng sáu cạnh, điều mà adenin trong các hình vẽ khác không có.', 'Hãy nhìn vào nhóm phosphate: nó liên kết với đường hai lần, do đó tạo thành một vòng khép kín.'],
+hints: ['Hãy nhìn vào cấu trúc cơ bản: một purine với nhóm C=O trong vòng sáu cạnh, điều mà adenin trong các hình vẽ khác không có.', 'Hãy nhìn vào nhóm phosphate: nó liên kết với đường hai lần, do đó tạo thành một vòng khép kín.'],
 explain: 'GMP vòng: cùng loại phosphate như cAMP, nhưng gắn trên guanosine.'
 },
 ampmol: {
-hints: ['Hãy nhìn vào cấu trúc cơ bản: một purin với một nhóm amino.', 'Hãy nhìn vào nhóm phosphate: chỉ có một nhóm duy nhất, và nó không tạo thành vòng khép kín.'],
+hints: ['Hãy nhìn vào cấu trúc cơ bản: một purine với một nhóm amino.', 'Hãy nhìn vào nhóm phosphate: chỉ có một nhóm duy nhất, và nó không tạo thành vòng khép kín.'],
 explain: 'AMP: adenosine với một nhóm phosphate trên carbon 5′. Đây là sản phẩm mà phosphodiesterase tạo ra khi mở vòng cAMP, và nó không phải là chất truyền tin.'
 },
 ip3: {
@@ -41,7 +41,7 @@ explain: 'PIP2: một vòng inositol với các nhóm phosphate trên carbon 4 v
 },
 dag: {
 hints: ['Phân tử này không có vòng và hoàn toàn không có phốt pho.', 'Cấu trúc xương sống ba nguyên tử carbon mang hai nhóm este và một nhóm hydroxyl tự do.'],
-explain: 'Diacylglycerol: một loại glycerol có hai chuỗi axit béo (được ký hiệu là R) và một nhóm hydroxyl tự do. Nó là phần không phân cực của PIP2 và nằm trong màng tế bào.'
+explain: 'Diacylglycerol: một loại glycerol có hai chuỗi acid béo (được ký hiệu là R) và một nhóm hydroxyl tự do. Nó là phần không phân cực của PIP2 và nằm trong màng tế bào.'
 },
 epinephrine: {
 hints: ['Hãy tìm một vòng benzen có hai nhóm hydroxyl nằm cạnh nhau.', 'Một chuỗi ngắn gồm nhóm amin bậc hai và nhóm hydroxyl gắn vào vòng.'],
@@ -111,8 +111,8 @@ var STATEMENTS = [
 {
 id: 'f.castore', text: 'IP3 giải phóng Ca2+ từ đâu?', answer: 'er',
 options: [
-{ id: 'er', label: 'Lòng ống của lưới nội chất' }, { id: 'out', label: 'Chất lỏng bên ngoài tế bào' },
-{ id: 'pm', label: 'Mặt trong của màng sinh chất' }, { id: 'nuc', label: 'Hạt nhân' }
+{ id: 'er', label: 'Xoang lưới nội chất (ER lumen)' }, { id: 'out', label: 'Dịch ngoại bào' },
+{ id: 'pm', label: 'Mặt trong của màng sinh chất' }, { id: 'nuc', label: 'Nhân tế bào' }
 ],
 hints: ['IP3 không ở lại màng tế bào: nó khuếch tán qua bào tương trước.', 'Kho dự trữ là một ngăn được bao bọc bởi màng bên trong tế bào.'],
 explain: 'IP3 khuếch tán vào lưới nội chất và kích thích giải phóng Ca2+ từ lòng lưới nội chất vào bào tương. Ca2+ từ bên ngoài tế bào đi vào qua các kênh màng sinh chất.'
@@ -212,7 +212,7 @@ id: 'msg-structures', title: 'Cấu trúc chất truyền tin thứ cấp', subt
 group: GROUP, count: 10, build: structuresBuild
 });
 P.games.push({
-id: 'msg-facts', title: 'Những gì người đưa tin làm', subtitle: 'Các enzyme tạo ra và phân hủy chúng, và những gì chúng kích hoạt',
+id: 'msg-facts', title: 'Vai trò các chất truyền tin thứ hai', subtitle: 'Các enzyme tạo ra và phân hủy chúng, và những gì chúng kích hoạt',
 group: GROUP, count: 10, build: factsBuild
 });
 P.games.push({
@@ -281,13 +281,13 @@ prompts.push(order('w.plc', G, 'Hãy sắp xếp sáu bước đầu tiên của
 prompts.push(order('w.egfr', G, 'Sắp xếp chuỗi phản ứng từ thụ thể EGF đến kinase MAP theo đúng thứ tự.', [
 ['dimer', 'EGF liên kết và thụ thể tạo thành dimer.'], ['auto', 'Các đuôi của dimer được tự phosphoryl hóa.'],
 ['complex', 'GRB2 và SOS liên kết với nhau trên các phosphotyrosine.'], ['ras', 'RAS quy đổi GDP lấy GTP'], ['raf', 'RAS-GTP kích hoạt RAF'],
-['mek', 'Không quân Hoàng gia Anh kích hoạt MEK'], ['mapk', 'MEK kích hoạt MAP kinase'], ['targets', 'MAP kinase phosphorylates MNK, RSK và MYC']
+['mek', 'RAF hoạt hóa MEK'], ['mapk', 'MEK kích hoạt MAP kinase'], ['targets', 'MAP kinase phosphorylates MNK, RSK và MYC']
 ], [
 'Ba kinase lần lượt xuất hiện, mỗi kinase kích hoạt kinase tiếp theo, và một protein G nhỏ khởi động chúng.',
 'Các protein thích ứng tập trung trên thụ thể trước khi protein G nhỏ có thể được kích hoạt.'
 ], 'EGF liên kết với dimer EGFR, các tyrosine được tự phosphoryl hóa, GRB2 và SOS tập hợp trên các phosphotyrosine, RAS-GDP trở thành RAS-GTP, RAS hoạt hóa RAF, RAF hoạt hóa MEK, MEK hoạt hóa MAPK, và MAPK phosphoryl hóa MNK, RSK và MYC (CREB và S6 theo sau, và các yếu tố phiên mã hoạt hóa biểu hiện gen).'));
 prompts.push(order('w.steroid', G, 'Sắp xếp lại quá trình truyền tín hiệu hormone steroid, từ máu đến sự thay đổi chức năng tế bào.', [
-['enter', 'Hormone này xuyên qua lớp màng lipid kép.'], ['bind', 'Hormone này liên kết với thụ thể, được giữ bởi HSP.'], ['hsp', 'HSP được phát hành'],
+['enter', 'Hormone này xuyên qua lớp màng lipid kép.'], ['bind', 'Hormone này liên kết với thụ thể, được giữ bởi HSP.'], ['hsp', 'HSP được giải phóng'],
 ['dimer', 'Hai thụ thể tạo thành một dimer'], ['nucleus', 'Phân tử dimer di chuyển vào nhân tế bào thông qua lỗ màng nhân.'],
 ['hre', 'Phân tử dimer liên kết với HRE cùng với chất hoạt hóa và RNA polymerase.'], ['mrna', 'RNA polymerase tạo ra mRNA'],
 ['export', 'mRNA rời khỏi nhân tế bào qua lỗ màng nhân.'], ['protein', 'Ribosome tổng hợp protein và chức năng của tế bào thay đổi.']
@@ -309,7 +309,7 @@ prompts.push(pick('s.galpha', G, 'Điều gì làm tắt tiểu đơn vị alpha
 prompts.push(pick('s.camp', G, 'Điều gì loại bỏ cAMP sau khi tín hiệu đã hoàn thành nhiệm vụ của nó?', [
 ['pde', 'Phosphodiesterase', ['pde']], ['ac', 'Adenylate cyclase'], ['pka', 'Protein kinase A', ['pka']], ['plc', 'Phospholipase C', ['plc']]
 ], 'pde', [
-'Nó mở chiếc nhẫn của người đưa tin.',
+'Nó mở vòng của chất truyền tin thứ hai (cAMP).',
 'Nó thêm nước vào một trong hai liên kết của vòng phosphate và tạo ra một nucleotide mạch thẳng.'
 ], 'Phosphodiesterase tạo ra AMP từ cAMP. Adenylate cyclase tạo ra cAMP, còn PKA và phospholipase C có những nhiệm vụ khác.'));
 prompts.push(pick('s.receptor', G, 'Cơ chế tự tắt của thụ thể beta-adrenergic đã được kích hoạt diễn ra như thế nào?', [
@@ -333,7 +333,7 @@ prompts.push(pick('s.phospho', G, 'Điều gì làm đảo ngược quá trình 
 'Nhóm này tách ra dưới dạng ion vô cơ, và protein trở lại trạng thái ban đầu.'
 ], 'Một phosphoprotein phosphatase loại bỏ nhóm phosphate bằng nước. Tín hiệu insulin kích hoạt enzyme này, làm cho phosphorylase kinase và glycogen phosphorylase không hoạt động và glycogen synthase hoạt động.'));
 prompts.push(pick('s.ras', G, 'Làm thế nào để tắt RAS-GTP?', [
-['gtpase', 'Nó từ từ phân tách GTP của chính nó thành GDP.'], ['sos', 'SOS bổ sung thêm GTP thứ hai'], ['raf', 'Không quân Hoàng gia Anh (RAF) loại bỏ phốt phát khỏi nó.'], ['mek', 'MEK liên kết nó']
+['gtpase', 'Nó từ từ phân tách GTP của chính nó thành GDP.'], ['sos', 'SOS bổ sung thêm GTP thứ hai'], ['raf', 'RAF loại bỏ nhóm phosphate khỏi nó.'], ['mek', 'MEK liên kết nó']
 ], 'gtpase', [
 'Hãy so sánh nó với tiểu đơn vị alpha của protein G.',
 'Nó tự thực hiện công việc, nhưng khá chậm.'
@@ -341,7 +341,7 @@ prompts.push(pick('s.ras', G, 'Làm thế nào để tắt RAS-GTP?', [
 prompts.push(pick('s.stuck', G, 'Đột biến tại codon 12, 13 hoặc 61 của gen RAS gây ra tác động gì?', [
 ['block', 'Nó ngăn chặn GTPase, do đó RAS vẫn hoạt động.'], ['nogtp', 'Nó ngăn RAS liên kết với GTP.'], ['sos', 'Nó tắt chế độ SOS.'], ['leave', 'Nó cho phép RAS rời khỏi màng tế bào.']
 ], 'block', [
-'Nó làm thay đổi một axit amin gần nucleotide của công tắc.',
+'Nó làm thay đổi một amino acid gần nucleotide của công tắc.',
 'Công tắc vẫn có thể được bật, nhưng không thể tự tắt được nữa.'
 ], 'Đột biến này ức chế GTPase và kích hoạt RAS, từ đó kích thích sự phân chia tế bào liên tục. RAS đột biến được tìm thấy ở 90% trường hợp ung thư tuyến tụy và 20% tổng số các loại ung thư. Các điểm nóng thường gặp là 12, 13 và 61.'));
 prompts.push(pick('s.coffee', G, 'Một lời giải thích phổ biến cho rằng cà phê làm tăng nhẹ lượng đường trong máu vì caffeine ức chế một loại enzyme của con đường cAMP. Đó là loại enzyme nào?', [
@@ -402,11 +402,11 @@ prompts.push(sort('e.sort.ins', G, 'Với insulin, những chức năng nào đa
 return { intro: 'Epinephrine và insulin tác động lên cùng một kho dự trữ glycogen nhưng theo cơ chế ngược chiều nhau.', prompts: prompts };
 }
 P.games.push({
-id: 'wire-cascade', title: 'Nối dây tầng', subtitle: 'Sắp xếp các bước của một chuỗi tín hiệu theo đúng thứ tự.',
+id: 'wire-cascade', title: 'Sắp xếp chuỗi truyền tín hiệu', subtitle: 'Sắp xếp các bước của một chuỗi tín hiệu theo đúng thứ tự.',
 group: GROUP, count: 5, build: wireBuild
 });
 P.games.push({
-id: 'switch-it-off', title: 'Tắt nó đi', subtitle: 'Điều gì làm tắt từng tín hiệu, với tấm thẻ cà phê',
+id: 'switch-it-off', title: 'Cơ chế tắt tín hiệu', subtitle: 'Điều gì làm tắt từng tín hiệu, với tấm thẻ cà phê',
 group: GROUP, count: 9, fixedOrder: true, build: offBuild
 });
 P.games.push({
@@ -445,46 +445,46 @@ explain: 'Nước cung cấp electron cho phức hợp Mn, phức hợp này b�
 });
 prompts.push({
 id: 'z.sort.where', kind: 'sort', group: 'Nơi mọi thứ',
-text: 'Mỗi chất mang nằm ở vị trí nào: phía lòng ống, bên trong màng, hay phía mô đệm?', figure: null,
+text: 'Mỗi chất mang nằm ở vị trí nào: phía lumen (xoang thylakoid), bên trong màng, hay phía stroma?', figure: null,
 items: [
 { id: 'pc', label: 'Plastocyanin (PC)' }, { id: 'mn', label: 'phức hợp Mn' }, { id: 'pq', label: 'Plastoquinone (PQ)' },
 { id: 'b6f', label: 'Cytochrome b6f' }, { id: 'fd', label: 'Ferredoxin (Fd)' }, { id: 'fnr', label: 'FNR (FP, FAD)' }
 ],
-buckets: [{ id: 'lumen', label: 'Lumen' }, { id: 'mem', label: 'Màng' }, { id: 'stroma', label: 'Mô đệm' }],
+buckets: [{ id: 'lumen', label: 'Lumen' }, { id: 'mem', label: 'Màng' }, { id: 'stroma', label: 'Stroma' }],
 answer: { pc: 'lumen', mn: 'lumen', pq: 'mem', b6f: 'mem', fd: 'stroma', fnr: 'stroma' },
 hints: [
 'Nước được phân tách ở một bên màng thylakoid và NADP⁺ bị khử ở phía bên kia.',
 'Hai chất mang di động nhỏ không nằm trong màng tế bào sống ở hai phía khác nhau.'
 ],
-explain: 'Phức hợp Mn và plastocyanin nằm ở phía lòng ống của màng thylakoid, plastoquinone và cytochrome b6f nằm trong màng, còn ferredoxin và enzyme FAD nằm ở phía chất nền, nơi NADP⁺ lấy H⁺ từ chất nền.'
+explain: 'Phức hợp Mn và plastocyanin nằm ở phía lumen của màng thylakoid, plastoquinone và cytochrome b6f nằm trong màng, còn ferredoxin và enzyme FAD nằm ở phía chất nền, nơi NADP⁺ lấy H⁺ từ chất nền.'
 });
 prompts.push(pick('z.where.water', 'Nơi mọi thứ', 'Nước bị phân tách thành O₂ và H⁺ ở đâu?', opts([
-['psii', 'Tại hệ thống quang hợp II, ở phía lòng ống.'], ['psi', 'Tại hệ thống quang hợp I, ở phía mô đệm.'],
-['b6f', 'Tại cytochrome b6f, bên trong màng tế bào'], ['atps', 'Tại ATP synthase, ở phía mô đệm']
+['psii', 'Tại Photosystem II (PSII), ở phía lumen.'], ['psi', 'Tại Photosystem I (PSI), ở phía stroma.'],
+['b6f', 'Tại cytochrome b6f, nằm xuyên màng thylakoid'], ['atps', 'Tại ATP synthase, ở phía stroma']
 ]), 'psii', [
 'Hệ thống quang hợp khởi đầu con đường truyền electron là hệ thống có các electron được thay thế từ nước.',
 'Các proton được giải phóng sẽ ở lại bên trong màng thylakoid.'
 ], 'Phức hợp Mn của hệ thống quang hợp II oxy hóa 2 H₂O thành O₂ và giải phóng 4 H⁺ vào khoang lumen.'));
 prompts.push(pick('z.where.nadph', 'Nơi mọi thứ', 'Các proton được lấy từ phía nào khi NADP⁺ bị khử thành NADPH?', opts([
-['stroma', 'Mô đệm'], ['lumen', 'Khoang thylakoid'], ['cyto', 'Chất tế bào bên ngoài lục lạp'], ['matrix', 'Chất nền ty thể']
+['stroma', 'Stroma'], ['lumen', 'Khoang thylakoid'], ['cyto', 'Bào tương bên ngoài lục lạp'], ['matrix', 'Chất nền ty thể']
 ]), 'stroma', [
 'Enzyme tạo ra NADPH nằm cạnh ferredoxin.',
 'Đây là phía mà enzyme ATP synthase tạo ra ATP.'
 ], 'Enzyme FAD (FNR) khử NADP⁺ bằng H⁺ từ chất nền. Sự hấp thụ H⁺ từ chất nền này là một trong những nguồn tạo ra gradient.'));
 prompts.push(pick('z.where.b6f', 'Nơi mọi thứ', 'Cytochrome b6f xử lý proton như thế nào?', opts([
-['up', 'Nó hấp thụ các proton từ mô đệm và giải phóng chúng vào lòng ống.'], ['down', 'Nó hấp thụ các proton từ lòng ống và giải phóng chúng vào mô đệm.'],
+['up', 'Nó nhận proton từ stroma và giải phóng vào lumen.'], ['down', 'Nó nhận proton từ lumen và giải phóng vào stroma.'],
 ['make', 'Tạo ra proton bằng cách phân tách nước.'], ['none', 'Không di chuyển bất kỳ proton nào cả.']
 ]), 'up', [
 'Phức hợp này tạo ra sự chênh lệch nồng độ chất lỏng trên màng thylakoid; nó không tiêu hao sự chênh lệch đó.',
 'Số lượng proton được hấp thụ không giống với số lượng proton được giải phóng.'
-], 'Cytochrome b6f hấp thụ 2 H⁺ từ chất nền và giải phóng 4 H⁺ vào lòng ống, do đó lòng ống trở nên có tính axit.'));
+], 'Cytochrome b6f hấp thụ 2 H⁺ từ chất nền và giải phóng 4 H⁺ vào lumen, do đó lumen trở nên có tính acid.'));
 prompts.push(pick('z.where.atps', 'Nơi mọi thứ', 'Các proton di chuyển theo hướng nào qua enzyme ATP synthase của màng thylakoid?', opts([
-['ls', 'Từ lòng mạch đến mô đệm'], ['sl', 'Từ mô đệm đến lòng mạch'],
+['ls', 'Từ lumen ra stroma'], ['sl', 'Từ stroma vào lumen'],
 ['sc', 'Từ chất nền đến tế bào chất bên ngoài lục lạp'], ['out', 'Ra khỏi lục lạp qua màng ngoài của nó.']
 ]), 'ls', [
 'Các proton di chuyển theo hướng dốc của chúng.',
 'Các proton tích tụ ở phía mà phức hợp phân tách nước và cytochrome chiếm giữ.'
-], 'Ion H⁺ di chuyển từ lòng ống đến mô đệm qua CF0-CF1 và thúc đẩy quá trình tổng hợp ADP + Pi thành ATP. Chỉ riêng sự chênh lệch nồng độ ion cũng đủ tạo ra ATP trong điều kiện tối.'));
+], 'Ion H⁺ di chuyển từ lumen đến stroma qua CF0-CF1 và thúc đẩy quá trình tổng hợp ADP + Pi thành ATP. Chỉ riêng sự chênh lệch nồng độ ion cũng đủ tạo ra ATP trong điều kiện tối.'));
 prompts.push({
 id: 'z.order.energy', kind: 'order', group: 'Mức năng lượng',
 text: 'Sắp xếp chúng theo thứ tự E0′, từ giá trị âm nhất đến giá trị dương nhất (phía dưới).', figure: null,
@@ -519,14 +519,14 @@ prompts.push(pick('z.energy.light', 'Mức năng lượng', 'Sơ đồ Z cần �
 'Hầu hết các chặng đường giữa các hãng vận chuyển đều đi xuống dốc, nhưng hai chặng đường được liệt kê ở đây thì không.',
 'Mỗi quá trình trong hai quá trình này đều đưa một electron từ vị trí thấp lên vị trí cao.'
 ], 'Ánh sáng tác động ở P680 và P700: mỗi hệ thống quang hợp nâng một electron từ trạng thái cơ bản lên trạng thái kích thích. Mọi bước trung gian khác giữa các hạt tải điện đều diễn ra theo chiều thuận.'));
-prompts.push(pick('z.cyclic.route', 'Tuyến đường xe đạp', 'Con đường nào tạo ra ATP nhưng không tạo ra NADPH và O₂?', opts([
+prompts.push(pick('z.cyclic.route', 'Con đường vận chuyển vòng', 'Con đường nào tạo ra ATP nhưng không tạo ra NADPH và O₂?', opts([
 ['cyc', 'Sự vận chuyển electron tuần hoàn xung quanh hệ thống quang hợp I'], ['non', 'Vận chuyển electron không tuần hoàn (sơ đồ Z)'],
 ['calvin', 'Chu trình Calvin'], ['kok', 'Chu trình Kok của phức hợp giải phóng oxy']
 ]), 'cyc', [
 'Trong lộ trình này, electron quay trở lại chất mang mà nó đã sử dụng trước đó.',
 'Nó liên quan đến hệ thống quang hợp I nhưng không liên quan đến hệ thống quang hợp II.'
 ], 'Các electron rời khỏi hệ thống quang hợp I quay trở lại phức hợp cytochrome b6, do đó các proton được bơm và ATP được tạo ra, nhưng không có gì khử NADP⁺ và không có nước nào bị phân tách.'));
-prompts.push(pick('z.cyclic.return', 'Tuyến đường xe đạp', 'Trong quá trình vận chuyển electron tuần hoàn, các electron sẽ đi đâu sau khi rời khỏi các trung tâm sắt-lưu huỳnh của hệ quang hợp I?', opts([
+prompts.push(pick('z.cyclic.return', 'Con đường vận chuyển vòng', 'Trong quá trình vận chuyển electron tuần hoàn, các electron sẽ đi đâu sau khi rời khỏi các trung tâm sắt-lưu huỳnh của hệ quang hợp I?', opts([
 ['b6f', 'Trở lại cytochrome b6f'], ['nadp', 'Đến NADP⁺'], ['water', 'Để tưới nước'], ['psii', 'Đến hệ thống quang hợp II']
 ]), 'b6f', [
 'Mũi tên nét đứt chỉ hướng đi.',
@@ -538,10 +538,10 @@ prompts.push(pick('z.kok.light', 'Đường đi của các electron', 'Chu trìn
 'Mỗi mũi tên ánh sáng loại bỏ một electron khỏi cụm mangan.',
 'Hãy đếm số electron phải rời khỏi hai phân tử nước để tạo ra một nguyên tử O₂.'
 ], 'Chu trình diễn ra từ S0 đến S4 với bốn mũi tên sáng, mỗi mũi tên mang một electron. Bước tối sau đó giải phóng O₂ và 4 H⁺ từ 2 H₂O.'));
-return { intro: 'Sơ đồ Z: đường đi của các electron, vị trí của các vật thể, độ cao của chúng và lộ trình tuần hoàn.', prompts: prompts };
+return { intro: 'Sơ đồ Z: đường đi của electron, vị trí các chất mang, mức thế oxy hóa-khử và dòng electron vòng.', prompts: prompts };
 }
 P.games.push({
-id: 'zscheme-test', title: 'Kiểm tra lược đồ Z', subtitle: 'Đường đi của các electron, vị trí của chúng, mức năng lượng và chu trình tuần hoàn.',
+id: 'zscheme-test', title: 'Kiểm tra Sơ đồ Z', subtitle: 'Đường đi của các electron, vị trí của chúng, mức năng lượng và chu trình tuần hoàn.',
 group: GROUP, count: 13, fixedOrder: true, build: build
 });
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -583,7 +583,7 @@ prompts.push(pick('c.pick.drive', 'Điều gì khiến các electron di chuyển
 'Phản ứng tổng thể là phản ứng thu năng lượng.'
 ], 'Ánh sáng nâng một electron tại P680 và P700, bù lại việc lấy electron từ nước; bước tổng thể để tạo ra NADPH là phản ứng thu năng lượng. Chuỗi ty thể diễn ra theo hướng giảm năng lượng từ NADH đến O₂ khi không có ánh sáng.'));
 prompts.push(pick('c.pick.space', 'Trong lục lạp, không gian nào chứa đầy proton?', [
-['lumen', 'Khoang thylakoid'], ['stroma', 'Mô đệm'], ['ims', 'Khoảng không gian giữa màng của ty thể'], ['matrix', 'Chất nền ty thể']
+['lumen', 'Khoang thylakoid'], ['stroma', 'Stroma'], ['ims', 'Khoảng không gian giữa màng của ty thể'], ['matrix', 'Chất nền ty thể']
 ], 'lumen', [
 'Có nhiều quá trình bổ sung proton vào không gian này.',
 'Nước bị phân tách ở phía này, và phức hợp cytochrome giải phóng các proton tại đây.'
@@ -622,7 +622,7 @@ explain: 'Chuỗi ATP trong lục lạp bắt đầu từ nước và kết thú
 return { intro: 'Chuỗi (màng thylakoid) đối diện với chuỗi (màng trong ty thể).', prompts: prompts };
 }
 P.games.push({
-id: 'chloroplast-mito', title: 'Lục lạp hoặc ty thể', subtitle: 'Từng người vận chuyển một: chuỗi này đấu với chuỗi khác.',
+id: 'chloroplast-mito', title: 'Lục lạp hay ty thể', subtitle: 'So sánh từng chất mang: chuỗi này đối chiếu với chuỗi khác.',
 group: GROUP, count: 7, fixedOrder: true, build: build
 });
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -648,7 +648,7 @@ prompts.push(pick('l.pick.fix', 'Enzyme nào cố định CO₂ trong chu trình
 ], 'rubisco', [
 'Đây là bước 1 của Bảng 22.1.',
 'Nó bổ sung CO₂ vào một loại đường bisphosphate có năm nguyên tử carbon.'
-], 'RuBisCO thực hiện phản ứng cacboxyl hóa ribulose 1,5-bisphosphate và sản phẩm của nó tách thành hai phân tử 3-phosphoglycerate. Đây là bước đầu tiên trong Bảng 22.1.'));
+], 'RuBisCO thực hiện phản ứng carboxyl hóa ribulose 1,5-bisphosphate và sản phẩm của nó tách thành hai phân tử 3-phosphoglycerate. Đây là bước đầu tiên trong Bảng 22.1.'));
 prompts.push({
 id: 'l.sort.spend', kind: 'sort', group: 'Bước nào tốn bao nhiêu chi phí?',
 text: 'Bước nào trong chu trình Calvin sử dụng ATP, bước nào sử dụng NADPH, và bước nào không sử dụng cả hai?', figure: null,
@@ -683,9 +683,9 @@ explain: 'Bảng 22.1: RuBisCO (bước 1), phosphoglycerate kinase (2), G3P deh
 prompts.push(number('l.num.pga', 'Sổ cái', 'Sáu phân tử RuBP hấp thụ một phân tử CO₂. Hỏi có bao nhiêu phân tử 3-phosphoglycerate?', [
 field('n', '3-PG', 12)
 ], [
-'Một phản ứng cacboxyl hóa tách chất trung gian sáu carbon mới thành hai phần bằng nhau.',
-'Nhân số lượng phản ứng cacboxyl hóa với số lượng sản phẩm mà mỗi phản ứng tạo ra.'
-], 'RuBP + CO₂ + H₂O tạo ra hai 3-phosphoglycerate, do đó sáu phản ứng cacboxyl hóa tạo ra mười hai (bước 1 của Bảng 22.1: 6 CO₂ + 6 RuBP tạo ra 12 3-PG).'));
+'Một phản ứng carboxyl hóa tách chất trung gian sáu carbon mới thành hai phần bằng nhau.',
+'Nhân số lượng phản ứng carboxyl hóa với số lượng sản phẩm mà mỗi phản ứng tạo ra.'
+], 'RuBP + CO₂ + H₂O tạo ra hai 3-phosphoglycerate, do đó sáu phản ứng carboxyl hóa tạo ra mười hai (bước 1 của Bảng 22.1: 6 CO₂ + 6 RuBP tạo ra 12 3-PG).'));
 prompts.push(number('l.num.regen', 'Sổ cái', 'Mười hai phân tử G3P được tạo ra từ một phân tử glucose (từ 6 phân tử CO₂). Hỏi có bao nhiêu phân tử được sử dụng để tái tạo RuBP, và bao nhiêu phân tử rời đi để tạo ra glucose?', [
 field('regen', 'Tái tạo RuBP', 10), field('leave', 'Để tạo glucose', 2)
 ], [
@@ -713,7 +713,7 @@ field('atp', 'ATP', 3), field('nadph', 'NADPH', 2)
 return { intro: 'Chu trình Calvin trong Bảng 22.1: chất nào cố định CO₂, chất nào tiêu thụ ATP và NADPH, thứ tự các bước và số lượng chất tham gia.', prompts: prompts };
 }
 P.games.push({
-id: 'calvin-ledger', title: 'Chu trình Calvin: máy phân loại và sổ cái', subtitle: 'Các bước nào tiêu tốn ATP và NADPH, thứ tự thực hiện và số lượng cho mỗi phân tử glucose.',
+id: 'calvin-ledger', title: 'Chu trình Calvin: phân loại và cân bằng năng lượng', subtitle: 'Các bước nào tiêu tốn ATP và NADPH, thứ tự thực hiện và số lượng cho mỗi phân tử glucose.',
 group: GROUP, count: 8, fixedOrder: true, build: build
 });
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -739,20 +739,20 @@ prompts.push(pick('r.pick.pepc', 'Enzyme nào tạo ra oxaloacetate từ PEP và
 ], 'PEP carboxylase: PEP + CO₂ tạo ra oxaloacetate + Pi.'));
 prompts.push(pick('r.pick.mdh', 'Enzyme nào khử oxaloacetate thành malate với sự có mặt của NADPH?', ENZYMES, 'mdh', [
 'Nó sử dụng chất mang bị khử và trả lại dạng bị oxy hóa.',
-'Sản phẩm của nó là axit bốn cacbon có khả năng xuyên qua thành tế bào.'
+'Sản phẩm của nó là acid bốn carbon có khả năng xuyên qua thành tế bào.'
 ], 'Malate dehydrogenase: oxaloacetate + NADPH + H⁺ tạo ra L-malate + NADP⁺.'));
 prompts.push(pick('r.pick.me', 'Enzyme nào giải phóng CO₂ mà chu trình Calvin sử dụng trong thực vật C4?', ENZYMES, 'me', [
 'Nó hoạt động bên trong tế bào và tạo ra chất mang bị khử trong quá trình hoạt động.',
-'Nó biến đổi axit bốn cacbon thành axit ba cacbon.'
+'Nó biến đổi acid bốn carbon thành acid ba carbon.'
 ], 'Enzyme malic: L-malate + NADP⁺ tạo ra pyruvate + CO₂ + NADPH + H⁺. NADPH được tạo ra sẽ tham gia vào chu trình Calvin.'));
 prompts.push(pick('r.pick.ppdk', 'Enzyme nào tổng hợp PEP từ pyruvate và do đó tiêu tốn ATP?', ENZYMES, 'ppdk', [
 'Nó hoạt động ở tế bào ngoài, sau khi pyruvate đã quay trở lại.',
 'Nó phân giải ATP thành AMP và pyrophosphate.'
 ], 'Pyruvate phosphate dikinase: pyruvate + ATP + Pi tạo ra PEP + AMP + PPi. Sau khi pyrophosphate bị phân tách, lượng ATP thu được tương đương khoảng hai phân tử, đây là chi phí phát sinh thêm của con đường C4.'));
-prompts.push(pick('r.pick.carrier', 'Phân tử nào vận chuyển cacbon cố định từ tế bào mô lá đến tế bào bao bó mạch?', [
+prompts.push(pick('r.pick.carrier', 'Phân tử nào vận chuyển carbon cố định từ tế bào mô lá đến tế bào bao bó mạch?', [
 ['malate', 'L-malate'], ['oaa', 'Oxaloacetate'], ['pep', 'PEP'], ['rubp', 'Ribulose 1,5-bisphosphate']
 ], 'malate', [
-'Đây là một axit bốn cacbon vừa được khử.',
+'Đây là một acid bốn carbon vừa được khử.',
 'Quá trình oxy hóa của nó trong tế bào bên trong giải phóng CO₂.'
 ], 'Malate đi qua thành tế bào, và enzyme malic sau đó khử carboxyl nó. Oxaloacetate được khử thành malate trước khi đi qua thành tế bào.'));
 prompts.push({
@@ -769,11 +769,11 @@ hints: [
 'Các tế bào bên ngoài tiếp xúc với không khí; các tế bào bên trong giữ chu trình Calvin.',
 'Malate được tạo ra trong một tế bào và bị phân giải trong tế bào khác.'
 ],
-explain: 'CO₂ từ không khí đi vào PEP trong tế bào mô mềm (PEP carboxylase), oxaloacetate được khử thành malate ở đó (malate dehydrogenase), và malate đi vào tế bào bao bó mạch. Tại đó, enzyme malic giải phóng CO₂ cho chu trình Calvin và tạo ra pyruvate, chất này quay trở lại tế bào mô mềm nơi pyruvate phosphate dikinase tạo ra PEP một lần nữa. Do đó, tế bào mô mềm cố định CO₂ thành các axit bốn carbon và tái tạo PEP; tế bào bao bó mạch duy trì chu trình Calvin.'
+explain: 'CO₂ từ không khí đi vào PEP trong tế bào mô mềm (PEP carboxylase), oxaloacetate được khử thành malate ở đó (malate dehydrogenase), và malate đi vào tế bào bao bó mạch. Tại đó, enzyme malic giải phóng CO₂ cho chu trình Calvin và tạo ra pyruvate, chất này quay trở lại tế bào mô mềm nơi pyruvate phosphate dikinase tạo ra PEP một lần nữa. Do đó, tế bào mô mềm cố định CO₂ thành các acid bốn carbon và tái tạo PEP; tế bào bao bó mạch duy trì chu trình Calvin.'
 });
 prompts.push({
 id: 'r.order.relay', kind: 'order', group: 'Con đường C4',
-text: 'Đặt rơle C4 theo đúng thứ tự, từ CO₂ trong không khí trở lại PEP.', figure: null,
+text: 'Sắp xếp chu trình C4 theo đúng thứ tự, từ CO₂ trong không khí cho tới khi tái tạo PEP.', figure: null,
 items: [
 { id: 'in', label: 'CO₂ đi vào tế bào mô lá' }, { id: 'pepc', label: 'PEP carboxylase: PEP + CO₂ tạo ra oxaloacetate' },
 { id: 'mdh', label: 'Malate dehydrogenase: oxaloacetate + NADPH tạo ra malate' }, { id: 'cross', label: 'Malate di chuyển vào tế bào bao bó mạch.' },
@@ -783,7 +783,7 @@ items: [
 answer: ['in', 'pepc', 'mdh', 'cross', 'me', 'back', 'ppdk'],
 hints: [
 'Quá trình chuyển tiếp bắt đầu với CO₂ trong không khí và kết thúc ở nơi nó bắt đầu: với chất nhận ba nguyên tử carbon.',
-'Axit đi qua có bốn nguyên tử cacbon, còn axit quay trở lại có ba nguyên tử cacbon.'
+'Acid đi qua có bốn nguyên tử carbon, còn acid quay trở lại có ba nguyên tử carbon.'
 ],
 explain: 'Chu trình diễn ra theo thứ tự sau: CO₂ đi vào, PEP carboxylase, malate dehydrogenase, malate vận chuyển qua thành tế bào, malic enzyme (CO₂ được giải phóng sẽ đi vào chu trình Calvin), pyruvate vận chuyển ngược trở lại, và pyruvate phosphate dikinase, enzyme này tạo ra PEP, AMP và pyrophosphate.'
 });
@@ -796,7 +796,7 @@ prompts.push(pick('r.pick.gain', 'Trong điều kiện nào thì con đường C
 return { intro: 'Chu trình C4: hai loại tế bào, bốn enzyme và sự chuyển tiếp carbon.', prompts: prompts };
 }
 P.games.push({
-id: 'c4-relay', title: 'Rơle C4', subtitle: 'Loại enzyme nào, tế bào nào, theo thứ tự nào, và thực vật C4 thu được lợi ích gì?',
+id: 'c4-relay', title: 'Cơ chế chuyển tiếp C4', subtitle: 'Loại enzyme nào, tế bào nào, theo thứ tự nào, và thực vật C4 thu được lợi ích gì?',
 group: GROUP, count: 8, fixedOrder: true, build: build
 });
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -836,25 +836,25 @@ prompts.push(order('w.cori', G, 'Hãy sắp xếp các bước của chu trình 
 ['gng', 'Quá trình tân tạo glucose chuyển hóa pyruvate thành glucose trong gan.'], ['down', 'Glucose di chuyển qua máu trở lại cơ bắp.']
 ], [
 'Chu trình bắt đầu với glucose trong cơ bắp và kết thúc cũng với glucose trong cơ bắp.',
-'Axit lactic phải đến gan thì gan mới có thể xử lý nó.'
+'Acid lactic phải đến gan thì gan mới có thể xử lý nó.'
 ], 'Trong cơ bắp, glucose chuyển hóa thành 2 pyruvate và sau đó là 2 lactate. Lactate đi vào máu đến gan, nơi nó chuyển hóa thành 2 pyruvate và sau đó là glucose, rồi glucose quay trở lại cơ bắp. Lactate dehydrogenase là enzyme tham gia vào hai bước chuyển hóa pyruvate-lactate này.'));
 prompts.push(order('w.cahill', G, 'Sắp xếp các bước của chu trình glucose-alanine theo đúng thứ tự, bắt đầu từ protein cơ bắp.', [
-['prot', 'Protein cơ bắp được phân giải thành các axit amin.'], ['glu', 'Các nhóm amino được tập hợp trên glutamate.'],
+['prot', 'Protein cơ bắp được phân giải thành các amino acid.'], ['glu', 'Các nhóm amino được tập hợp trên glutamate.'],
 ['alt1', 'ALT trong cơ bắp chuyển nhóm amino của glutamate sang pyruvate, tạo ra alanine.'], ['ala', 'Alanine di chuyển qua máu đến gan.'],
 ['alt2', 'ALT trong gan chuyển nhóm amino trở lại alpha-ketoglutarate, tạo ra glutamate và pyruvate.'],
 ['gng', 'Quá trình tân tạo glucose chuyển hóa pyruvate thành glucose.'], ['glc', 'Glucose di chuyển qua máu trở lại cơ bắp.']
 ], [
 'Các nhóm amino di chuyển trước và glucose di chuyển trở lại sau cùng.',
 'Pyruvate phải được chuyển hóa thành alanine trong cơ bắp trước khi alanine có thể rời khỏi cơ thể.'
-], 'Protein cung cấp axit amin và glutamate, ALT tạo ra alanine và alpha-ketoglutarate trong cơ bắp, alanine đi đến gan, nơi ALT lại tạo ra pyruvate và glutamate, pyruvate chuyển hóa thành glucose thông qua quá trình tân tạo glucose, và glucose quay trở lại cơ bắp. Trong gan, glutamate cũng cung cấp NH4+ cho chu trình urê.'));
+], 'Protein cung cấp amino acid và glutamate, ALT tạo ra alanine và alpha-ketoglutarate trong cơ bắp, alanine đi đến gan, nơi ALT lại tạo ra pyruvate và glutamate, pyruvate chuyển hóa thành glucose thông qua quá trình tân tạo glucose, và glucose quay trở lại cơ bắp. Trong gan, glutamate cũng cung cấp NH4+ cho chu trình urê.'));
 prompts.push(order('w.transam', G, 'Sắp xếp các bước của phản ứng chuyển hóa amin với PLP theo đúng thứ tự.', [
 ['int', 'PLP và một lysine tại vị trí hoạt động tạo thành aldimine nội tại, một bazơ Schiff.'], ['ext', 'Chất nền thay thế cho lysine: aldimine ngoại bào.'],
 ['quin', 'Nguyên tử alpha bị mất đi và chất trung gian quinonoid được hình thành.'], ['ket', 'Một proton được thêm vào vị trí C4′ và ketimine được hình thành.'],
-['pmp', 'Quá trình thủy phân giải phóng axit keto và tạo ra PMP.'], ['glu', 'PMP cung cấp nhóm amino của nó cho alpha-ketoglutarate, tạo ra glutamate và khôi phục aldimine nội tại.']
+['pmp', 'Quá trình thủy phân giải phóng keto acid và tạo ra PMP.'], ['glu', 'PMP cung cấp nhóm amino của nó cho alpha-ketoglutarate, tạo ra glutamate và khôi phục aldimine nội tại.']
 ], [
 'Enzyme này bắt đầu với coenzyme liên kết với lysine và kết thúc cũng theo cách tương tự.',
 'Chất nền phải liên kết với coenzyme trước khi một proton có thể rời khỏi nguyên tử carbon alpha của nó.'
-], 'Theo sơ đồ thông thường, các bước 1a và 1b (aldimine nội), 2a đến 2c (aldimine ngoại), 3 (quinonoid), 4 (ketimine) và 5 (thủy phân thành PMP và axit keto). Ở nửa sau, alpha-ketoglutarate lấy nhóm amino từ PMP (các bước tương tự nhưng ngược lại).'));
+], 'Theo sơ đồ thông thường, các bước 1a và 1b (aldimine nội), 2a đến 2c (aldimine ngoại), 3 (quinonoid), 4 (ketimine) và 5 (thủy phân thành PMP và keto acid). Ở nửa sau, alpha-ketoglutarate lấy nhóm amino từ PMP (các bước tương tự nhưng ngược lại).'));
 prompts.push(order('w.ppp', G, 'Hãy sắp xếp các bước của chu trình pentose phosphate theo đúng thứ tự, bắt đầu từ glucose 6-phosphate.', [
 ['ox1', 'Glucose 6-phosphate bị oxy hóa thành este vòng và NADPH đầu tiên được tạo thành.'], ['lac', 'Este vòng được thủy phân thành 6-phosphogluconate'],
 ['ox3', '6-Phosphogluconate mất CO2 và tạo thành ribulose 5-phosphate và NADPH thứ hai.'],
@@ -885,81 +885,81 @@ prompts.push(order('w.urea', G, 'Sắp xếp các bước của chu trình urê 
 ['asl', 'Argininosuccinate lyase phân giải argininosuccinate thành arginine và fumarate.'], ['arg', 'Arginase thủy phân arginine thành urê và ornithine.']
 ], [
 'Hai bước đầu tiên diễn ra trong chất nền ty thể và ba bước cuối cùng diễn ra trong bào tương.',
-'Axit amin rời khỏi ma trận là sản phẩm của bước thứ hai.'
+'Amino acid rời khỏi chất nền ty thể là sản phẩm của bước thứ hai.'
 ], 'Chu trình urê diễn ra thông qua CPS I, ornithine transcarbamylase, các chất vận chuyển, argininosuccinate synthetase (bước 2a và 2b), argininosuccinate lyase (bước 3) và arginase (bước 4).'));
 return { intro: 'Những con đường này là các chu kỳ và chuỗi các bước nhỏ. Hãy sắp xếp từng bước theo đúng thứ tự.', prompts: prompts };
 }
 function ringBuild() {
-var G = 'Các nguyên tử của vòng purin và pyrimidin';
+var G = 'Các nguyên tử của vòng purine và pyrimidine';
 var prompts = [];
 var SRC = [
 ['gly', 'Glycine'], ['asp', 'Aspartate'], ['gln', 'Glutamine (nitơ amit của nó)', ['glutamine']],
 ['co2', 'CO2 (bicarbonat)', ['co2', 'bicarbonate', 'hco3']], ['fthf', 'N10-formyl-THF', ['formyl-thf']]
 ];
-prompts.push(pick('r.c6', G, 'Phân tử nào cung cấp nguyên tử cacbon số 6 của vòng purin?', SRC, 'co2', [
+prompts.push(pick('r.c6', G, 'Phân tử nào cung cấp nguyên tử carbon số 6 của vòng purine?', SRC, 'co2', [
 'Nó mang một nguyên tử carbon duy nhất.',
 'Nó được thêm vào vòng đầu tiên dưới dạng nhóm carboxylate, ở bước sau khi vòng đóng lại.'
-], 'CO2 tạo ra C6. Đối với vòng purin, enzyme của người (AIR carboxylase) tự lấy CO2, trong khi vòng pyrimidin lấy bicarbonate thông qua CPS II.'));
-prompts.push(pick('r.n1', G, 'Phân tử nào cung cấp nguyên tử nitơ số 1 của vòng purin?', SRC, 'asp', [
-'Đây là một axit amin có hai nhóm carboxyl.',
-'Bộ khung cacbon của nó lại tách ra dưới dạng fumarat.'
+], 'CO2 tạo ra C6. Đối với vòng purine, enzyme của người (AIR carboxylase) tự lấy CO2, trong khi vòng pyrimidine lấy bicarbonate thông qua CPS II.'));
+prompts.push(pick('r.n1', G, 'Phân tử nào cung cấp nguyên tử nitơ số 1 của vòng purine?', SRC, 'asp', [
+'Đây là một amino acid có hai nhóm carboxyl.',
+'Bộ khung carbon của nó lại tách ra dưới dạng fumarate.'
 ], 'Aspartate cung cấp N1. Khung carbon của nó bị cắt đứt dưới dạng fumarate trong bước tạo ra AICAR.'));
-prompts.push(pick('r.n3', G, 'Phân tử nào cung cấp nitơ số 3 và số 9 của vòng purin?', SRC, 'gln', [
+prompts.push(pick('r.n3', G, 'Phân tử nào cung cấp nitơ số 3 và số 9 của vòng purine?', SRC, 'gln', [
 'Nó cung cấp nguyên tử nitơ của một amit, và nó làm như vậy hai lần.',
-'Nó là một trong những axit amin vận chuyển nitơ từ mô này sang mô khác.'
-], 'Nitơ amit của glutamine tạo ra N3 và N9, và glutamine tách ra dưới dạng glutamat.'));
-prompts.push(pick('r.c4', G, 'Phân tử nào cung cấp các nguyên tử cacbon 4 và 5 và nguyên tử nitơ 7 của vòng purin?', SRC, 'gly', [
+'Nó là một trong những amino acid vận chuyển nitơ từ mô này sang mô khác.'
+], 'Nitơ amit của glutamine tạo ra N3 và N9, và glutamine tách ra dưới dạng glutamate.'));
+prompts.push(pick('r.c4', G, 'Phân tử nào cung cấp các nguyên tử carbon 4 và 5 và nguyên tử nitơ 7 của vòng purine?', SRC, 'gly', [
 'Cả ba nguyên tử đều xuất phát từ một phân tử nhỏ, nằm liền kề nhau.',
-'Nó là axit amin nhỏ nhất.'
+'Nó là amino acid nhỏ nhất.'
 ], 'Glycine cung cấp C4, C5 và N7. Nó là khung chính của vòng benzen.'));
-prompts.push(pick('r.c2', G, 'Coenzyme nào cung cấp cacbon số 2 và số 8 của vòng purin?', SRC, 'fthf', [
-'Nó mang các đơn vị cacbon một ở mức độ oxy hóa của axit fomic.',
+prompts.push(pick('r.c2', G, 'Coenzyme nào cung cấp carbon số 2 và số 8 của vòng purine?', SRC, 'fthf', [
+'Nó mang các đơn vị carbon một ở mức độ oxy hóa của acid fomic.',
 'Nó được sử dụng hai lần, trong các bước gắn nhóm formyl vào chuỗi.'
 ], 'N10-formyl-THF cung cấp C2 và C8. THF có nguồn gốc từ folate, và vitamin B12 tái chế nó.'));
-prompts.push(pick('r.pc2', G, 'Phân tử nào cung cấp nguyên tử cacbon số 2 của vòng pyrimidine?', SRC, 'co2', [
+prompts.push(pick('r.pc2', G, 'Phân tử nào cung cấp nguyên tử carbon số 2 của vòng pyrimidine?', SRC, 'co2', [
 'Nó tham gia vào bước đầu tiên của chu trình, cùng với glutamine và hai phân tử ATP.',
-'Đó là cùng một loại cacbon vô cơ tạo nên C6 của vòng purin.'
+'Đó là cùng một loại carbon vô cơ tạo nên C6 của vòng purine.'
 ], 'CO2 tạo ra C2 thông qua carbamoyl phosphate.'));
 prompts.push(pick('r.pn3', G, 'Phân tử nào cung cấp nitơ số 3 của vòng pyrimidine, thông qua carbamoyl phosphate?', SRC, 'gln', [
 'Bước đầu tiên là nó cung cấp nguyên tử nitơ của một amit.',
 'CPS II sử dụng nó, còn CPS I của chu trình urê thì không.'
 ], 'Glutamine cung cấp một nhóm amin. Nó tham gia vào phản ứng đầu tiên (CPS II), đánh số nó là N3 trong carbamoyl phosphate, và cuối cùng nó trở thành N3 của vòng.'));
-prompts.push(pick('r.pasp', G, 'Axit amin nào là thành phần chính tạo nên vòng pyrimidine?', SRC, 'asp', [
-'Đây cũng là axit amin cung cấp nguyên tử nitơ thứ hai của urê.',
+prompts.push(pick('r.pasp', G, 'Amino acid nào là thành phần chính tạo nên vòng pyrimidine?', SRC, 'asp', [
+'Đây cũng là amino acid cung cấp nguyên tử nitơ thứ hai của urê.',
 'Nó kết hợp với carbamoyl phosphate ở bước thứ hai.'
 ], 'Aspartate là khung chính: nó cung cấp N1 và các nguyên tử carbon từ 4 đến 6 của vòng.'));
-prompts.push(number('r.count.purine', G, 'Vòng purin có bao nhiêu nguyên tử cacbon và bao nhiêu nguyên tử nitơ?', [
+prompts.push(number('r.count.purine', G, 'Vòng purine có bao nhiêu nguyên tử carbon và bao nhiêu nguyên tử nitơ?', [
 { key: 'c', label: 'Cacbon', answer: 5, step: 1, min: 0, max: 12 }, { key: 'n', label: 'Nitơ', answer: 4, step: 1, min: 0, max: 12 }
 ], [
 'Chiếc vòng này có chín nguyên tử nằm trong hai vòng liên kết với nhau.',
 'Có nhiều nguyên tử carbon hơn nguyên tử nitơ, nhưng không nhiều lắm.'
-], 'Vòng này có chín nguyên tử: năm nguyên tử cacbon (C2, C4, C5, C6 và C8) và bốn nguyên tử nitơ (N1, N3, N7 và N9).'));
+], 'Vòng này có chín nguyên tử: năm nguyên tử carbon (C2, C4, C5, C6 và C8) và bốn nguyên tử nitơ (N1, N3, N7 và N9).'));
 prompts.push(number('r.count.pyr', G, 'Vòng pyrimidine có bao nhiêu nguyên tử carbon và bao nhiêu nguyên tử nitơ?', [
 { key: 'c', label: 'Cacbon', answer: 4, step: 1, min: 0, max: 12 }, { key: 'n', label: 'Nitơ', answer: 2, step: 1, min: 0, max: 12 }
 ], [
 'Vòng này có sáu nguyên tử trong một vòng duy nhất.',
 'Số lượng nguyên tử carbon gấp đôi số lượng nguyên tử nitơ.'
-], 'Vòng này có sáu nguyên tử: bốn nguyên tử cacbon (C2 và C4 đến C6) và hai nguyên tử nitơ (N1 và N3).'));
-prompts.push(sort('r.sort', G, 'Trong số này, chất nào cung cấp nguyên tử chỉ cho vòng purin, chỉ cho vòng pyrimidin, hay cho cả hai vòng?', [
+], 'Vòng này có sáu nguyên tử: bốn nguyên tử carbon (C2 và C4 đến C6) và hai nguyên tử nitơ (N1 và N3).'));
+prompts.push(sort('r.sort', G, 'Trong số này, chất nào cung cấp nguyên tử chỉ cho vòng purine, chỉ cho vòng pyrimidine, hay cho cả hai vòng?', [
 ['gly', 'Glycine'], ['fthf', 'N10-formyl-THF'], ['cp', 'Carbamoyl phosphate'], ['gln', 'Glutamine'], ['asp', 'Aspartate'], ['co2', 'CO2']
-], [['pur', 'Chỉ có vòng purin'], ['pyr', 'Chỉ có vòng pyrimidine'], ['both', 'Cả hai chiếc nhẫn']], {
+], [['pur', 'Chỉ có vòng purine'], ['pyr', 'Chỉ có vòng pyrimidine'], ['both', 'Cả hai vòng']], {
 gly: 'pur', fthf: 'pur', cp: 'pyr', gln: 'both', asp: 'both', co2: 'both'
 }, [
 'Chỉ cần hai trong số chúng khi chiếc vòng được xây trên đường.',
 'Ba trong số chúng cung cấp nguyên tử cho cả hai vòng.'
 ], 'Glycine và các nhóm formyl của N10-formyl-THF chỉ thuộc vòng purine; carbamoyl phosphate chỉ là phần khởi đầu của vòng pyrimidine; glutamine, aspartate và CO2 cung cấp nguyên tử cho cả hai vòng.'));
-return { intro: 'Vòng purin được cấu tạo từ đường gồm năm nguồn khác nhau, vòng pyrimidin từ ba nguồn. Hãy tìm nguồn gốc của mỗi nguyên tử.', prompts: prompts };
+return { intro: 'Vòng purine được cấu tạo từ đường gồm năm nguồn khác nhau, vòng pyrimidine từ ba nguồn. Hãy tìm nguồn gốc của mỗi nguyên tử.', prompts: prompts };
 }
 function enzymeBuild() {
-var G = 'Năm loại enzyme quan trọng trong quá trình chuyển hóa axit amin';
+var G = 'Năm loại enzyme quan trọng trong quá trình chuyển hóa amino acid';
 var prompts = [];
 var FIVE = [
 ['alt', 'Alanine aminotransferase (ALT)'], ['ast', 'Aspartate aminotransferase (AST)'], ['gdh', 'Glutamate dehydrogenase (GDH)'],
 ['gs', 'Glutamine synthetase'], ['gln', 'Glutaminase']
 ];
-prompts.push(pick('e.alt', G, 'Enzyme nào chuyển nhóm amino của alanin sang alpha-ketoglutarat, chất tạo ra pyruvat và glutamat?', FIVE, 'alt', [
+prompts.push(pick('e.alt', G, 'Enzyme nào chuyển nhóm amino của alanine sang alpha-ketoglutarat, chất tạo ra pyruvate và glutamate?', FIVE, 'alt', [
 'Nó hoạt động nhờ một loại coenzyme được tạo ra từ vitamin B6.',
-'Enzyme chị em của nó cũng thực hiện điều tương tự với axit amin bốn carbon có hai nhóm carboxyl.'
+'Enzyme chị em của nó cũng thực hiện điều tương tự với amino acid bốn carbon có hai nhóm carboxyl.'
 ], 'ALT thực hiện việc hoán đổi nhóm C=O và nhóm NH2 giữa alanine và alpha-ketoglutarate, với PLP ở vị trí hoạt động. Nồng độ ALT huyết thanh cao (bình thường từ 7 đến 56 IU/L) cho thấy gan bị tổn thương.'));
 prompts.push(pick('e.ast', G, 'Enzyme nào chuyển nhóm amino của aspartate sang alpha-ketoglutarate, tạo ra oxaloacetate và glutamate?', FIVE, 'ast', [
 'Nó hoạt động với cùng một coenzyme như enzyme xử lý alanine.',
@@ -967,7 +967,7 @@ prompts.push(pick('e.ast', G, 'Enzyme nào chuyển nhóm amino của aspartate 
 ], 'AST chuyển nhóm amino từ aspartate sang alpha-ketoglutarate thông qua PLP và PMP. Nó cũng cung cấp aspartate cho chu trình urê và tham gia vào quá trình vận chuyển malate-aspartate. Giá trị bình thường của nó trong huyết thanh là từ 5 đến 40 IU/L.'));
 prompts.push(pick('e.gdh', G, 'Enzyme nào giải phóng NH4+ tự do từ glutamate và tạo ra alpha-ketoglutarate?', FIVE, 'gdh', [
 'Nó oxy hóa nguyên tử carbon mang nhóm amino, do đó coenzyme nicotinamide sẽ nhận các electron.',
-'Quá trình này cũng diễn ra theo chiều ngược lại, và sau đó nó tạo ra một axit amin từ NH4+ và một axit keto.'
+'Quá trình này cũng diễn ra theo chiều ngược lại, và sau đó nó tạo ra một amino acid từ NH4+ và một keto acid.'
 ], 'Glutamate dehydrogenase tạo ra glutamate từ NH4+, alpha-ketoglutarate và NADPH, và giải phóng NH4+ từ glutamate theo chiều ngược lại. Enzyme này chấp nhận NAD+ hoặc NADP+.'));
 prompts.push(pick('e.gs', G, 'Enzyme nào kết hợp NH4+ với glutamate để tạo thành glutamine?', FIVE, 'gs', [
 'Nó tiêu hao nguồn năng lượng của tế bào.',
@@ -1039,8 +1039,8 @@ prompts.push(pick('u.benz', G, 'Natri benzoat giúp ích như thế nào trong c
 ['act', 'Nó kích hoạt enzyme carbamoyl phosphate synthetase.'], ['urea', 'Nó chuyển NH4+ thành urê']
 ], 'hip', [
 'Ngựa bài tiết nitơ theo cách này.',
-'Nguyên tử nitơ thoát ra là một trong những axit amin nhỏ nhất.'
-], 'Benzoat được gắn vào glycin, tạo ra axit hippuric, sản phẩm bài tiết nitơ trong nước tiểu ngựa. Trong cơ thể, benzoyl-CoA kết hợp với glycin.'));
+'Nguyên tử nitơ thoát ra là một trong những amino acid nhỏ nhất.'
+], 'Benzoat được gắn vào glycin, tạo ra acid hippuric, sản phẩm bài tiết nitơ trong nước tiểu ngựa. Trong cơ thể, benzoyl-CoA kết hợp với glycin.'));
 prompts.push(pick('u.treat', G, 'Những phương pháp điều trị nào được sử dụng cho bệnh thiếu hụt carbamoyl phosphate synthetase I?', [
 ['diet', 'Chế độ ăn ít protein và lọc máu'], ['abx', 'Thuốc kháng sinh và phẫu thuật'], ['iron', 'Sắt và vitamin B12'], ['ins', 'Insulin']
 ], 'diet', [
@@ -1051,16 +1051,16 @@ prompts.push(sort('u.sort', G, 'Mỗi enzyme trong chu trình urê hoạt độn
 ['cps1', 'CPS I'], ['otc', 'OTC'], ['ass', 'ASS'], ['asl', 'ASL'], ['arg', 'Arginase']
 ], [['mat', 'Trong chất nền ty thể'], ['cyt', 'Trong bào tương']], { cps1: 'mat', otc: 'mat', ass: 'cyt', asl: 'cyt', arg: 'cyt' }, [
 'Chu trình bắt đầu từ nơi nitơ đi vào và kết thúc ở nơi urê được tạo ra.',
-'Hai trong số năm người đó nằm trong ma trận.'
+'Hai trong năm enzyme đó nằm trong chất nền ty thể.'
 ], 'CPS I và OTC hoạt động trong chất nền ty thể; ASS, ASL và arginase hoạt động trong bào tương. Citrulline và ornithine đi qua màng trong nhờ các chất vận chuyển.'));
 return { intro: 'Chu trình urê là cách gan loại bỏ nitơ. Khi một loại enzyme bị lỗi, NH4+ sẽ tích tụ.', prompts: prompts };
 }
 P.games.push({
-id: 'wire-nitrogen', title: 'Nối dây điện cho đường dẫn', subtitle: 'Sắp xếp các bước của chu trình nitơ hoặc nucleotide theo đúng thứ tự.',
+id: 'wire-nitrogen', title: 'Sắp xếp chuỗi phản ứng', subtitle: 'Sắp xếp các bước của chu trình nitơ hoặc nucleotide theo đúng thứ tự.',
 group: GROUP, count: 5, build: wireBuild
 });
 P.games.push({
-id: 'ring-atoms', title: 'Các nguyên tử của vòng', subtitle: 'Nguồn gốc của mỗi nguyên tử trong vòng purin và vòng pyrimidin đến từ đâu?',
+id: 'ring-atoms', title: 'Các nguyên tử của vòng', subtitle: 'Nguồn gốc của mỗi nguyên tử trong vòng purine và vòng pyrimidine đến từ đâu?',
 group: GROUP, count: 11, fixedOrder: true, build: ringBuild
 });
 P.games.push({
@@ -1118,12 +1118,12 @@ prompts.push(pick('g.change', G, 'Những loại thay đổi nào có thể bi�
 'Bản thân protein có thể thay đổi, lượng protein có thể thay đổi, hoặc gen có thể được kết hợp với một gen khác.'
 ], 'Có ba loại thay đổi: đột biến làm biến đổi protein (RAS, Src), thay đổi biểu hiện dẫn đến sản sinh quá nhiều protein bình thường (HER2), và sự sắp xếp lại nhiễm sắc thể làm hợp nhất hai gen (BCR-ABL).'));
 prompts.push(pick('g.ras', G, 'Loại đột biến nào khiến RAS trở thành gen gây ung thư?', [
-['point', 'Đột biến điểm làm thay đổi một axit amin tại codon 12, 13 hoặc 61 và ngăn chặn hoạt động của GTPase.'],
+['point', 'Đột biến điểm làm thay đổi một amino acid tại codon 12, 13 hoặc 61 và ngăn chặn hoạt động của GTPase.'],
 ['fusion', 'Một sự chuyển vị làm hợp nhất gen RAS với một gen khác.'], ['copies', 'Bản sao bổ sung của gen'], ['del', 'Sự xóa bỏ gen']
 ], 'point', [
-'Protein vẫn được sản xuất với số lượng bình thường; chỉ có một axit amin gần nucleotide bị sai.',
+'Protein vẫn được sản xuất với số lượng bình thường; chỉ có một amino acid gần nucleotide bị sai.',
 'Công tắc vẫn có thể được bật, nhưng không thể tự tắt được nữa.'
-], 'RAS gây ung thư mang một sự thay đổi axit amin duy nhất tại codon 12, 13 hoặc 61 (các điểm nóng; glycine 12 là phổ biến nhất). Khi đó, GTPase bị chặn, RAS vẫn liên kết với GTP và tiếp tục truyền tín hiệu phân chia tế bào: đây là sự thay đổi về cấu trúc và chức năng, chứ không phải về số lượng.'));
+], 'RAS gây ung thư mang một sự thay đổi amino acid duy nhất tại codon 12, 13 hoặc 61 (các điểm nóng; glycine 12 là phổ biến nhất). Khi đó, GTPase bị chặn, RAS vẫn liên kết với GTP và tiếp tục truyền tín hiệu phân chia tế bào: đây là sự thay đổi về cấu trúc và chức năng, chứ không phải về số lượng.'));
 prompts.push(pick('g.srcoff', G, 'Src là một tyrosine kinase chứ không phải là một thụ thể. Điều gì khiến Src bình thường bị tắt?', [
 ['ctail', 'Sự phosphoryl hóa tyrosine ở đầu C của nó, nơi mà miền SH2 của chính nó liên kết, làm cho kinase bị đóng lại.'],
 ['gtp', 'Thủy phân GTP của nó'], ['dimer', 'Sự dimer hóa với Src thứ hai'], ['camp', 'Mức độ cAMP cao']
@@ -1187,9 +1187,9 @@ prompts.push(sort('g.sort.kind', G, 'Sự thay đổi nào đã biến mỗi gen
 ], [['struct', 'Protein bị biến đổi (về cấu trúc hoặc chức năng)'], ['expr', 'Quá nhiều một loại protein bình thường (biểu hiện)'], ['fusion', 'Hai gen hợp nhất do sự chuyển vị']], {
 ras: 'struct', src: 'struct', her2: 'expr', bcr: 'fusion'
 }, [
-'Hai trong số bốn protein này có một axit amin bị sai hoặc thiếu.',
+'Hai trong số bốn protein này có một amino acid bị sai hoặc thiếu.',
 'Một trong số đó là một loại protein bình thường nhưng lại có số lượng bản sao quá nhiều.'
-], 'RAS và Src là các protein bị biến đổi (một axit amin sai, một tyrosine bị thiếu); HER2 là một thụ thể bình thường được tạo ra với số lượng bản sao quá nhiều; BCR-ABL là sự hợp nhất của hai gen được tạo ra bởi một sự chuyển vị.'));
+], 'RAS và Src là các protein bị biến đổi (một amino acid sai, một tyrosine bị thiếu); HER2 là một thụ thể bình thường được tạo ra với số lượng bản sao quá nhiều; BCR-ABL là sự hợp nhất của hai gen được tạo ra bởi một sự chuyển vị.'));
 prompts.push(sort('g.sort.proto', G, 'Gen tiền ung thư hay gen ung thư?', [
 ['ras0', 'Hệ thống renin-angiotensin (RAS) thủy phân GTP và tự tắt.'], ['ras1', 'RAS với glycine 12 được thay thế không có khả năng thủy phân GTP'],
 ['src0', 'Src với tyrosine ở đuôi được phosphoryl hóa và gập lại.'], ['src1', 'Src đã mất tyrosine ở đuôi.'],
@@ -1240,7 +1240,7 @@ var G = 'Thụ thể và hormone';
 var prompts = [];
 var RECEPTORS = [
 ['gpcr', 'Một thụ thể liên kết với protein G', ['gpcr', 'thụ thể liên kết protein g']], ['rtk', 'Một thụ thể tyrosine kinase', ['rtk']],
-['cyt', 'Một thụ thể cytokine'], ['int', 'Một integrin'], ['nr', 'Một thụ thể hạt nhân']
+['cyt', 'Một thụ thể cytokine'], ['int', 'Một integrin'], ['nr', 'Một thụ thể nhân']
 ];
 prompts.push(order('h.order.axis', G, 'Hãy điều chỉnh lại trục tuyến thượng thận, từ não bộ đến hệ thống phản hồi.', [
 ['cns', 'Tín hiệu căng thẳng từ hệ thần kinh truyền đến vùng dưới đồi.'],
@@ -1289,19 +1289,19 @@ prompts.push(pick('h.wnt', G, 'Tín hiệu nào liên kết với thụ thể Fr
 'Đây là một loại protein được tiết ra trong quá trình phát triển, chứ không phải là hormone trong máu.',
 'Cơ chế hoạt động của nó là ngăn chặn GSK-3beta đánh dấu beta-catenin để phân hủy.'
 ], 'Wnt liên kết với Frizzled; Dishevelled ức chế GSK-3beta, do đó beta-catenin không còn bị phân hủy, tích tụ và đi vào nhân tế bào cùng với TCF để điều hòa gen. Hedgehog sử dụng Patched, Smoothened và Gli trong cùng vai trò.'));
-prompts.push(pick('h.arach', G, 'Prostaglandin, prostacyclin và thromboxane được tạo ra từ loại axit béo nào?', [
+prompts.push(pick('h.arach', G, 'Prostaglandin, prostacyclin và thromboxane được tạo ra từ loại acid béo nào?', [
 ['ara', 'Axit arachidonic', ['arachidonate']], ['palm', 'Axit palmitic'], ['oleic', 'Axit oleic'], ['chol', 'Cholesterol'], ['acac', 'Acetoacetate']
 ], 'ara', [
 'Nó có hai mươi nguyên tử carbon và bốn liên kết đôi.',
 'Một loại phospholipase sẽ giải phóng nó khỏi phospholipid màng.'
-], 'Các prostanoid được tạo ra từ axit arachidonic (20:4), được giải phóng từ phospholipid màng bởi phospholipase A2; cyclooxygenase tạo ra prostaglandin H2, tiền chất của các prostaglandin, prostacyclin và thromboxane A2. Chúng hoạt động gần nơi chúng được tạo ra, vì vậy chúng là các chất trung gian tại chỗ chứ không phải là hormone.'));
+], 'Các prostanoid được tạo ra từ acid arachidonic (20:4), được giải phóng từ phospholipid màng bởi phospholipase A2; cyclooxygenase tạo ra prostaglandin H2, tiền chất của các prostaglandin, prostacyclin và thromboxane A2. Chúng hoạt động gần nơi chúng được tạo ra, vì vậy chúng là các chất trung gian tại chỗ chứ không phải là hormone.'));
 prompts.push(pick('h.nsaid', G, 'Aspirin và ibuprofen ngăn chặn bước nào trong quá trình tổng hợp prostanoid?', [
-['cox', 'Cyclooxygenase, enzyme chuyển hóa axit arachidonic thành prostaglandin H2.', ['cyclooxygenase', 'cox']],
-['pla2', 'Phospholipase A2, sự giải phóng axit arachidonic'], ['tx', 'Chỉ có thromboxane synthase'], ['rec', 'Các thụ thể prostaglandin']
+['cox', 'Cyclooxygenase, enzyme chuyển hóa acid arachidonic thành prostaglandin H2.', ['cyclooxygenase', 'cox']],
+['pla2', 'Phospholipase A2, sự giải phóng acid arachidonic'], ['tx', 'Chỉ có thromboxane synthase'], ['rec', 'Các thụ thể prostaglandin']
 ], 'cox', [
-'Chúng tác động lên enzyme đầu tiên trong chu trình từ axit béo tự do, chứ không phải lên quá trình giải phóng axit béo đó.',
+'Chúng tác động lên enzyme đầu tiên trong chu trình từ acid béo tự do, chứ không phải lên quá trình giải phóng acid béo đó.',
 'Aspirin acetyl hóa một serine trong vị trí hoạt động của enzyme đó.'
-], 'Thuốc kháng viêm không steroid (NSAID) ức chế cyclooxygenase (COX-1 và COX-2); aspirin làm điều này một cách không thuận nghịch bằng cách acetyl hóa một serine tại vị trí hoạt động. Glucocorticoid tác động ở giai đoạn trước đó, trên sự giải phóng axit arachidonic, vì vậy steroid và NSAID ngăn chặn các bước khác nhau.'));
+], 'Thuốc kháng viêm không steroid (NSAID) ức chế cyclooxygenase (COX-1 và COX-2); aspirin làm điều này một cách không thuận nghịch bằng cách acetyl hóa một serine tại vị trí hoạt động. Glucocorticoid tác động ở giai đoạn trước đó, trên sự giải phóng acid arachidonic, vì vậy steroid và NSAID ngăn chặn các bước khác nhau.'));
 prompts.push(number('h.num.helices', G, 'Một thụ thể liên kết với protein G đi qua màng tế bào bao nhiêu lần, và một chuỗi của kinase tyrosine thụ thể đi qua màng tế bào bao nhiêu lần?', [
 { key: 'gpcr', label: 'Các xoắn ốc GPCR', answer: 7, step: 1, min: 0, max: 20 }, { key: 'rtk', label: 'Các xoắn ốc RTK', answer: 1, step: 1, min: 0, max: 20 }
 ], [
@@ -1311,20 +1311,20 @@ prompts.push(number('h.num.helices', G, 'Một thụ thể liên kết với pro
 prompts.push(sort('h.sort.class', G, 'Mỗi loại hormone thuộc nhóm hóa học nào?', [
 ['ins', 'Insulin'], ['glg', 'Glucagon'], ['acth', 'ACTH'], ['oxy', 'Oxytocin'], ['cort', 'Cortisol'], ['e2', 'Estradiol'], ['test', 'Testosterone'],
 ['epi', 'Epinephrine'], ['ne', 'Norepinephrine'], ['t4', 'Thyroxine']
-], [['pep', 'Polypeptide'], ['ster', 'Steroid'], ['aa', 'Dẫn xuất axit amin']], {
+], [['pep', 'Polypeptide'], ['ster', 'Steroid'], ['aa', 'Dẫn xuất amino acid']], {
 ins: 'pep', glg: 'pep', acth: 'pep', oxy: 'pep', cort: 'ster', e2: 'ster', test: 'ster', epi: 'aa', ne: 'aa', t4: 'aa'
 }, [
-'Steroid được tạo ra từ cholesterol; các dẫn xuất axit amin đến từ tyrosine.',
-'Bất cứ chất nào được tạo ra trong tuyến từ một chuỗi axit amin đều được gọi là polypeptide, bất kể chuỗi đó ngắn đến đâu.'
-], 'Polypeptide: insulin, glucagon, ACTH, oxytocin (và vasopressin, TSH, FSH, LH và các yếu tố giải phóng). Steroid: cortisol và các glucocorticoid khác, mineralocorticoid, estrogen và androgen. Các dẫn xuất axit amin, tất cả đều từ tyrosine: epinephrine, norepinephrine và thyroxine.'));
+'Steroid được tạo ra từ cholesterol; các dẫn xuất amino acid đến từ tyrosine.',
+'Bất cứ chất nào được tạo ra trong tuyến từ một chuỗi amino acid đều được gọi là polypeptide, bất kể chuỗi đó ngắn đến đâu.'
+], 'Polypeptide: insulin, glucagon, ACTH, oxytocin (và vasopressin, TSH, FSH, LH và các yếu tố giải phóng). Steroid: cortisol và các glucocorticoid khác, mineralocorticoid, estrogen và androgen. Các dẫn xuất amino acid, tất cả đều từ tyrosine: epinephrine, norepinephrine và thyroxine.'));
 prompts.push(sort('h.sort.where', G, 'Thụ thể của mỗi loại hormone nằm ở đâu?', [
 ['ins', 'Insulin'], ['epi', 'Epinephrine'], ['glg', 'Glucagon'], ['cort', 'Cortisol'], ['e2', 'Estradiol'], ['test', 'Testosterone'], ['t4', 'Thyroxine']
 ], [['mem', 'Trong màng tế bào'], ['in', 'Bên trong tế bào']], {
 ins: 'mem', epi: 'mem', glg: 'mem', cort: 'in', e2: 'in', test: 'in', t4: 'in'
 }, [
 'Hãy hỏi xem hormone đó có thể xuyên qua lớp màng lipid hay không.',
-'Thyroxine là một dẫn xuất của axit amin, nhưng nó có kích thước nhỏ và đủ tính kỵ nước để đi vào tế bào, giống như một loại steroid.'
-], 'Insulin, glucagon và epinephrine là các chất tan trong nước và liên kết với các thụ thể màng (một thụ thể tyrosine kinase và hai thụ thể liên kết với protein G). Cortisol, estradiol và testosterone là các steroid, còn thyroxine là một dẫn xuất axit amin kỵ nước nhỏ: cả bốn chất này đều đi vào tế bào và liên kết với các thụ thể hạt nhân điều chỉnh quá trình phiên mã.'));
+'Thyroxine là một dẫn xuất của amino acid, nhưng nó có kích thước nhỏ và đủ tính kỵ nước để đi vào tế bào, giống như một loại steroid.'
+], 'Insulin, glucagon và epinephrine là các chất tan trong nước và liên kết với các thụ thể màng (một thụ thể tyrosine kinase và hai thụ thể liên kết với protein G). Cortisol, estradiol và testosterone là các steroid, còn thyroxine là một dẫn xuất amino acid kỵ nước nhỏ: cả bốn chất này đều đi vào tế bào và liên kết với các thụ thể nhân điều chỉnh quá trình phiên mã.'));
 prompts.push(sort('h.sort.pathway', G, 'Loại thụ thể nào khởi đầu mỗi con đường tín hiệu?', [
 ['camp', 'Adenylate cyclase, cAMP, PKA và CREB'], ['plc', 'Phospholipase C, IP3, Ca2+ và protein kinase C'],
 ['ras', 'GRB2 và SOS, RAS, RAF, MEK và MAPK'], ['pi3k', 'PI3 kinase, PIP3 và Akt'], ['jak', 'Các kinase JAK và STAT']
@@ -1387,88 +1387,88 @@ function spotBuild() {
 var G = 'Tìm điểm khác biệt';
 var prompts = [];
 prompts.push(pickMols('sd.name.ala', G, 'Đây là phân tử gì?', 'alanine', ['alanine', 'pyruvate', 'glutamate', 'aspartate', 'glutamine'], 'alanine', [
-'Hãy nhìn vào nguyên tử carbon nằm cạnh nhóm carboxylate: nó mang một nguyên tử nitơ, vì vậy đây là một axit amin chứ không phải là một axit keto.',
+'Hãy nhìn vào nguyên tử carbon nằm cạnh nhóm carboxylate: nó mang một nguyên tử nitơ, vì vậy đây là một amino acid chứ không phải là một keto acid.',
 'Nó là phân tử nhỏ nhất trong bảy phân tử, với ba nguyên tử carbon, và chất đồng hành keto-acid của nó là sản phẩm cuối cùng của quá trình đường phân.'
 ], 'Alanine: có ba nguyên tử carbon, một nhóm carboxylate ở một đầu và nhóm NH3+ ở carbon số 2. Loại bỏ nguyên tử nitơ và thay thế bằng nhóm C=O, ta có pyruvate, đó chính là tác dụng của ALT.'));
 prompts.push(pickMols('sd.name.akg', G, 'Đây là phân tử gì?', 'akg', ['akg', 'glutamate', 'oaa', 'pyruvate', 'glutamine'], 'akg', [
-'Hãy nhìn vào nguyên tử carbon nằm cạnh nhóm carboxylate: nó mang nhóm C=O, vì vậy đây là một axit keto.',
+'Hãy nhìn vào nguyên tử carbon nằm cạnh nhóm carboxylate: nó mang nhóm C=O, vì vậy đây là một keto acid.',
 'Nó có năm nguyên tử carbon và hai nhóm carboxylate, và là một chất trung gian của chu trình TCA.'
-], 'Alpha-ketoglutarate: có năm nguyên tử carbon, hai nhóm carboxylate và một nhóm C=O ở carbon số 2. Nó là axit keto của glutamate, và mỗi phản ứng chuyển nhóm amin đều cung cấp một nhóm amino cho nó.'));
+], 'Alpha-ketoglutarate: có năm nguyên tử carbon, hai nhóm carboxylate và một nhóm C=O ở carbon số 2. Nó là keto acid của glutamate, và mỗi phản ứng chuyển nhóm amin đều cung cấp một nhóm amino cho nó.'));
 prompts.push(pickMols('sd.name.gln', G, 'Đây là phân tử gì?', 'glutamine', ['glutamine', 'glutamate', 'akg', 'aspartate', 'alanine'], 'glutamine', [
-'Hãy nhìn vào đầu cuối của chuỗi bên: đó là một amit, chứ không phải là một cacboxylat.',
-'Đó là axit amin mang hai nguyên tử nitơ và cung cấp một trong số chúng cho vòng purin và vòng pyrimidin.'
+'Hãy nhìn vào đầu cuối của chuỗi bên: đó là một amit, chứ không phải là một carboxylate.',
+'Đó là amino acid mang hai nguyên tử nitơ và cung cấp một trong số chúng cho vòng purine và vòng pyrimidine.'
 ], 'Glutamine: glutamate có nhóm carboxylate ở chuỗi bên đã trở thành amide (CONH2). Glutamine synthetase tạo ra nó với ATP và NH4+, và glutaminase thủy phân nó trở lại.'));
 prompts.push(pickDraw('sd.draw.pyr', G, 'Hình nào thể hiện pyruvate?', ['pyruvate', 'alanine', 'oaa', 'akg'], 'pyruvate', [
-'Pyruvate là một axit keto: hãy tìm nhóm C=O bên cạnh nhóm carboxylate và không có nitơ.',
-'Nó chỉ có ba nguyên tử cacbon và một nhóm carboxylate.'
+'Pyruvate là một keto acid: hãy tìm nhóm C=O bên cạnh nhóm carboxylate và không có nitơ.',
+'Nó chỉ có ba nguyên tử carbon và một nhóm carboxylate.'
 ], 'Pyruvate: một nhóm carboxylate, một nhóm C=O và một nhóm methyl. Alanine có nhóm NH3+ thay thế cho nhóm C=O; oxaloacetate và alpha-ketoglutarate dài hơn và có hai nhóm carboxylate.'));
 prompts.push(pickDraw('sd.draw.glu', G, 'Hình nào thể hiện glutamate?', ['glutamate', 'akg', 'glutamine', 'aspartate'], 'glutamate', [
-'Glutamate là một axit amin: hãy tìm nhóm NH3+ trên nguyên tử carbon nằm cạnh nhóm carboxylate.',
-'Nó có năm nguyên tử cacbon và hai nhóm cacboxylat, và không có nhóm amit.'
+'Glutamate là một amino acid: hãy tìm nhóm NH3+ trên nguyên tử carbon nằm cạnh nhóm carboxylate.',
+'Nó có năm nguyên tử carbon và hai nhóm carboxylate, và không có nhóm amit.'
 ], 'Glutamate: có năm nguyên tử carbon, nhóm NH3+ ở carbon số 2 và các nhóm carboxylate ở cả hai đầu. Alpha-ketoglutarate có nhóm C=O ở vị trí của nhóm NH3+, glutamine có nhóm amide ở đầu kia, và aspartate ngắn hơn một nguyên tử carbon.'));
 prompts.push(pickDraw('sd.draw.asp', G, 'Hình nào thể hiện aspartate?', ['aspartate', 'oaa', 'glutamate', 'alanine'], 'aspartate', [
-'Aspartate là một axit amin có hai nhóm carboxylate.',
+'Aspartate là một amino acid có hai nhóm carboxylate.',
 'Nó có bốn nguyên tử carbon: ít hơn một so với glutamate.'
-], 'Aspartate: bốn nguyên tử carbon, nhóm NH3+ trên carbon số 2 và hai nhóm carboxylate. Oxaloacetate là axit keto của nó (một nhóm C=O thay thế cho nhóm NH3+), glutamate dài hơn một nguyên tử carbon, và alanine có một nhóm carboxylate.'));
+], 'Aspartate: bốn nguyên tử carbon, nhóm NH3+ trên carbon số 2 và hai nhóm carboxylate. Oxaloacetate là keto acid của nó (một nhóm C=O thay thế cho nhóm NH3+), glutamate dài hơn một nguyên tử carbon, và alanine có một nhóm carboxylate.'));
 prompts.push({
-id: 'sd.diff.alapyr', kind: 'pick', group: G, text: 'Hình vẽ này thể hiện alanin. Điểm khác biệt duy nhất giữa alanin và pyruvat là gì?', figure: { mol: 'alanine' }, optionStyle: 'text',
+id: 'sd.diff.alapyr', kind: 'pick', group: G, text: 'Hình vẽ này thể hiện alanine. Điểm khác biệt duy nhất giữa alanine và pyruvate là gì?', figure: { mol: 'alanine' }, optionStyle: 'text',
 options: opts([
 ['amino', 'Alanine có nhóm amino ở carbon số 2, trong khi pyruvate có nhóm C=O.'], ['carbon', 'Alanine có nhiều hơn pyruvate một nguyên tử carbon.'],
 ['cooh', 'Alanine có nhóm carboxylate thứ hai'], ['phos', 'Pyruvate mang nhóm phosphate còn alanine thì không.']
 ]), answer: 'amino',
-hints: ['Cả hai đều có ba nguyên tử cacbon và một nhóm cacboxylat; hãy đếm số nguyên tử oxy và tìm nguyên tử nitơ.', 'Sự thay đổi xảy ra ở nguyên tử carbon liền kề với nhóm carboxylate, nguyên tử mà enzyme transaminase tác động lên.'],
+hints: ['Cả hai đều có ba nguyên tử carbon và một nhóm carboxylate; hãy đếm số nguyên tử oxy và tìm nguyên tử nitơ.', 'Sự thay đổi xảy ra ở nguyên tử carbon liền kề với nhóm carboxylate, nguyên tử mà enzyme transaminase tác động lên.'],
 explain: 'Alanine và pyruvate có chung khung carbon ba nguyên tử với một nhóm carboxylate ở một đầu; alanine mang nhóm NH3+ trên carbon số 2 và pyruvate mang nhóm C=O. Phản ứng ALT hoán đổi hai chất này: alanine + alpha-ketoglutarate <-> pyruvate + glutamate.'
 });
 prompts.push({
 id: 'sd.diff.gluakg', kind: 'pick', group: G, text: 'Hình vẽ thể hiện glutamate. Chỉ cần một thay đổi nhỏ nào đó sẽ biến nó thành alpha-ketoglutarate?', figure: { mol: 'glutamate' }, optionStyle: 'text',
 options: opts([
-['keto', 'NH3+ trên cacbon 2 trở thành C=O'], ['fewer', 'Một nhóm carboxylate bị mất'], ['longer', 'Một nguyên tử carbon được thêm vào.'], ['amide', 'Chuỗi bên thu được một nhóm amide']
+['keto', 'NH3+ trên carbon 2 trở thành C=O'], ['fewer', 'Một nhóm carboxylate bị mất'], ['longer', 'Một nguyên tử carbon được thêm vào.'], ['amide', 'Chuỗi bên thu được một nhóm amide']
 ]), answer: 'keto',
-hints: ['Cả hai đều có năm nguyên tử carbon và hai nhóm carboxylate.', 'Đó là sự thay đổi tương tự như giữa alanin và pyruvat, trên nguyên tử carbon nằm cạnh nhóm carboxylat alpha.'],
+hints: ['Cả hai đều có năm nguyên tử carbon và hai nhóm carboxylate.', 'Đó là sự thay đổi tương tự như giữa alanine và pyruvate, trên nguyên tử carbon nằm cạnh nhóm carboxylat alpha.'],
 explain: 'Glutamate và alpha-ketoglutarate là cặp năm nguyên tử carbon của các transaminase: NH3+ trên carbon 2 trong glutamate, C=O trong alpha-ketoglutarate. Mỗi phản ứng chuyển nhóm amin đều chuyển nhóm amino của nó cho alpha-ketoglutarate, và glutamate dehydrogenase sau đó giải phóng nó dưới dạng NH4+.'
 });
 prompts.push({
 id: 'sd.diff.glngln', kind: 'pick', group: G, text: 'Phân tử glutamine được vẽ ở đây. Điểm khác biệt duy nhất giữa glutamine và glutamate là gì?', figure: { mol: 'glutamine' }, optionStyle: 'text',
 options: opts([
-['amide', 'Nhóm carboxylate ở mạch nhánh của glutamat là một amit trong glutamin.'], ['carbon', 'Glutamine có thêm một nguyên tử carbon.'],
-['noamino', 'Glutamine không có nhóm alpha-amino.'], ['keto', 'Glutamine mang nhóm C=O ở cacbon số 2']
+['amide', 'Nhóm carboxylate ở mạch nhánh của glutamate là một amit trong glutamin.'], ['carbon', 'Glutamine có thêm một nguyên tử carbon.'],
+['noamino', 'Glutamine không có nhóm alpha-amino.'], ['keto', 'Glutamine mang nhóm C=O ở carbon số 2']
 ]), answer: 'amide',
 hints: ['Cả hai đều có năm nguyên tử carbon và cùng một nguyên tử carbon alpha với NH3+.', 'Hãy nhìn vào đầu cuối của chuỗi bên, nơi glutamine mang một nguyên tử nitơ thứ hai.'],
 explain: 'Glutamine là glutamate với nhóm carboxylate ở mạch nhánh được chuyển hóa thành amide (CONH2). Glutamine synthetase tạo ra nó với ATP và NH4+; glutaminase thủy phân nó trở lại. Nitơ của nhóm amide là nguyên tử đi vào vòng purine và pyrimidine.'
 });
-prompts.push(pickMols('sd.asp2oaa', G, 'Aspartate được vẽ ở đây. Nó sẽ trở thành axit keto nào khi AST lấy đi nhóm amino của nó?', 'aspartate', ['oaa', 'pyruvate', 'akg', 'fumarate', 'succinate'], 'oaa', [
-'Axit keto giữ nguyên bốn nguyên tử carbon và cả hai nhóm carboxylate của aspartate.',
+prompts.push(pickMols('sd.asp2oaa', G, 'Aspartate được vẽ ở đây. Nó sẽ trở thành keto acid nào khi AST lấy đi nhóm amino của nó?', 'aspartate', ['oaa', 'pyruvate', 'akg', 'fumarate', 'succinate'], 'oaa', [
+'Keto acid giữ nguyên bốn nguyên tử carbon và cả hai nhóm carboxylate của aspartate.',
 'Đây là chất trung gian của chu trình TCA, tham gia phản ứng kết hợp với acetyl-CoA để tạo thành citrate.'
 ], 'Oxaloacetate: aspartate với nhóm C=O thay thế cho nhóm NH3+. AST chuyển nhóm amino sang alpha-ketoglutarate (aspartate + alpha-ketoglutarate <-> oxaloacetate + glutamate), phản ứng này cũng cung cấp nguyên liệu cho chu trình urê và chu trình malate-aspartate.'));
-prompts.push(pick('sd.amino', G, 'Điều gì xảy ra với nhóm amino của alanin khi ALT chuyển hóa alanin thành pyruvat?', [
+prompts.push(pick('sd.amino', G, 'Điều gì xảy ra với nhóm amino của alanine khi ALT chuyển hóa alanine thành pyruvate?', [
 ['akg', 'Nó chuyển hóa thành alpha-ketoglutarate, chất này sau đó trở thành glutamate.'], ['free', 'Nó được giải phóng ngay lập tức dưới dạng NH4+ miễn phí.'],
 ['urea', 'Nó được chuyển hóa thành urê trong cùng một bước.'], ['gas', 'Nó thoát ra dưới dạng khí nitơ.']
 ], 'akg', [
-'Transaminase không bao giờ giải phóng amoniac tự do: nó chuyển nhóm này sang một axit keto.',
-'Axit keto tham gia phản ứng là axit keto năm carbon của chu trình TCA.'
+'Transaminase không bao giờ giải phóng amoniac tự do: nó chuyển nhóm này sang một keto acid.',
+'Keto acid tham gia phản ứng là keto acid năm carbon của chu trình TCA.'
 ], 'Phản ứng chuyển nhóm amin chuyển nhóm amin sang alpha-ketoglutarate, tạo ra glutamate; ion NH4+ tự do xuất hiện sau đó, khi glutamate dehydrogenase oxy hóa glutamate. Nói rằng chính phản ứng chuyển nhóm amin giải phóng NH4+ là một lỗi thường gặp.'));
 prompts.push(sort('sd.sort.class', G, 'Axit amin hay axit alpha-keto?', [
-['alanine', 'Alanine'], ['pyruvate', 'Pyruvat'], ['glutamate', 'Glutamate'], ['akg', 'Alpha-ketoglutarate'], ['glutamine', 'Glutamine'], ['aspartate', 'Aspartate'], ['oaa', 'Oxaloacetate']
-], [['amino', 'Axit amin'], ['keto', 'Axit alpha-keto']], {
+['alanine', 'Alanine'], ['pyruvate', 'Pyruvate'], ['glutamate', 'Glutamate'], ['akg', 'Alpha-ketoglutarate'], ['glutamine', 'Glutamine'], ['aspartate', 'Aspartate'], ['oaa', 'Oxaloacetate']
+], [['amino', 'Amino acid'], ['keto', 'Axit alpha-keto']], {
 alanine: 'amino', pyruvate: 'keto', glutamate: 'amino', akg: 'keto', glutamine: 'amino', aspartate: 'amino', oaa: 'keto'
 }, [
-'Axit amin mang NH3+ trên nguyên tử cacbon alpha; axit keto mang C=O ở vị trí đó.',
-'Ba trong số bảy chất đó là axit keto.'
-], 'Alanine, glutamat, glutamin và aspartat là các axit amin; pyruvat, alpha-ketoglutarat và oxaloaxetat là các axit alpha-keto mà ba trong số chúng tạo thành trong phản ứng chuyển nhóm amin. Glutamin là một axit amin có nhóm amit ở chuỗi bên.'));
-prompts.push(sort('sd.sort.partner', G, 'Mỗi axit amin sẽ trở thành loại alpha-keto acid nào khi transaminase lấy nhóm amino của nó?', [
+'Amino acid mang NH3+ trên nguyên tử carbon alpha; keto acid mang C=O ở vị trí đó.',
+'Ba trong số bảy chất đó là keto acid.'
+], 'Alanine, glutamate, glutamin và aspartat là các amino acid; pyruvate, alpha-ketoglutarat và oxaloacetate là các acid alpha-keto mà ba trong số chúng tạo thành trong phản ứng chuyển nhóm amin. Glutamin là một amino acid có nhóm amit ở chuỗi bên.'));
+prompts.push(sort('sd.sort.partner', G, 'Mỗi amino acid sẽ trở thành loại alpha-keto acid nào khi transaminase lấy nhóm amino của nó?', [
 ['alanine', 'Alanine'], ['glutamate', 'Glutamate'], ['aspartate', 'Aspartate']
-], [['pyruvate', 'Pyruvat'], ['akg', 'Alpha-ketoglutarate'], ['oaa', 'Oxaloacetate']], {
+], [['pyruvate', 'Pyruvate'], ['akg', 'Alpha-ketoglutarate'], ['oaa', 'Oxaloacetate']], {
 alanine: 'pyruvate', glutamate: 'akg', aspartate: 'oaa'
 }, [
-'Phản ứng chuyển nhóm amin giữ nguyên cấu trúc khung cacbon: hãy đếm số nguyên tử cacbon và nhóm cacboxylat.',
-'Ba nguyên tử cacbon, năm nguyên tử cacbon, bốn nguyên tử cacbon.'
+'Phản ứng chuyển nhóm amin giữ nguyên cấu trúc khung carbon: hãy đếm số nguyên tử carbon và nhóm carboxylate.',
+'Ba nguyên tử carbon, năm nguyên tử carbon, bốn nguyên tử carbon.'
 ], 'Alanine và pyruvate (ba nguyên tử carbon), glutamate và alpha-ketoglutarate (năm nguyên tử carbon), aspartate và oxaloacetate (bốn nguyên tử carbon): mỗi cặp chỉ khác nhau ở nhóm NH3+ so với nhóm C=O trên carbon số 2. ALT xử lý cặp đầu tiên và AST xử lý cặp thứ ba, cả hai đều có alpha-ketoglutarate và glutamate là cặp đối tác.'));
-prompts.push(number('sd.num.carbons', G, 'Alanin, aspartat và glutamat có bao nhiêu nguyên tử cacbon?', [
+prompts.push(number('sd.num.carbons', G, 'Alanine, aspartat và glutamate có bao nhiêu nguyên tử carbon?', [
 { key: 'ala', label: 'Alanine', answer: 3, step: 1, min: 0, max: 12 }, { key: 'asp', label: 'Aspartate', answer: 4, step: 1, min: 0, max: 12 },
 { key: 'glu', label: 'Glutamate', answer: 5, step: 1, min: 0, max: 12 }
 ], [
-'Đếm số nguyên tử cacbon trong chuỗi, bao gồm cả các nguyên tử cacbon của nhóm carboxyl.',
-'Mỗi thành phần axit keto (pyruvate, oxaloacetate, alpha-ketoglutarate) có số lượng bằng với axit amin tương ứng.'
+'Đếm số nguyên tử carbon trong chuỗi, bao gồm cả các nguyên tử carbon của nhóm carboxyl.',
+'Mỗi thành phần keto acid (pyruvate, oxaloacetate, alpha-ketoglutarate) có số lượng bằng với amino acid tương ứng.'
 ], 'Alanine có ba nguyên tử carbon (giống như pyruvate), aspartate có bốn (giống như oxaloacetate) và glutamate có năm (giống như alpha-ketoglutarate). Glutamine cũng có năm nguyên tử carbon.'));
 return { intro: 'Bảy phân tử nhỏ trông giống nhau: một nhóm amino hoặc một nhóm C=O, một nhóm amide hoặc một nhóm carboxylate, có thể nhiều hơn hoặc ít hơn một nguyên tử carbon.', prompts: prompts };
 }
@@ -1476,29 +1476,29 @@ function glucoBuild() {
 var G = 'Sinh glucose hoặc sinh ketone';
 var prompts = [];
 var ENTRY = [
-['pyr', 'Pyruvat'], ['akg', 'α-Ketoglutarate', ['alpha-ketoglutarate', 'akg']], ['succ', 'Succinyl-CoA'], ['fum', 'Fumarate'], ['oaa', 'Oxaloacetate']
+['pyr', 'Pyruvate'], ['akg', 'α-Ketoglutarate', ['alpha-ketoglutarate', 'akg']], ['succ', 'Succinyl-CoA'], ['fum', 'Fumarate'], ['oaa', 'Oxaloacetate']
 ];
-prompts.push(pick('k.meaning', G, 'Điều gì khiến một axit amin có khả năng sinh đường?', [
+prompts.push(pick('k.meaning', G, 'Điều gì khiến một amino acid có khả năng sinh đường?', [
 ['tca', 'Khung carbon của nó trở thành pyruvate hoặc chất trung gian của chu trình TCA, mà quá trình tân tạo glucose có thể chuyển hóa thành glucose.'],
-['glc', 'Nó được làm từ glucose'], ['acet', 'Các nguyên tử cacbon của nó chỉ trở thành acetyl-CoA hoặc acetoacetyl-CoA.'], ['urea', 'Nitơ của nó chuyển hóa thành urê.']
+['glc', 'Nó được làm từ glucose'], ['acet', 'Các nguyên tử carbon của nó chỉ trở thành acetyl-CoA hoặc acetoacetyl-CoA.'], ['urea', 'Nitơ của nó chuyển hóa thành urê.']
 ], 'tca', [
 'Hãy nghĩ về những gì mà các nguyên tử carbon có thể được tạo thành, chứ không phải chúng đến từ đâu.',
 'Quá trình tân tạo glucose bắt đầu từ pyruvate hoặc oxaloacetate.'
-], 'Axit amin sinh glucose phân giải thành pyruvate hoặc chất trung gian của chu trình TCA (alpha-ketoglutarate, succinyl-CoA, fumarate, oxaloacetate); những chất này tạo ra oxaloacetate và sau đó là glucose thông qua quá trình tân tạo glucose. Axit amin sinh ketone tạo ra acetyl-CoA hoặc acetoacetyl-CoA, có thể tạo ra thể ketone hoặc axit béo nhưng không tạo ra glucose.'));
-prompts.push(pick('k.keto', G, 'Hai axit amin nào hoàn toàn có tính chất sinh thể ketone?', [
+], 'Amino acid sinh glucose phân giải thành pyruvate hoặc chất trung gian của chu trình TCA (alpha-ketoglutarate, succinyl-CoA, fumarate, oxaloacetate); những chất này tạo ra oxaloacetate và sau đó là glucose thông qua quá trình tân tạo glucose. Amino acid sinh ketone tạo ra acetyl-CoA hoặc acetoacetyl-CoA, có thể tạo ra thể ketone hoặc acid béo nhưng không tạo ra glucose.'));
+prompts.push(pick('k.keto', G, 'Hai amino acid nào hoàn toàn có tính chất sinh thể ketone?', [
 ['leulys', 'Leucine và lysine'], ['alagly', 'Alanine và glycine'], ['phetyr', 'Phenylalanine và tyrosine'], ['valmet', 'Valine và methionine']
 ], 'leulys', [
-'Cả hai đều là axit amin thiết yếu, và một trong số đó là axit amin phổ biến nhất trong protein.',
-'Một loại là axit amin mạch nhánh; loại kia có chuỗi bên dài kết thúc bằng nhóm amino.'
-], 'Leucine và lysine là hai axit amin duy nhất mà nguyên tử carbon của chúng hoàn toàn chuyển hóa thành acetyl-CoA hoặc acetoacetate: leucine tạo ra acetyl-CoA và acetoacetate, lysine tạo ra acetoacetyl-CoA.'));
-prompts.push(pick('k.both', G, 'Những axit amin nào vừa có tác dụng sinh glucose vừa có tác dụng sinh ketone?', [
+'Cả hai đều là amino acid thiết yếu, và một trong số đó là amino acid phổ biến nhất trong protein.',
+'Một loại là amino acid mạch nhánh; loại kia có chuỗi bên dài kết thúc bằng nhóm amino.'
+], 'Leucine và lysine là hai amino acid duy nhất mà nguyên tử carbon của chúng hoàn toàn chuyển hóa thành acetyl-CoA hoặc acetoacetate: leucine tạo ra acetyl-CoA và acetoacetate, lysine tạo ra acetoacetyl-CoA.'));
+prompts.push(pick('k.both', G, 'Những amino acid nào vừa có tác dụng sinh glucose vừa có tác dụng sinh ketone?', [
 ['four', 'Isoleucine, phenylalanine, tryptophan và tyrosine'], ['two', 'Leucine và lysine'], ['small', 'Alanine, serine, glycine và cysteine'], ['acid', 'Aspartate và asparagine']
 ], 'four', [
 'Mỗi phân tử trong số đó phân hủy thành hai phần: một phần có thể chuyển hóa thành glucose và một phần chuyển hóa thành acetyl-CoA hoặc acetoacetate.',
 'Ba trong số bốn chất này có vòng thơm.'
 ], 'Isoleucine tạo ra succinyl-CoA (thông qua propionyl-CoA) và acetyl-CoA; phenylalanine và tyrosine tạo ra fumarate và acetoacetate; tryptophan tạo ra pyruvate (thông qua alanine) và acetoacetyl-CoA. Threonine được tính là chất sinh glucose ở đây; một số sách cũng tính nó là chất sinh ketone.'));
 prompts.push(pick('k.leu', G, 'Tại sao leucine không thể được sử dụng để tạo ra glucose?', [
-['acet', 'Các nguyên tử cacbon của nó tách ra dưới dạng acetyl-CoA và acetoacetate, và acetyl-CoA không thể chuyển hóa ngược lại thành pyruvate hoặc oxaloacetate.'],
+['acet', 'Các nguyên tử carbon của nó tách ra dưới dạng acetyl-CoA và acetoacetate, và acetyl-CoA không thể chuyển hóa ngược lại thành pyruvate hoặc oxaloacetate.'],
 ['nitro', 'Nitơ của nó không thể bị loại bỏ.'], ['skel', 'Sau quá trình chuyển hóa amin, nó không còn khung carbon nào nữa.'], ['fast', 'Nó bị hỏng quá nhanh']
 ], 'acet', [
 'Hãy nghĩ về bước chuyển hóa từ pyruvate sang acetyl-CoA: nó chỉ diễn ra theo một chiều.',
@@ -1506,15 +1506,15 @@ prompts.push(pick('k.leu', G, 'Tại sao leucine không thể được sử dụ
 ], 'Enzyme pyruvate dehydrogenase là không thuận nghịch, và acetyl-CoA không mang lại carbon ròng nào cho oxaloacetate (hai carbon đi vào chu trình, hai carbon rời đi dưới dạng CO2), vì vậy acetyl-CoA và acetoacetate không thể cung cấp năng lượng cho quá trình tân tạo glucose. Đó chính là ý nghĩa của chế độ ăn ketogenic.'));
 prompts.push(pick('k.akg', G, 'Glutamate, glutamine, proline, arginine và histidine đều tham gia vào chu trình TCA với vai trò là chất trung gian nào?', ENTRY, 'akg', [
 'Cả năm chất này đều được chuyển hóa thành glutamate trước tiên.',
-'Sau đó, glutamate dehydrogenase tách nhóm amino khỏi glutamate và để lại axit keto năm carbon.'
+'Sau đó, glutamate dehydrogenase tách nhóm amino khỏi glutamate và để lại keto acid năm carbon.'
 ], 'Cả năm chất này đều tạo ra glutamate, và glutamate dehydrogenase (hoặc transaminase) chuyển hóa glutamate thành alpha-ketoglutarate.'));
 prompts.push(pick('k.oaa', G, 'Aspartate và asparagine tham gia vào quá trình với vai trò là chất trung gian nào?', ENTRY, 'oaa', [
 'Asparaginase trước tiên chuyển hóa asparagine thành aspartate.',
-'Sau đó, AST chuyển nhóm amino của aspartate sang alpha-ketoglutarate, tạo thành một axit keto bốn carbon.'
+'Sau đó, AST chuyển nhóm amino của aspartate sang alpha-ketoglutarate, tạo thành một keto acid bốn carbon.'
 ], 'Asparaginase thủy phân asparagine thành aspartate, và AST chuyển aspartate thành oxaloacetate, chất này có thể rời khỏi chu trình dưới dạng phosphoenolpyruvate trên đường đến glucose.'));
 prompts.push(pick('k.succ', G, 'Valine, methionine, isoleucine và threonine cung cấp chất trung gian nào?', ENTRY, 'succ', [
 'Tất cả chúng đều đi qua propionyl-CoA trước tiên.',
-'Propionyl-CoA được cacboxyl hóa và sắp xếp lại thành thioeste CoA bốn carbon của vòng.'
+'Propionyl-CoA được carboxyl hóa và sắp xếp lại thành thioeste CoA bốn carbon của vòng.'
 ], 'Valine, methionine, isoleucine và threonine tạo ra propionyl-CoA, chất này được carboxyl hóa thành methylmalonyl-CoA và sắp xếp lại (với vitamin B12) thành succinyl-CoA. Isoleucine cũng tạo ra acetyl-CoA, vì vậy nó được tính là cả chất sinh glucose và chất sinh ketone.'));
 prompts.push(pick('k.fum', G, 'Phenylalanine và tyrosine tạo ra acetoacetate và chất trung gian nào trong chu trình TCA?', ENTRY, 'fum', [
 'Phenylalanine chuyển hóa thành tyrosine trước, sau đó vòng benzen bị mở ra và cắt làm đôi.',
@@ -1526,29 +1526,29 @@ prompts.push(sort('k.sort.class', G, 'Sinh glucose, sinh ketone hay cả hai?', 
 ], [['g', 'Sinh đường'], ['k', 'Chế độ ăn ketogenic'], ['b', 'Cả hai']], {
 ala: 'g', glu: 'g', val: 'g', met: 'g', asp: 'g', leu: 'k', lys: 'k', ile: 'b', phe: 'b', trp: 'b'
 }, [
-'Chỉ có hai axit amin hoàn toàn thuộc nhóm ketone, và cả hai đều có ở đây.',
-'Cả hai nhóm đều chứa axit amin mạch nhánh và axit amin thơm.'
-], 'Chế độ sinh glucose: alanin, glutamat, valin, methionine và aspartate. Chế độ sinh ketone: leucine và lysine. Cả hai: isoleucine, phenylalanin và tryptophan (và tyrosine).'));
-prompts.push(sort('k.sort.entry', G, 'Khung carbon của mỗi axit amin đi vào đâu?', [
+'Chỉ có hai amino acid hoàn toàn thuộc nhóm ketone, và cả hai đều có ở đây.',
+'Cả hai nhóm đều chứa amino acid mạch nhánh và amino acid thơm.'
+], 'Chế độ sinh glucose: alanine, glutamate, valin, methionine và aspartate. Chế độ sinh ketone: leucine và lysine. Cả hai: isoleucine, phenylalanin và tryptophan (và tyrosine).'));
+prompts.push(sort('k.sort.entry', G, 'Khung carbon của mỗi amino acid đi vào đâu?', [
 ['ala', 'Alanine'], ['ser', 'Serine'], ['gln', 'Glutamine'], ['pro', 'Proline'], ['asn', 'Asparagine'], ['asp', 'Aspartate'],
 ['val', 'Valine'], ['met', 'Methionin'], ['tyr', 'Tyrosin'], ['phe', 'Phenylalanine']
-], [['pyr', 'Pyruvat'], ['akg', 'α-Ketoglutarate'], ['succ', 'Succinyl-CoA'], ['fum', 'Fumarate'], ['oaa', 'Oxaloacetate']], {
+], [['pyr', 'Pyruvate'], ['akg', 'α-Ketoglutarate'], ['succ', 'Succinyl-CoA'], ['fum', 'Fumarate'], ['oaa', 'Oxaloacetate']], {
 ala: 'pyr', ser: 'pyr', gln: 'akg', pro: 'akg', asn: 'oaa', asp: 'oaa', val: 'succ', met: 'succ', tyr: 'fum', phe: 'fum'
 }, [
 'Bốn trong năm điểm vào là các chất trung gian của chu trình TCA; chỉ có một điểm vào trước chu trình.',
-'Hai axit amin có nhóm amide (asparagine, glutamine) sẽ xuất hiện ở vị trí tương ứng với axit gốc của chúng: aspartate ở axit keto bốn carbon, glutamate ở axit keto năm carbon.'
+'Hai amino acid có nhóm amide (asparagine, glutamine) sẽ xuất hiện ở vị trí tương ứng với acid gốc của chúng: aspartate ở keto acid bốn carbon, glutamate ở keto acid năm carbon.'
 ], 'Alanine và serine tạo ra pyruvate; glutamine và proline tạo ra glutamate và sau đó là alpha-ketoglutarate; asparagine và aspartate tạo ra oxaloacetate; valine và methionine tạo ra propionyl-CoA và sau đó là succinyl-CoA; tyrosine và phenylalanine tạo ra fumarate (và acetoacetate).'));
-prompts.push(number('k.num.table', G, 'Trong số hai mươi axit amin tiêu chuẩn, có bao nhiêu axit amin chỉ sinh glucose, bao nhiêu axit amin chỉ sinh ketone và bao nhiêu axit amin vừa sinh glucose vừa sinh ketone?', [
+prompts.push(number('k.num.table', G, 'Trong số hai mươi amino acid tiêu chuẩn, có bao nhiêu amino acid chỉ sinh glucose, bao nhiêu amino acid chỉ sinh ketone và bao nhiêu amino acid vừa sinh glucose vừa sinh ketone?', [
 { key: 'g', label: 'Chỉ sinh glucose', answer: 14, step: 1, min: 0, max: 20 }, { key: 'k', label: 'Chỉ ăn ketogenic', answer: 2, step: 1, min: 0, max: 20 },
 { key: 'b', label: 'Cả hai', answer: 4, step: 1, min: 0, max: 20 }
 ], [
 'Ba phép tính cộng lại thành hai mươi.',
 'Nhóm ăn kiêng ketogenic là nhóm nhỏ nhất, còn nhóm ăn kiêng hỗn hợp (cả hai) có số lượng gấp đôi.'
 ], 'Mười bốn loại chỉ sinh glucose (Asp, Asn, Ala, Gly, Ser, Thr, Cys, Glu, Gln, Arg, Pro, His, Val, Met), hai loại chỉ sinh ketone (Leu, Lys) và bốn loại sinh cả hai (Ile, Phe, Trp, Tyr).'));
-return { intro: 'Vị trí của khung carbon trong axit amin quyết định liệu nó có thể chuyển hóa thành glucose hay không.', prompts: prompts };
+return { intro: 'Vị trí của khung carbon trong amino acid quyết định liệu nó có thể chuyển hóa thành glucose hay không.', prompts: prompts };
 }
 function salvageBuild() {
-var G = 'Tái sử dụng hoặc phát triển mới';
+var G = 'Tổng hợp tái sử dụng (Salvage) hay De novo';
 var prompts = [];
 var FIRST = [
 ['sugar', 'Đường photphat: vòng được hình thành từng bước trên PRPP'], ['ring', 'Vòng: nó được hoàn thiện trước rồi mới được gắn vào PRPP.'],
@@ -1556,14 +1556,14 @@ var FIRST = [
 ];
 prompts.push(pick('v.salvage', G, 'Quá trình tái sử dụng nucleotide trong tổng hợp có tác dụng gì?', [
 ['recycle', 'Nó kết hợp một nhóm cơ sở được giải phóng nhờ sự phân giải nucleotide với PRPP, chất này lại tạo thành một nucleotide.'],
-['denovo', 'Nó xây dựng vòng từng nguyên tử một từ các axit amin, CO2 và các đơn vị một cacbon.'],
+['denovo', 'Nó xây dựng vòng từng nguyên tử một từ các amino acid, CO2 và các đơn vị một carbon.'],
 ['strip', 'Nó loại bỏ các nhóm phosphate khỏi nucleotide.'], ['deoxy', 'Nó chuyển hóa ribose thành deoxyribose.']
 ], 'recycle', [
 'Từ ngữ đã nói lên tất cả: một thứ gì đó được lưu giữ và sử dụng lại.',
 'Phần nền đã hoàn thành; chỉ cần thêm đường photphat vào nữa thôi.'
 ], 'Công nghệ Salvage tái chế các bazơ tự do từ quá trình phân hủy nucleotide (hypoxanthine, guanine, adenine, uracil) bằng cách kết hợp chúng với PRPP trong một bước duy nhất, giúp giảm chi phí đáng kể so với việc xây dựng lại vòng nucleotide.'));
 prompts.push(pick('v.denovo', G, 'Quá trình tổng hợp nucleotide de novo bắt đầu từ đâu?', [
-['blocks', 'Các khối cấu tạo nhỏ: axit amin, CO2, đơn vị một cacbon và PRPP'], ['base', 'Một base tự do và PRPP'],
+['blocks', 'Các khối cấu tạo nhỏ: amino acid, CO2, đơn vị một carbon và PRPP'], ['base', 'Một base tự do và PRPP'],
 ['dna', 'Các nucleotide bị cắt ra từ DNA cũ'], ['diet', 'Các chất kiềm được hấp thụ từ thực phẩm']
 ], 'blocks', [
 'De novo có nghĩa là từ đầu.',
@@ -1574,9 +1574,9 @@ prompts.push(pick('v.prpp', G, 'Loại đường photphat hoạt hóa nào tạo
 ['r5p', 'Ribose 5-phosphate'], ['udpg', 'UDP-glucose']
 ], 'prpp', [
 'Nó được tạo thành từ ribose 5-phosphate và ATP, và nhóm trên nguyên tử carbon số 1 của nó là một nhóm dễ tách ra.',
-'Một bazơ tấn công cacbon số 1 của ribose và một pyrophosphate tách ra.'
+'Một bazơ tấn công carbon số 1 của ribose và một pyrophosphate tách ra.'
 ], 'Enzyme PRPP synthetase tạo ra PRPP từ ribose 5-phosphate và ATP. Quá trình tổng hợp purine de novo dựa trên đó, orotate được kết hợp với nó để tạo thành OMP, và các enzyme tái chế kết hợp một base tự do với nó trong một bước duy nhất.'));
-prompts.push(pick('v.first.pur', G, 'Trong quá trình tổng hợp purin từ đầu, vòng purin hay đường photphat được tạo ra trước?', FIRST, 'sugar', [
+prompts.push(pick('v.first.pur', G, 'Trong quá trình tổng hợp purine từ đầu, vòng purine hay đường photphat được tạo ra trước?', FIRST, 'sugar', [
 'Nguyên tử vòng đầu tiên, một nguyên tử nitơ từ glutamine, thay thế cho pyrophosphate của PRPP.',
 'Mọi chất trung gian từ phosphoribosylamine đến IMP đều đã là ribonucleotide.'
 ], 'Vòng purine được lắp ráp trên đường: glutamine-PRPP amidotransferase gắn N9 vào PRPP (phosphoribosylamine), và chín bước nữa sẽ tạo thành hai vòng để hình thành IMP.'));
@@ -1598,7 +1598,7 @@ prompts.push(pick('v.reg.pyr', G, 'Enzyme nào là bước được điều hòa
 'Đây là bước đầu tiên của chu trình, và nó tạo ra carbamoyl phosphate trong bào tương.',
 'Sản phẩm cuối cùng là UTP sẽ tắt nó đi; chất cho đường mà con đường này sẽ cần sau đó sẽ bật nó lên.'
 ], 'Ở động vật, CPS II là bước được điều hòa: UTP ức chế nó và PRPP (và ATP) kích hoạt nó. Ở vi khuẩn, enzyme được điều hòa là aspartate transcarbamoylase, bị ức chế bởi CTP. CPS II nằm trong tế bào chất và sử dụng glutamine, khác với CPS I của chu trình urê.'));
-prompts.push(pick('v.thf', G, 'Chất mang một nguyên tử carbon nào cung cấp nhóm metyl cho dTMP trong phản ứng tổng hợp thymidylate?', [
+prompts.push(pick('v.thf', G, 'Chất mang một nguyên tử carbon nào cung cấp nhóm methyl cho dTMP trong phản ứng tổng hợp thymidylate?', [
 ['methylene', 'N5,N10-Methylene-THF', ['methylene-thf', 'methylene tetrahydrofolate']], ['formyl', 'N10-Formyl-THF'], ['sam', 'S-Adenosylmethionine'],
 ['biotin', 'Biotin'], ['b12', 'Vitamin B12']
 ], 'methylene', [
@@ -1634,11 +1634,11 @@ hgprt: 'salvage', ten: 'denovo', recycle: 'salvage', blocks: 'denovo', prpp: 'bo
 prompts.push(sort('v.sort.ring', G, 'Con đường purine hay con đường pyrimidine?', [
 ['gly', 'Glycine cung cấp ba nguyên tử vòng'], ['cp', 'Carbamoyl phosphate là chất trung gian đầu tiên'], ['onsugar', 'Cấu trúc vòng được hình thành trên đường photphat.'],
 ['ringfirst', 'Vòng được hoàn thiện trước khi thêm PRPP.'], ['cps2', 'CPS II là enzyme được điều hòa'], ['gpat', 'Glutamine-PRPP amidotransferase là enzyme được điều hòa.'],
-['asp', 'Aspartate tạo nên phần lớn vòng.'], ['fthf', 'N10-formyl-THF cung cấp hai nguyên tử cacbon vòng.']
+['asp', 'Aspartate tạo nên phần lớn vòng.'], ['fthf', 'N10-formyl-THF cung cấp hai nguyên tử carbon vòng.']
 ], [['pur', 'Purin (IMP, AMP, GMP)'], ['pyr', 'Các dẫn xuất pyrimidine (UMP, CTP, dTMP)']], {
 gly: 'pur', cp: 'pyr', onsugar: 'pur', ringfirst: 'pyr', cps2: 'pyr', gpat: 'pur', asp: 'pyr', fthf: 'pur'
 }, [
-'Vòng purin có chín nguyên tử từ năm nguồn; vòng pyrimidin có sáu nguyên tử từ ba nguồn.',
+'Vòng purine có chín nguyên tử từ năm nguồn; vòng pyrimidine có sáu nguyên tử từ ba nguồn.',
 'Chỉ có con đường chuyển hóa purine mới sử dụng glycine và các nguyên tử carbon của folate.'
 ], 'Purin: vòng được hình thành trên PRPP từ glycin, glutamin, aspartat, CO2 và N10-formyl-THF, và glutamin-PRPP amidotransferase là bước được điều hòa. Pyrimidin: carbamoyl phosphate và aspartat tạo thành vòng trước, PRPP được thêm vào orotat, và CPS II là bước được điều hòa.'));
 prompts.push(number('v.num.steps', G, 'Cần bao nhiêu bước enzyme để tạo ra IMP từ PRPP, và cần bao nhiêu bước enzyme để tạo ra UMP từ bicarbonate và glutamine?', [
@@ -1654,11 +1654,11 @@ id: 'spot-difference', title: 'Tìm điểm khác biệt', subtitle: 'Alanine v�
 group: GROUP, count: 14, fixedOrder: true, build: spotBuild
 });
 P.games.push({
-id: 'gluco-keto', title: 'Sinh glucose hoặc sinh ketone', subtitle: 'Hai loại phân giải axit amin và vị trí mỗi bộ khung đi vào chu trình TCA.',
+id: 'gluco-keto', title: 'Sinh glucose hoặc sinh ketone', subtitle: 'Hai loại phân giải amino acid và vị trí mỗi bộ khung đi vào chu trình TCA.',
 group: GROUP, count: 11, fixedOrder: true, build: glucoBuild
 });
 P.games.push({
-id: 'salvage-denovo', title: 'Tái sử dụng hoặc phát triển mới', subtitle: 'Có hai cách để tạo ra một nucleotide: xây dựng vòng hoặc tái chế một bazơ, với các bước được quy định.',
+id: 'salvage-denovo', title: 'Tổng hợp tái sử dụng (Salvage) hay De novo', subtitle: 'Có hai cách để tạo ra một nucleotide: xây dựng vòng hoặc tái chế một bazơ, với các bước được quy định.',
 group: GROUP, count: 13, fixedOrder: true, build: salvageBuild
 });
 })(typeof window !== 'undefined' ? window : globalThis);

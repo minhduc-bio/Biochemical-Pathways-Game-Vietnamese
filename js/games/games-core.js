@@ -434,7 +434,7 @@ T.pick('pf.futile', 'Nếu cả hai enzyme cùng hoạt động hết công su�
 }));
 register(comparison({
 id: 'cmp-gly-gng', title: 'Đường phân hay tân tạo glucose', subtitle: 'Nơi mỗi quá trình diễn ra, chi phí của từng quá trình, các enzyme dùng chung và ba bước bypass',
-a: { short: 'Đường phân', label: 'Đường phân' }, b: { short: 'Quá trình tân tạo glucose', label: 'Quá trình tân tạo glucose' },
+a: { short: 'Đường phân', label: 'Đường phân' }, b: { short: 'Tân tạo glucose', label: 'Tân tạo glucose' },
 summary: 'Quá trình đường phân tạo ra hai ATP trong mỗi tế bào; quá trình tân tạo đường tiêu tốn sáu ATP ở gan và bỏ qua ba bước không thể đảo ngược nhờ các enzyme của chính nó.',
 prompts: function (T) {
 var G = pathway('glycolysis'), N = pathway('gluconeogenesis');
@@ -462,7 +462,7 @@ T.ab('gg.liver', 'Quá trình nào trong hai quá trình đó chủ yếu diễn
 'Enzyme cuối cùng của nó, glucose 6-phosphatase, được tìm thấy trong các cơ quan này.'
 ], 'Quá trình tân tạo glucose diễn ra ở gan và, ở mức độ ít hơn, ở thận: chúng có glucose 6-phosphatase và xuất glucose vào máu. Quá trình đường phân diễn ra ở mọi tế bào.'),
 T.ab('gg.mito', 'Con đường nào có một bước diễn ra bên trong ty thể?', 'b', [
-'Hãy nghĩ về quá trình chuyển hóa pyruvate thành axit bốn cacbon.',
+'Hãy nghĩ về quá trình chuyển hóa pyruvate thành acid bốn carbon.',
 'Enzyme cần biotin hoạt động trong chất nền.'
 ], 'Pyruvate carboxylase hoạt động trong chất nền ty thể; sản phẩm oxaloacetate của nó được tách ra (dưới dạng malate hoặc PEP) và phần còn lại của quá trình tân tạo glucose diễn ra trong bào tương. Quá trình đường phân diễn ra hoàn toàn trong bào tương.'),
 T.ab('gg.glucagon', 'Glucagon kích hoạt con đường nào trong gan?', 'b', [
@@ -505,7 +505,7 @@ var lacMols = allMols('lactate'), ethMols = allMols('ethanol');
 function where(mol) { return which(has(lacMols, mol), has(ethMols, mol)); }
 return [
 T.ab('le.co2', 'Bản phát hành nào trong hai bản đó ' + CO2 + '?', expect('cmp-lactate-ethanol CO2', which(makes(ldh, 'co2'), makes(pdec, 'co2') || makes(adh, 'co2')), 'b'), [
-'Đếm số nguyên tử cacbon: một sản phẩm cuối có ba, sản phẩm kia có hai.',
+'Đếm số nguyên tử carbon: một sản phẩm cuối có ba, sản phẩm kia có hai.',
 'Khí đó là thứ làm cho bánh mì nở.'
 ], 'Pyruvate decarboxylase: ' + pdec.equation + 'Lactate giữ nguyên cả ba nguyên tử carbon của pyruvate.'),
 T.ab('le.nad', 'Cái nào tái sinh? ' + NADPLUS + 'Để glyceraldehyde 3-phosphate dehydrogenase có thể tiếp tục hoạt động mà không cần oxy?', expect('cmp-lactate-ethanol NAD', which(makes(ldh, 'nad'), makes(adh, 'nad')), 'both'), [
@@ -529,7 +529,7 @@ T.number('le.steps', 'Sau pyruvate, mỗi chu trình cần bao nhiêu bước en
 T.sort('le.sort', 'Mỗi chiếc xe thuộc tuyến đường nào?', [
 ['acet', 'Acetaldehyde', expect('cmp-lactate-ethanol acetaldehyde', where('acetaldehyde'), 'b')], ['co2', CO2 + ' released', 'b'],
 ['lac', 'Lactate', expect('cmp-lactate-ethanol lactate', where('lactate'), 'a')], ['nadh', 'NADH đã được sử dụng hết', 'both'],
-['pyr', 'Pyruvat', expect('cmp-lactate-ethanol pyruvate', where('pyruvate'), 'both')], ['adh', 'Alcohol Dehydrogenase', 'b'],
+['pyr', 'Pyruvate', expect('cmp-lactate-ethanol pyruvate', where('pyruvate'), 'both')], ['adh', 'Alcohol Dehydrogenase', 'b'],
 ['ldh', 'Lactate dehydrogenase', 'a'], ['atp', 'Hai phân tử ATP ròng trên mỗi phân tử glucose', 'both']
 ], T.abBuckets(), [
 'Cả hai con đường đều bắt đầu từ cùng một phân tử và sử dụng cùng một chất mang.',
@@ -558,7 +558,7 @@ return [m[0], m[1], w];
 var tca = which(anyStep('tca', function (r) { return makes(r, 'nadh'); }), anyStep('tca', function (r) { return makes(r, 'fadh2'); }));
 return [
 T.ab('nf.c1', 'Chất mang nào chuyển electron của nó cho phức chất I?', 'a', [
-'Nó là chất mang được tạo ra bởi các dehydrogenase trong chất nền, có chức năng oxy hóa rượu và aldehyd.',
+'Nó là chất mang được tạo ra bởi các dehydrogenase trong chất nền, có chức năng oxy hóa rượu và aldehyde.',
 'Chất vận chuyển còn lại tham gia vào chuỗi tại Tổ hợp II.'
 ], 'Tổ hợp I: ' + c1.equation + '. ' + FADH2 + ' Thay vào đó, nó truyền các electron của mình cho phức hợp II (succinate dehydrogenase).'),
 T.ab('nf.yield', 'Chất vận chuyển nào có giá trị khoảng 1,5 ATP thay vì 2,5?', 'b', [
@@ -566,8 +566,8 @@ T.ab('nf.yield', 'Chất vận chuyển nào có giá trị khoảng 1,5 ATP tha
 'Nó là chất vận chuyển của succinate dehydrogenase.'
 ], note('molecule', 'etcfadh2')),
 T.sort('nf.makers', 'Mỗi loại dehydrogenase khử chất vận chuyển nào?', makers, [['a', 'Tạo ra NADH'], ['b', 'Makes ' + FADH2]], [
-'Enzyme FAD lấy hai nguyên tử hydro từ liên kết cacbon-cacbon bão hòa để tạo thành liên kết đôi.',
-'Rượu, anđehit và các phản ứng khử cacbon oxy hóa sử dụng chất mang khác.'
+'Enzyme FAD lấy hai nguyên tử hydro từ liên kết carbon-carbon bão hòa để tạo thành liên kết đôi.',
+'Rượu, anđehit và các phản ứng khử carbon oxy hóa sử dụng chất mang khác.'
 ], 'FAD: succinate dehydrogenase và acyl-CoA dehydrogenase, cả hai đều tạo ra liên kết đôi trans. ' + NADPLUS + ': isocitrate, α-ketoglutarate, malate và L-hydroxyacyl-CoA dehydrogenase, GAPDH và phức hợp pyruvate dehydrogenase.'),
 T.ab('nf.tca', 'Chất vận chuyển nào được tạo ra trong chu trình TCA?', expect('cmp-nadh-fadh2 TCA', tca, 'both'), [
 'Chu trình này có bốn bước oxy hóa, và không phải tất cả các bước đều sử dụng cùng một chất mang.',
@@ -603,7 +603,7 @@ T.ab('c12.pump', 'Phức hợp nào bơm proton qua màng trong?', expect('cmp-c
 'Đó là lý do tại sao hai hãng vận chuyển cung cấp thức ăn cho chúng lại có giá trị không giống nhau.'
 ], 'Phức hợp I bơm bốn proton cho mỗi cặp electron; Phức hợp II không bơm proton nào: ' + c2.equation + '.'),
 T.ab('c12.tca', 'Phức hợp nào cũng là một enzyme của chu trình TCA?', expect('cmp-complex1-2 TCA', which(has(tcaEnz, c1.enzyme), has(tcaEnz, c2.enzyme)), 'b'), [
-'Nó oxy hóa một axit bốn cacbon trong chu trình.',
+'Nó oxy hóa một acid bốn carbon trong chu trình.',
 'Flavin của nó là chất bị chu trình này khử.'
 ], note('enzyme', 'sdh')),
 T.ab('c12.q', 'Phức hợp nào truyền electron của nó cho ubiquinone (Q)?', expect('cmp-complex1-2 Q', which(uses(c1, 'q'), uses(c2, 'q')), 'both'), [
@@ -615,13 +615,13 @@ T.ab('c12.rotenone', 'Hợp chất nào bị rotenone ngăn chặn?', 'a', [
 'Amytal cũng ngăn chặn cùng một loại phức hợp đó.'
 ], 'Rotenone và amytal ngăn chặn phức hợp I, do đó NADH không thể bị oxy hóa nữa; các electron từ succinate vẫn đi vào phức hợp II.'),
 T.sort('c12.sort', 'Mỗi phát biểu phù hợp với phức hợp nào?', [
-['big', 'Khoảng 45 tiểu đơn vị, đây là phức hợp lớn nhất.', 'a'], ['fad', 'FAD liên kết cộng hóa trị', 'b'], ['succ', 'Oxy hóa succinat thành fumarat', 'b'],
+['big', 'Khoảng 45 tiểu đơn vị, đây là phức hợp lớn nhất.', 'a'], ['fad', 'FAD liên kết cộng hóa trị', 'b'], ['succ', 'Oxy hóa succinate thành fumarate', 'b'],
 ['fmn', 'FMN và một chuỗi các cụm sắt-lưu huỳnh', 'a'], ['q', 'Khử ubiquinone thành ubiquinol', 'both'], ['malonate', 'Bị ức chế bởi malonate', 'b'],
 ['pump', 'Bơm bốn proton cho mỗi cặp electron', 'a'], ['membrane', 'Nằm ở màng trong của ty thể.', 'both']
 ], T.abBuckets(), [
 'Hãy suy nghĩ xem mỗi phức chất oxy hóa chất nào và nó sử dụng năng lượng đó như thế nào.',
 'Cả hai đều là flavoprotein, nhưng có loại flavin khác nhau.'
-], 'Phức hợp I: 45 tiểu đơn vị, FMN và các cụm sắt-lưu huỳnh, bốn proton trên mỗi cặp electron. Phức hợp II: FAD liên kết cộng hóa trị, chuyển hóa succinat thành fumarat, bị ức chế bởi malonat. Cả hai đều nằm ở màng trong và khử ubiquinon.')
+], 'Phức hợp I: 45 tiểu đơn vị, FMN và các cụm sắt-lưu huỳnh, bốn proton trên mỗi cặp electron. Phức hợp II: FAD liên kết cộng hóa trị, chuyển hóa succinate thành fumarate, bị ức chế bởi malonat. Cả hai đều nằm ở màng trong và khử ubiquinon.')
 ];
 }
 }));
@@ -640,8 +640,8 @@ return n;
 var made = expect('cmp-slp-oxphos ATP made', count('atp', 'outs'), 4);
 var spent = expect('cmp-slp-oxphos ATP spent', count('atp', 'ins'), 2);
 function kindOf(r) {
-if (/substrate-level/i.test(r.type)) { return 'a'; }
-if (/chemiosmosis/i.test(r.type)) { return 'b'; }
+if (/substrate-level|mức cơ chất/i.test(r.type)) { return 'a'; }
+if (/chemiosmosis|hóa thẩm thấu/i.test(r.type)) { return 'b'; }
 if (uses(r, 'atp')) { return 'spend'; }
 return fail('cmp-slp-oxphos: ' + r.id + ' is none of the kinds');
 }
@@ -655,7 +655,7 @@ return [
 T.ab('so.gradient', 'Quá trình nào cần có sự chênh lệch nồng độ proton qua màng trong của ty thể?', 'b', [
 'Một trong số đó là quá trình hóa thẩm thấu.',
 'Một chất tách cặp như DNP sẽ ngăn chặn điều đó.'
-], 'ATP synthase: ' + c5.equation + 'Các proton chảy ngược vào ma trận làm quay rôto của nó, và đầu xúc tác kết hợp ADP với phosphate.'),
+], 'ATP synthase: ' + c5.equation + 'Các proton chảy ngược vào chất nền ty thể làm quay rôto của nó, và đầu xúc tác kết hợp ADP với phosphate.'),
 T.ab('so.direct', 'Chất nào tạo ra ATP trực tiếp từ chất trung gian năng lượng cao như 1,3-bisphosphoglycerate hoặc PEP?', 'a', [
 'Photphat đến trực tiếp từ một phân tử trong chu trình.',
 'Phosphoglycerate kinase và pyruvate kinase thực hiện điều đó.'
@@ -688,7 +688,7 @@ T.pick('so.energy', 'Quá trình phosphoryl hóa oxy hóa lấy năng lượng �
 register(comparison({
 id: 'cmp-pdc-kgdh', title: 'PDC hay α-KG dehydrogenase', subtitle: 'Hai phức hợp có cấu trúc tương tự: cơ chất đầu vào, sản phẩm đầu ra và những thành phần chung',
 a: { short: 'PDC', label: 'Phức hợp pyruvate dehydrogenase (PDC)', mol: 'pyruvate' }, b: { short: 'KGDH', label: 'Phức hợp α-ketoglutarate dehydrogenase (KGDH)', mol: 'akg' },
-summary: 'Hai phức hợp, một thiết kế: TPP, lipoamide, CoA, FAD và NAD⁺ chuyển hóa axit keto thành acyl-CoA, CO₂ và NADH; PDC cung cấp acetyl-CoA cho chu trình, KGDH tạo ra succinyl-CoA bên trong đó.',
+summary: 'Hai phức hợp, một thiết kế: TPP, lipoamide, CoA, FAD và NAD⁺ chuyển hóa keto acid thành acyl-CoA, CO₂ và NADH; PDC cung cấp acetyl-CoA cho chu trình, KGDH tạo ra succinyl-CoA bên trong đó.',
 prompts: function (T) {
 var pdc = reaction('pdhtca', 'pdc'), kg = reaction('tca', 'kgdh'), scs = reaction('tca', 'scs');
 expect('cmp-pdc-kgdh succinyl-CoA feeds the synthetase', has(substrates('tca', scs), 'succoa'), true);
@@ -707,14 +707,14 @@ T.ab('pk.succ', 'Phức hợp nào tạo nên chất nền của quá trình pho
 'Sản phẩm của nó có bốn nguyên tử carbon trên chất mang.',
 'Enzyme tiếp theo tạo ra GTP.'
 ], 'KGDH tạo ra succinyl-CoA, và succinyl-CoA synthetase sau đó sử dụng thioester để tạo ra GTP: ' + scs.equation + '.'),
-T.pick('pk.tpp', 'Chất đồng yếu tố nào mà E1 của mỗi phức chất sử dụng để tấn công axit keto và giải phóng ' + CO2 + ' rời khỏi?', [
+T.pick('pk.tpp', 'Chất đồng yếu tố nào mà E1 của mỗi phức chất sử dụng để tấn công keto acid và giải phóng ' + CO2 + ' rời khỏi?', [
 ['tpp', 'Thiamine pyrophosphate (TPP)'], ['plp', 'Pyridoxal phosphate (PLP)'], ['biotin', 'Biotin'], ['lip', 'Lipoamide']
 ], 'tpp', [
-'Nó tạo thành một carbanion tấn công nguyên tử cacbon của nhóm cacbonyl.',
+'Nó tạo thành một carbanion tấn công nguyên tử carbon của nhóm carbonyl.',
 'Vitamin của nó là vitamin B1; thiếu vitamin này sẽ gây ra bệnh beriberi.'
-], 'TPP (từ thiamine, vitamin B1) khử carboxyl cả hai axit keto; lipoamide sau đó mang nhóm acyl, coenzyme A lấy nó, và FAD và ' + NADPLUS + ' Mang các electron đi chỗ khác.'),
+], 'TPP (từ thiamine, vitamin B1) khử carboxyl cả hai keto acid; lipoamide sau đó mang nhóm acyl, coenzyme A lấy nó, và FAD và ' + NADPLUS + ' Mang các electron đi chỗ khác.'),
 T.sort('pk.sort', 'Mỗi phân tử thuộc về phức hợp nào?', [
-['pyr', 'Pyruvat', expect('cmp-pdc-kgdh pyruvate', which(has(substrates('pdhtca', pdc), 'pyruvate'), has(substrates('tca', kg), 'pyruvate')), 'a')],
+['pyr', 'Pyruvate', expect('cmp-pdc-kgdh pyruvate', which(has(substrates('pdhtca', pdc), 'pyruvate'), has(substrates('tca', kg), 'pyruvate')), 'a')],
 ['accoa', 'Acetyl-CoA', 'a'],
 ['akg', 'α-Ketoglutarate', expect('cmp-pdc-kgdh akg', which(has(substrates('pdhtca', pdc), 'akg'), has(substrates('tca', kg), 'akg')), 'b')],
 ['succoa', 'Succinyl-CoA', 'b'], ['co2', CO2, 'both'], ['nadh', 'NADH', 'both'],
@@ -754,11 +754,11 @@ T.ab('gs.pka', 'Epinephrine và glucagon, thông qua protein kinase A, dẫn đ�
 'Dạng hoạt động, được phosphoryl hóa của nó được gọi là dạng α.'
 ], 'Phosphorylase kinase phosphoryl hóa glycogen phosphorylase b thành dạng hoạt động a; chuỗi phản ứng tương tự cũng phosphoryl hóa glycogen synthase và tắt nó đi. Insulin đảo ngược cả hai quá trình này thông qua protein phosphatase 1.'),
 T.ab('gs.plp', 'Enzyme nào cần pyridoxal phosphate (vitamin B6)?', 'a', [
-'Điều bất thường là, nhóm phosphat của chính coenzyme lại đóng vai trò như một chất xúc tác axit-bazơ ở đây.',
+'Điều bất thường là, nhóm phosphat của chính coenzyme lại đóng vai trò như một chất xúc tác acid-bazơ ở đây.',
 'Enzyme còn lại không cần chất xúc tác vitamin.'
 ], 'Glycogen phosphorylase chứa pyridoxal phosphate, nhóm phosphate của chất này giúp phosphate vô cơ tấn công liên kết glycosidic. Glycogen synthase không có cofactor như vậy.'),
 T.sort('gs.sort', 'Mỗi câu phát biểu phù hợp với loại enzyme nào?', [
-['udpg', 'UDP-glucose', 'b'], ['udp', 'UDP đã phát hành', expect('cmp-phosphorylase-synthase UDP', which(makes(gp, 'udp'), makes(gs, 'udp')), 'b')], ['pi', PI + ' used', 'a'],
+['udpg', 'UDP-glucose', 'b'], ['udp', 'UDP giải phóng', expect('cmp-phosphorylase-synthase UDP', which(makes(gp, 'udp'), makes(gs, 'udp')), 'b')], ['pi', PI + ' used', 'a'],
 ['g1p', 'Glucose 1-phosphate', 'both'], ['ends', 'Hoạt động ở đầu không khử của glycogen', 'both'],
 ['on', 'Được kích hoạt bởi quá trình phosphoryl hóa', 'a'], ['off', 'Bị tắt bởi quá trình phosphoryl hóa', 'b']
 ], T.abBuckets(), [
@@ -770,8 +770,8 @@ T.sort('gs.sort', 'Mỗi câu phát biểu phù hợp với loại enzyme nào?'
 }));
 register(comparison({
 id: 'cmp-betaox-fas', title: 'Beta-oxidation hay tổng hợp acid béo', subtitle: 'Phân giải và tổng hợp acid béo: các khoang tế bào, chất mang, chất mang electron và đơn vị hai carbon',
-a: { short: 'Quá trình oxy hóa beta', label: 'Quá trình oxy hóa beta' }, b: { short: 'Tổng hợp axit béo', label: 'Tổng hợp axit béo' },
-summary: 'Quá trình beta-oxy hóa (ma trận, CoA, FAD và NAD⁺) loại bỏ hai nguyên tử carbon mỗi chu kỳ dưới dạng acetyl-CoA; quá trình tổng hợp axit béo (bào tương, ACP, NADPH) thêm hai nguyên tử carbon mỗi chu kỳ từ malonyl-CoA.',
+a: { short: 'Quá trình oxy hóa beta', label: 'Quá trình oxy hóa beta' }, b: { short: 'Tổng hợp acid béo', label: 'Tổng hợp acid béo' },
+summary: 'Quá trình beta-oxy hóa (chất nền ty thể, CoA, FAD và NAD⁺) loại bỏ hai nguyên tử carbon mỗi chu kỳ dưới dạng acetyl-CoA; quá trình tổng hợp acid béo (bào tương, ACP, NADPH) thêm hai nguyên tử carbon mỗi chu kỳ từ malonyl-CoA.',
 prompts: function (T) {
 var acadh = reaction('betaox', 'acadh'), hadh = reaction('betaox', 'hadh');
 expect('cmp-betaox-fas NADPH', anyStep('betaox', function (r) { return uses(r, 'nadph') || makes(r, 'nadph'); }), false);
@@ -779,11 +779,11 @@ return [
 T.ab('bf.where', 'Điều gì xảy ra trong chất nền ty thể?', 'a', [
 'Chuỗi acyl phải được vận chuyển vào trước tiên bởi carnitine.',
 'Quá trình còn lại diễn ra trong bào tương.'
-], 'Quá trình beta-oxy hóa diễn ra trong chất nền ty thể (acyl-CoA đi vào thông qua con đường vận chuyển carnitine). Quá trình tổng hợp axit béo diễn ra trong bào tương.'),
+], 'Quá trình beta-oxy hóa diễn ra trong chất nền ty thể (acyl-CoA đi vào thông qua con đường vận chuyển carnitine). Quá trình tổng hợp acid béo diễn ra trong bào tương.'),
 T.ab('bf.nadph', 'Loại nào sử dụng NADPH?', 'b', [
 'Quá trình xây dựng cần năng lượng khử, và con đường pentose phosphate cung cấp năng lượng này.',
 'Việc giảm chi phí bảo hiểm khiến số lượng nhà cung cấp giảm thay vì phải chi tiêu nhiều hơn.'
-], 'Enzyme tổng hợp axit béo (fatty acid synthase) cắt chuỗi đang phát triển hai lần trong mỗi chu kỳ với NADPH. Quá trình beta-oxy hóa không sử dụng NADPH; nó tạo ra... ' + FADH2 + ' và NADH.'),
+], 'Enzyme tổng hợp acid béo (fatty acid synthase) cắt chuỗi đang phát triển hai lần trong mỗi chu kỳ với NADPH. Quá trình beta-oxy hóa không sử dụng NADPH; nó tạo ra... ' + FADH2 + ' và NADH.'),
 T.ab('bf.fadh2', 'Cái nào tạo nên ' + FADH2 + ' và NADH?', expect('cmp-betaox-fas carriers', which(makes(acadh, 'fadh2') && makes(hadh, 'nadh'), false), 'a'), [
 'Hai trong bốn bước của một vòng phản ứng là các bước oxy hóa.',
 'Các hạt tải điện tiếp tục di chuyển trong chuỗi vận chuyển electron.'
@@ -795,11 +795,11 @@ T.pick('bf.malonyl', 'Phân tử nào cung cấp hai nguyên tử carbon đượ
 'Nó mất đi lượng carbon đã hấp thụ. ' + CO2 + ' khi nó ngưng tụ cùng với chuỗi đang phát triển.'
 ], 'Acetyl-CoA carboxylase tạo ra malonyl-CoA, bước quyết định trong quá trình tổng hợp. Acetyl-CoA khởi đầu chuỗi; malonyl-CoA kéo dài chuỗi thêm hai nguyên tử carbon mỗi vòng, đồng thời mất đi nguyên tử carbon thừa. ' + CO2 + '.'),
 T.pick('bf.acp', 'Chất mang nào giữ chuỗi đang phát triển trong quá trình tổng hợp?', [
-['acp', 'Protein mang acyl (ACP) của enzyme tổng hợp axit béo'], ['coa', 'Coenzyme A'], ['carnitine', 'Carnitine']
+['acp', 'Protein mang acyl (ACP) của enzyme tổng hợp acid béo'], ['coa', 'Coenzyme A'], ['carnitine', 'Carnitine']
 ], 'acp', [
 'Ở động vật, nó là một phần của một loại protein đa enzyme lớn.',
 'Nhánh của nó là phosphopantetheine, cùng nhánh với coenzyme A.'
-], 'Chuỗi đang phát triển là một thioester trên protein mang nhóm acyl của enzyme tổng hợp axit béo. Quá trình beta-oxy hóa diễn ra trên các thioester của coenzyme A; carnitine chỉ mang nhóm acyl qua màng trong.'),
+], 'Chuỗi đang phát triển là một thioester trên protein mang nhóm acyl của enzyme tổng hợp acid béo. Quá trình beta-oxy hóa diễn ra trên các thioester của coenzyme A; carnitine chỉ mang nhóm acyl qua màng trong.'),
 T.sort('bf.sort', 'Mỗi phần tử thuộc quy trình nào?', [
 ['fad', 'FAD', 'a'], ['nad', NADPLUS, 'a'], ['nadph', 'NADPH', 'b'], ['malonyl', 'Malonyl-CoA', 'b'], ['acp', 'Protein mang acyl', 'b'],
 ['coa', 'Các thioeste của Coenzyme A', 'a'], ['carnitine', 'Vận chuyển Carnitine', 'a'], ['citrate', 'Cơ chế vận chuyển citrate cho acetyl-CoA', 'b'],
@@ -807,14 +807,14 @@ T.sort('bf.sort', 'Mỗi phần tử thuộc quy trình nào?', [
 ], T.abBuckets(), [
 'Quá trình phân hủy và xây dựng sử dụng các ngăn, chất mang và chất mang điện tử khác nhau.',
 'Chỉ có đơn vị hai nguyên tử carbon là giống nhau ở cả hai.'
-], 'Quá trình beta-oxy hóa: ma trận, coenzyme A, vận chuyển carnitine, FAD và ' + NADPLUS + 'Tổng hợp: cytosol, protein vận chuyển acyl, hệ thống vận chuyển citrate, malonyl-CoA và NADPH. Cả hai đều vận chuyển hai nguyên tử carbon cùng một lúc.')
+], 'Quá trình beta-oxy hóa: chất nền ty thể, coenzyme A, vận chuyển carnitine, FAD và ' + NADPLUS + 'Tổng hợp: cytosol, protein vận chuyển acyl, hệ thống vận chuyển citrate, malonyl-CoA và NADPH. Cả hai đều vận chuyển hai nguyên tử carbon cùng một lúc.')
 ];
 }
 }));
 register(comparison({
 id: 'cmp-sat-unsat', title: 'Acid béo bão hòa hay không bão hòa', subtitle: 'So sánh acid stearic và acid oleic: cùng có 18 carbon nhưng khác nhau một liên kết đôi, ảnh hưởng thế nào đến lượng ATP tạo ra',
-a: { short: 'Axit stearic (18:0)', label: 'Axit stearic (18:0), bão hòa' }, b: { short: 'Axit oleic (18:1)', label: 'Axit oleic (18:1), một liên kết đôi cis' },
-summary: 'Một axit có 18 nguyên tử carbon sẽ tạo ra chín acetyl-CoA theo cả hai cách; một liên kết đôi đã có sẵn trong chuỗi sẽ bỏ qua một bước của acyl-CoA dehydrogenase, do đó axit oleic tạo ra ít hơn một FADH₂ (khoảng 1,5 ATP) so với axit stearic.',
+a: { short: 'Axit stearic (18:0)', label: 'Acid stearic (18:0), bão hòa' }, b: { short: 'Axit oleic (18:1)', label: 'Acid oleic (18:1), một liên kết đôi cis' },
+summary: 'Một acid có 18 nguyên tử carbon sẽ tạo ra chín acetyl-CoA theo cả hai cách; một liên kết đôi đã có sẵn trong chuỗi sẽ bỏ qua một bước của acyl-CoA dehydrogenase, do đó acid oleic tạo ra ít hơn một FADH₂ (khoảng 1,5 ATP) so với acid stearic.',
 prompts: function (T) {
 var fa = MG.atp && typeof MG.atp.fattyAcid === 'function' ? MG.atp.fattyAcid(18, 0) : { rounds: 8, acetyl: 9 };
 expect('cmp-sat-unsat rounds and acetyl-CoA', fa.rounds + ',' + fa.acetyl, '8,9');
@@ -822,8 +822,8 @@ return [
 T.ab('su.more', 'Cả hai đều có 18 nguyên tử carbon. Chất nào tạo ra nhiều ATP hơn khi bị oxy hóa hoàn toàn?', 'a', [
 'Liên kết đôi đã có sẵn là một liên kết mà tế bào không tạo ra được, do đó một bước oxy hóa bị bỏ qua.',
 'Càng nhiều nguyên tử hydro thì càng có nhiều electron để cung cấp cho chuỗi.'
-], 'Axit stearic tạo ra 120 ATP (với NADH 2,5 và ' + FADH2 + ' 1,5); axit oleic, với một liên kết đôi, tạo thành một ' + FADH2 + ' ít hơn: 118,5.'),
-T.pick('su.why', 'Tại sao axit không bão hòa lại cho ít hơn?', [
+], 'Acid stearic tạo ra 120 ATP (với NADH 2,5 và ' + FADH2 + ' 1,5); acid oleic, với một liên kết đôi, tạo thành một ' + FADH2 + ' ít hơn: 118,5.'),
+T.pick('su.why', 'Tại sao acid không bão hòa lại cho ít hơn?', [
 ['skip', 'Một vòng bỏ qua acyl-CoA dehydrogenase, vì vậy một ' + FADH2 + ' ít hơn được sản xuất'],
 ['fewer', 'Nó có ít nguyên tử carbon hơn.'],
 ['activation', 'Nó không thể được hoạt hóa thành acyl-CoA.']
@@ -831,7 +831,7 @@ T.pick('su.why', 'Tại sao axit không bão hòa lại cho ít hơn?', [
 'Cả hai sợi dây chuyền đều có cùng chiều dài.',
 'Bước đầu tiên của một vòng tạo thành liên kết đôi; ở đây, một liên kết đôi đã có sẵn.'
 ], 'Acyl-CoA dehydrogenase tạo ra liên kết đôi trans và ' + FADH2 + '. Ở những vị trí mà chuỗi đã có liên kết đôi, bước đó sẽ được bỏ qua một lần, vì vậy một ' + FADH2 + ' (khoảng 1,5 ATP) bị mất đi.'),
-T.pick('su.isomerase', 'Axit oleic cần thêm loại enzyme nào?', [
+T.pick('su.isomerase', 'Acid oleic cần thêm loại enzyme nào?', [
 ['iso', 'Enoyl-CoA isomerase'], ['hyd', 'Enoyl-CoA hydratase'], ['acc', 'Acetyl-CoA carboxylase']
 ], 'iso', [
 'Sau ba vòng, liên kết đôi nằm ở carbon 3 ở dạng cis, mà hydratase không thể sử dụng.',
@@ -840,31 +840,31 @@ T.pick('su.isomerase', 'Axit oleic cần thêm loại enzyme nào?', [
 T.ab('su.fadh2', 'Chất nào tạo ra tám FADH₂ trong tám chu kỳ beta-oxy hóa?', 'a', [
 'Mỗi vòng đều bắt đầu với acyl-CoA dehydrogenase, trừ khi liên kết đôi đã có sẵn.',
 'Chuỗi không có liên kết đôi sẽ không bị bỏ sót bước nào.'
-], 'Axit stearic không có liên kết đôi, vì vậy cả tám vòng đều bắt đầu với acyl-CoA dehydrogenase và tạo ra tám ' + FADH2 + 'Axit oleic bỏ qua bước đó một lần và tạo ra bảy phân tử.'),
-T.number('su.count', 'Một axit có 18 nguyên tử carbon sẽ tạo ra bao nhiêu acetyl-CoA và trải qua bao nhiêu vòng beta-oxy hóa?', [
+], 'Acid stearic không có liên kết đôi, vì vậy cả tám vòng đều bắt đầu với acyl-CoA dehydrogenase và tạo ra tám ' + FADH2 + 'Acid oleic bỏ qua bước đó một lần và tạo ra bảy phân tử.'),
+T.number('su.count', 'Một acid có 18 nguyên tử carbon sẽ tạo ra bao nhiêu acetyl-CoA và trải qua bao nhiêu vòng beta-oxy hóa?', [
 ['acetyl', 'Acetyl-CoA', fa.acetyl, 30], ['rounds', 'Vòng', fa.rounds, 30]
 ], [
 'Cứ hai nguyên tử carbon sẽ tạo thành một acetyl-CoA.',
 'Vòng cuối cùng tạo ra hai phân tử acetyl-CoA cùng một lúc, vì vậy số vòng ít hơn số lượng acetyl-CoA một vòng.'
 ], 'Mười tám nguyên tử carbon tạo ra chín acetyl-CoA trong tám chu kỳ: chu kỳ cuối cùng cắt một acyl-CoA bốn carbon thành hai acetyl-CoA.'),
-T.ab('su.same', 'Axit nào tạo ra chín acetyl-CoA?', 'both', [
+T.ab('su.same', 'Acid nào tạo ra chín acetyl-CoA?', 'both', [
 'Liên kết đôi làm thay đổi các nguyên tử hydro, chứ không phải các nguyên tử carbon.',
 'Đếm số nguyên tử carbon, không phải số liên kết.'
 ], 'Mỗi phân tử có 18 nguyên tử carbon, do đó mỗi phân tử tạo ra chín acetyl-CoA trong tám chu kỳ. Chỉ có số lượng... ' + FADH2 + ' khác nhau.'),
-T.sort('su.sort', 'Mỗi câu phát biểu phù hợp với loại axit nào?', [
+T.sort('su.sort', 'Mỗi câu phát biểu phù hợp với loại acid nào?', [
 ['eight', 'Làm thành tám ' + FADH2, 'a'], ['skip', 'Bỏ qua một bước của enzyme acyl-CoA dehydrogenase.', 'b'], ['iso', 'Cần có enoyl-CoA isomerase', 'b'],
 ['nine', 'Cung cấp chín acetyl-CoA', 'both'], ['rounds', 'Trải qua tám vòng oxy hóa beta.', 'both']
 ], T.abBuckets(), [
-'Liên kết đôi của axit oleic đã có sẵn trong chuỗi, vì vậy một bước trong chu trình bị bỏ qua và một bước khác được thêm vào.',
+'Liên kết đôi của acid oleic đã có sẵn trong chuỗi, vì vậy một bước trong chu trình bị bỏ qua và một bước khác được thêm vào.',
 'Cả hai đều có cùng số lượng nguyên tử carbon.'
-], 'Axit stearic: tám ' + FADH2 + 'Axit oleic: bỏ qua một bước acyl-CoA dehydrogenase, nên còn bảy bước, và enoyl-CoA isomerase để di chuyển liên kết đôi cis của nó. Cả hai đều: 18 nguyên tử carbon, chín acetyl-CoA, tám vòng.')
+], 'Acid stearic: tám ' + FADH2 + 'Acid oleic: bỏ qua một bước acyl-CoA dehydrogenase, nên còn bảy bước, và enoyl-CoA isomerase để di chuyển liên kết đôi cis của nó. Cả hai đều: 18 nguyên tử carbon, chín acetyl-CoA, tám vòng.')
 ];
 }
 }));
 register(comparison({
 id: 'cmp-g3p-glycerol3p', title: 'Glyceraldehyde 3-P hay glycerol 3-P', subtitle: 'Hai hợp chất phosphate ba carbon có tên gần giống nhau: aldehyde trong đường phân và khung cấu trúc của chất béo',
 a: { short: 'Glyceraldehyde 3-phosphate', label: 'Glyceraldehyde 3-phosphate' }, b: { short: 'Glycerol 3-phosphate', label: 'Glycerol 3-phosphate' },
-summary: 'Glyceraldehyde 3-phosphate là aldehyd của quá trình đường phân; glycerol 3-phosphate là cấu trúc xương sống khử của chất béo và là chất vận chuyển trong chu trình glycerol phosphate.',
+summary: 'Glyceraldehyde 3-phosphate là aldehyde của quá trình đường phân; glycerol 3-phosphate là cấu trúc xương sống khử của chất béo và là chất vận chuyển trong chu trình glycerol phosphate.',
 prompts: function (T) {
 var gapdh = reaction('glycolysis', 'gapdh'), gp1 = reaction('gpshuttle', 'gp1');
 expect('cmp-g3p-glycerol3p GAPDH', substrates('glycolysis', gapdh)[0], 'g3p');
@@ -874,22 +874,22 @@ return [
 T.figurePick('g3.which', 'Hình nào là glyceraldehyde 3-phosphate?', [
 ['g3p', 'Glyceraldehyde 3-phosphate', 'g3p'], ['glycerol3p', 'Glycerol 3-phosphate', 'glycerol3p']
 ], 'g3p', [
-'Hãy tìm nhóm carbonyl: một anđehit ở cacbon số 1.',
-'Hình vẽ còn lại là một loại rượu ba cacbon đã bị khử hoàn toàn với một nhóm photphat.'
+'Hãy tìm nhóm carbonyl: một anđehit ở carbon số 1.',
+'Hình vẽ còn lại là một loại rượu ba carbon đã bị khử hoàn toàn với một nhóm photphat.'
 ], 'Glyceraldehyde 3-phosphate có nhóm aldehyde (C=O với H) ở carbon số 1. Glycerol 3-phosphate chỉ có các nhóm hydroxyl trên các nguyên tử carbon của nó: đó là glycerol có nhóm phosphate.'),
 T.ab('g3.gapdh', 'Chất nào là chất trung gian của quá trình đường phân mà GAPDH oxy hóa?', 'a', [
 'Quá trình oxy hóa của nó tạo ra 1,3-bisphosphoglycerate.',
-'Đó là chất có nhóm cacbonyl.'
+'Đó là chất có nhóm carbonyl.'
 ], 'GAPDH: ' + gapdh.equation + '.'),
 T.ab('g3.dhap', 'Chất nào được tạo ra từ dihydroxyacetone phosphate bằng phản ứng khử với NADH?', 'b', [
 'Quá trình khử thêm electron: xeton trở thành ancol.',
 'Đây là bước đầu tiên của một cơ chế vận chuyển các electron từ NADH trong tế bào chất đến chuỗi phản ứng.'
 ], 'Dehydrogenase glycerol 3-phosphate trong bào tương: ' + gp1.equation + 'Triose phosphate isomerase chuyển hóa DHAP thành glyceraldehyde 3-phosphate mà không cần chất vận chuyển nào.'),
-T.ab('g3.fat', 'Cấu trúc nào là khung xương mà các axit béo được este hóa vào trong chất béo?', 'b', [
-'Chất béo là este của triol ba cacbon.',
+T.ab('g3.fat', 'Cấu trúc nào là khung xương mà các acid béo được este hóa vào trong chất béo?', 'b', [
+'Chất béo là este của triol ba carbon.',
 'Quá trình tổng hợp lipid bắt đầu bằng việc acyl hóa nó.'
 ], note('molecule', 'glycerol3p')),
-T.ab('g3.carbonyl', 'Chất nào mang nhóm cacbonyl?', 'a', [
+T.ab('g3.carbonyl', 'Chất nào mang nhóm carbonyl?', 'a', [
 'Hãy tìm nhóm C=O ở cuối chuỗi.',
 'Chất còn lại chỉ có nhóm hydroxyl và nhóm phosphate.'
 ], 'Glyceraldehyde 3-phosphate là một aldehyde. Glycerol 3-phosphate được khử hoàn toàn: có ba nguyên tử carbon, mỗi nguyên tử đều có một nhóm hydroxyl, trong đó một nhóm được phosphoryl hóa.'),
@@ -901,14 +901,14 @@ T.sort('g3.sort', 'Mỗi phát biểu phù hợp với phân tử nào?', [
 ['ald', 'Nó là một anđehit', 'a'], ['gapdh', 'GAPDH oxy hóa nó trong quá trình đường phân.', 'a'], ['red', 'Đã khử hoàn toàn: chỉ còn lại các nhóm hydroxyl', 'b'],
 ['dhap', 'Được làm từ DHAP với NADH', 'b'], ['fat', 'Xương sống của một người béo', 'b']
 ], T.twoBuckets(), [
-'Một chất có nhóm cacbonyl, chất kia thì không.',
+'Một chất có nhóm carbonyl, chất kia thì không.',
 'Dạng bị khử là dạng mang các electron của con thoi và là khung xương của lipid.'
-], 'Glyceraldehyde 3-phosphate: là aldehyd mà GAPDH oxy hóa. Glycerol 3-phosphate: được tạo ra từ DHAP bằng phản ứng khử với NADH, chỉ có các nhóm hydroxyl và là khung xương của chất béo.')
+], 'Glyceraldehyde 3-phosphate: là aldehyde mà GAPDH oxy hóa. Glycerol 3-phosphate: được tạo ra từ DHAP bằng phản ứng khử với NADH, chỉ có các nhóm hydroxyl và là khung xương của chất béo.')
 ];
 }
 }));
 register(comparison({
-id: 'cmp-shuttles', title: 'sự vận chuyển glycerol phosphate hay sự vận chuyển malate-aspartate', subtitle: 'Hai cách đưa electron của NADH trong bào tương vào ty thể và lý do chúng tạo ra lượng ATP khác nhau',
+id: 'cmp-shuttles', title: 'Con thoi glycerol phosphate hay con thoi malate-aspartate', subtitle: 'Hai cách đưa electron của NADH trong bào tương vào ty thể và lý do chúng tạo ra lượng ATP khác nhau',
 a: { short: 'Con thoi glycerol phosphate', label: 'Con thoi glycerol phosphate' }, b: { short: 'Con thoi malate-aspartate', label: 'Con thoi malate-aspartate' },
 summary: 'Cả hai hệ thống vận chuyển đều mang các electron của NADH trong tế bào chất vào bên trong; hệ thống vận chuyển glycerol phosphate cung cấp chúng cho ubiquinone (khoảng 1,5 ATP), hệ thống vận chuyển malate-aspartate tái tạo NADH trong chất nền (khoảng 2,5) và hoạt động theo một chiều.',
 prompts: function (T) {
@@ -937,7 +937,7 @@ T.number('sh.atp', 'Một phân tử NADH trong tế bào chất tạo ra khoả
 'Tổng lượng glucose của 30 và 32 ATP khác nhau chính xác là do điều này.'
 ], 'Thông qua cơ chế vận chuyển glycerol phosphate, NADH trong tế bào chất có giá trị tương đương với... ' + FADH2 + ' Nó có giá trị tương đương khoảng 1,5 ATP; thông qua chu trình malate-aspartate, nó có giá trị tương đương khoảng 2,5 NADH trong chất nền.'),
 T.ab('sh.oneway', 'Loại vận chuyển nào chỉ di chuyển theo một chiều, vì điện thế màng điều khiển một trong các chất mang của nó?', expect('cmp-shuttles one way', which(gpOne, maOne), 'b'), [
-'Một trong những chất vận chuyển của nó thực hiện việc trao đổi một axit amin này với một axit amin khác xuyên qua màng tế bào.',
+'Một trong những chất vận chuyển của nó thực hiện việc trao đổi một amino acid này với một amino acid khác xuyên qua màng tế bào.',
 'Aspartate rời khỏi chất nền và glutamate đi vào.'
 ], note('enzyme', 'gaa')),
 T.ab('sh.tissue', 'Loại vận chuyển nào chiếm ưu thế ở gan, thận và tim?', 'b', [
@@ -971,7 +971,7 @@ T.ab('ap.receptor', 'Con đường nào bắt đầu từ thụ thể gây chế
 ], note('enzyme', 'tnfr1')),
 T.ab('ap.cytc', 'Con đường nào giải phóng cytochrome c từ ty thể?', expect('cmp-apoptosis cytochrome c', which(has(iM, 'cytcrel'), has(eM, 'cytcrel')), 'a'), [
 'Tín hiệu này đến từ bên trong tế bào, chẳng hạn như tổn thương DNA nghiêm trọng.',
-'Bax tạo nên các lỗ chân lông.'
+'Bax tạo nên các lỗ màng.'
 ], note('molecule', 'cytcrel')),
 T.ab('ap.casp3', 'Con đường nào kết thúc bằng việc kích hoạt các caspase gây chết tế bào?', expect('cmp-apoptosis caspase-3', which(has(iE, 'casp3'), has(eE, 'casp3')), 'both'), [
 'Hai tuyến đường gặp nhau ở cuối.',
@@ -988,12 +988,12 @@ T.sort('ap.sort', 'Mỗi phần tử thuộc về con đường nào?', [
 ['c3', 'Caspase-3', 'both'], ['dna', 'Tổn thương DNA nghiêm trọng', expect('cmp-apoptosis DNA damage', which(has(iM, 'dnadmg'), has(eM, 'dnadmg')), 'a')]
 ], T.abBuckets(), [
 'Một con đường đi qua ty thể, con đường còn lại đi qua thụ thể và bộ chuyển đổi.',
-'Chỉ có đao phủ là dùng chung.'
+'Chỉ các caspase thực thi là dùng chung.'
 ], 'Nguyên nhân nội tại: tổn thương DNA nghiêm trọng, Bax, cytochrome c, Apaf-1 và apoptosome, caspase-9. Nguyên nhân ngoại lai: TNF và TNFR1, FADD, caspase-8. Cả hai: caspase-3.'),
 T.pick('ap.apoptosome', 'Apoptosome là gì?', [
 ['wheel', 'Một vòng gồm bảy phân tử Apaf-1, mỗi phân tử đều có cytochrome c và dATP, kích hoạt procaspase-9.'],
 ['receptor', 'Phức hợp TNF với ba chuỗi thụ thể'],
-['pore', 'Một lỗ chân lông do Bax tạo ra ở màng ngoài của ty thể.']
+['pore', 'Một lỗ màng do Bax tạo ra ở màng ngoài ty thể.']
 ], 'wheel', [
 'Nó hình thành trong bào tương sau khi ty thể đã giải phóng một chất nào đó.',
 'Nó là một nền tảng, không phải là một loại enzyme.'
@@ -1002,8 +1002,8 @@ T.pick('ap.apoptosome', 'Apoptosome là gì?', [
 }
 }));
 register(comparison({
-id: 'cmp-fission-fusion', title: 'Phân chia hay hợp nhất', subtitle: 'Cách ty thể phân chia và hợp nhất: các gTPase, các lớp màng và mục đích của từng quá trình',
-a: { short: 'Phân hạch', label: 'Phân chia ty thể' }, b: { short: 'Hợp nhất', label: 'Sự hợp nhất ty thể' },
+id: 'cmp-fission-fusion', title: 'Phân chia hay hợp nhất', subtitle: 'Cách ty thể phân chia và hợp nhất: các GTPase, các lớp màng và mục đích của từng quá trình',
+a: { short: 'Phân đôi', label: 'Phân đôi ty thể' }, b: { short: 'Hợp nhất', label: 'Sự hợp nhất ty thể' },
 summary: 'Phân chia: Drp1, được Mff và Fis1 tuyển dụng, siết chặt vòng dẫn động bằng GTP và phân chia bào quan. Hợp nhất: các mitofusin kết nối màng ngoài và Opa1 kết nối màng trong.',
 prompts: function (T) {
 var md1 = reaction('mitodyn', 'md1'), md2 = reaction('mitodyn', 'md2'), md3 = reaction('mitodyn', 'md3');
@@ -1027,9 +1027,9 @@ T.pick('ff.opa1', 'Opa1 hợp nhất với màng nào?', [
 ['inner', 'Màng trong của ty thể'], ['outer', 'Màng ngoài của ty thể'], ['plasma', 'Màng sinh chất']
 ], 'inner', [
 'Các màng ngoài đã liên kết với nhau khi nó hoạt động.',
-'Nó cũng định hình các mào xương.'
+'Nó cũng định hình các mào ty thể (cristae).'
 ], note('enzyme', 'opa1')),
-T.pick('ff.good', 'Phản ứng phân hạch có ích lợi gì?', [
+T.pick('ff.good', 'Sự phân đôi ty thể có lợi ích gì?', [
 ['qc', 'Cắt bỏ phần bị hư hỏng để thực hiện quá trình tự thực bào ty thể, và tạo ra nhiều ty thể hơn.'],
 ['share', 'Trộn protein và mtDNA của hai ty thể'],
 ['pyr', 'Cho phép pyruvate đi qua màng ngoài']
@@ -1080,7 +1080,7 @@ T.ab('qc.one', 'Loại hạt tải nào vận chuyển từng electron một?', 
 ], 'Cytochrome c mang một electron: sắt heme của nó chuyển từ Fe³⁺ sang Fe²⁺ và ngược lại. Ubiquinone nhận hai electron và hai proton để trở thành ubiquinol.'),
 T.ab('qc.apop', 'Chất vận chuyển nào được giải phóng từ ty thể như một tín hiệu cho quá trình apoptosis?', expect('cmp-q-cytc apoptosis', apop, 'b'), [
 'Khi vào trong bào tương, nó sẽ kết hợp với Apaf-1.',
-'Các lỗ chân lông của Bax ở màng ngoài cho phép nó thoát ra ngoài.'
+'Các lỗ màng do Bax tạo ra ở màng ngoài cho phép cytochrome c thoát ra.'
 ], note('molecule', 'cytcrel')),
 T.sort('qc.sort', 'Mỗi câu tuyên bố phù hợp với hãng vận chuyển nào?', [
 ['tail', 'Đuôi isoprenoid', 'a'], ['heme', 'Sắt heme, Fe²⁺ và Fe³⁺', 'b'], ['two', 'Mang hai electron và hai proton.', 'a'],
@@ -1143,28 +1143,28 @@ return { intro: spec.subtitle, summary: spec.summary, prompts: prompts };
 return { id: spec.id, title: spec.title, subtitle: spec.subtitle, group: GROUP, count: spec.moves.length, fixedOrder: true, summary: spec.summary, build: build };
 }
 register(walkthrough({
-id: 'mech-aldolase', title: 'Aldolase: Bazơ Schiff', subtitle: 'Cách lysine tại enzyme giúp phân cắt đường sáu carbon thành hai phân tử ba carbon',
+id: 'mech-aldolase', title: 'Aldolase: Base Schiff', subtitle: 'Cách lysine tại enzyme giúp phân cắt đường sáu carbon thành hai phân tử ba carbon',
 summary: 'Aldolase giữ đường dưới dạng bazơ Schiff lysine, một chất nhận electron cho phép liên kết giữa carbon 3 và 4 bị phá vỡ: fructose 1,6-bisphosphate tạo ra glyceraldehyde 3-phosphate và dihydroxyacetone phosphate.',
 start: fig('f16bp', 'Fructose 1,6-bisphosphate'),
 moves: [
 {
 id: 'al.1', text: 'Fructose 1,6-bisphosphate liên kết với nhóm ketone ở vị trí carbon 2 bên cạnh lysine tại vị trí hoạt động. Điều gì sẽ xảy ra tiếp theo?',
 right: 'Amin lysine tấn công nhóm carbonyl ở carbon 2 và, sau khi nước tách ra, tạo thành bazơ Schiff được proton hóa (một iminium).',
-wrong: ['Một thiolat cysteine tấn công nhóm phosphate trên carbon 1 và loại bỏ nó.', NADPLUS + ' lấy một hydride từ cacbon 2'],
-hints: ['Enzyme sẽ tạo liên kết cộng hóa trị với chất nền trước tiên.', 'Nhóm mới là một liên kết đôi cacbon-nitơ với enzyme.'],
+wrong: ['Một thiolat cysteine tấn công nhóm phosphate trên carbon 1 và loại bỏ nó.', NADPLUS + ' lấy một hydride từ carbon 2'],
+hints: ['Enzyme sẽ tạo liên kết cộng hóa trị với chất nền trước tiên.', 'Nhóm mới là một liên kết đôi carbon-nitơ với enzyme.'],
 explain: 'Aldolase loại I hoạt động thông qua liên kết Schiff cộng hóa trị: nguyên tử nitơ của lysine tạo thành liên kết C=N⁺ với carbon số 2, biến carbon đó thành nơi nhận electron. (Aldolase loại II của vi khuẩn và nấm sử dụng ion kẽm cho cùng chức năng này.)'
 },
 {
 id: 'al.2', text: 'Cấu trúc Schiff base đã được proton hóa. Điều gì sẽ xảy ra tiếp theo?',
-right: 'Một bazơ loại bỏ proton từ nhóm hydroxyl của cacbon 4 và liên kết giữa cacbon 3 và 4 bị phá vỡ, giải phóng glyceraldehyde 3-phosphate',
-wrong: ['Một bazơ loại bỏ một proton từ cacbon 1 và liên kết giữa cacbon 1 và 2 bị phá vỡ, giải phóng một nhóm phosphat.', 'Nước tấn công carbon số 2 và bazơ Schiff bị thủy phân trở lại thành đường tự do.'],
+right: 'Một bazơ loại bỏ proton từ nhóm hydroxyl của carbon 4 và liên kết giữa carbon 3 và 4 bị phá vỡ, giải phóng glyceraldehyde 3-phosphate',
+wrong: ['Một bazơ loại bỏ một proton từ carbon 1 và liên kết giữa carbon 1 và 2 bị phá vỡ, giải phóng một nhóm phosphat.', 'Nước tấn công carbon số 2 và bazơ Schiff bị thủy phân trở lại thành đường tự do.'],
 hints: ['Đây là phản ứng ngược lại của phản ứng cộng aldol.', 'Các electron của liên kết bị phá vỡ sẽ di chuyển về phía nguyên tử nitơ mang điện tích dương.'],
 explain: 'Bước phản ứng retro-aldol: các electron của liên kết C3-C4 bị phá vỡ chảy vào iminium, tạo thành enamine của nửa ba carbon vẫn còn trên enzyme, và các carbon từ 4 đến 6 tách ra dưới dạng glyceraldehyde 3-phosphate.',
 after: fig('g3p', 'Glyceraldehyde 3-phosphate để lại')
 },
 {
-id: 'al.3', text: 'Enamin ba cacbon vẫn còn liên kết với lysine. Điều gì sẽ xảy ra tiếp theo?',
-right: 'Enamin bị proton hóa tại cacbon 3, tạo lại iminium (bazơ Schiff), lúc này là dihydroxyacetone phosphate',
+id: 'al.3', text: 'Enamin ba carbon vẫn còn liên kết với lysine. Điều gì sẽ xảy ra tiếp theo?',
+right: 'Enamin bị proton hóa tại carbon 3, tạo lại iminium (bazơ Schiff), lúc này là dihydroxyacetone phosphate',
 wrong: ['Enamin bị oxy hóa bởi ' + NADPLUS + ' thành thioeste', 'Enamin mất đi nhóm phosphat dưới dạng phosphat vô cơ.'],
 hints: ['Enamin là thành phần giàu electron; nó thu nhận những electron mà bazơ đã lấy đi trước đó.', 'Không có chất đồng yếu tố nào tham gia vào bất kỳ giai đoạn nào của enzyme này.'],
 explain: 'Sự proton hóa enamine tại carbon 3 khôi phục lại cấu trúc Schiff base, lần này với nhóm ketose ba carbon vẫn còn gắn với lysine.'
@@ -1188,28 +1188,28 @@ explain: 'Iminium mang điện tích dương hút electron mạnh hơn nhiều s
 }));
 register(walkthrough({
 id: 'mech-tpi', title: 'Triose phosphate isomerase: enediol', subtitle: 'Cách nhóm carbonyl chuyển từ carbon số 2 sang carbon số 1 thông qua cis-enediol',
-summary: 'Triose phosphate isomerase chuyển nhóm carbonyl từ carbon 2 sang carbon 1 thông qua cis-enediol, với glutamate làm bazơ và histidine làm axit, và một vòng xoắn giữ cho chất trung gian không bị mất nhóm phosphate.',
+summary: 'Triose phosphate isomerase chuyển nhóm carbonyl từ carbon 2 sang carbon 1 thông qua cis-enediol, với glutamate làm bazơ và histidine làm acid, và một vòng xoắn giữ cho chất trung gian không bị mất nhóm phosphate.',
 start: fig('dhap', 'Dihydroxyacetone phosphate'),
 moves: [
 {
 id: 'tp.1', text: 'Dihydroxyacetone phosphate liên kết. Điều gì sẽ xảy ra tiếp theo?',
-right: 'Một glutamat ở vị trí hoạt động loại bỏ một proton từ carbon 1, trong khi một histidine phân cực nhóm carbonyl của carbon 2.',
-wrong: ['Photphat được chuyển lên enzyme.', 'Nước cộng vào cacbonyl cacbonyl ở vị trí cacbon 2 để tạo thành hydrat.'],
-hints: ['Nguyên tử carbon liền kề với nhóm carbonyl có các proton mà một bazơ có thể lấy đi.', 'Axit và bazơ cùng hoạt động ở hai đầu của liên kết C1-C2.'],
-explain: 'Glutamate là bazơ chung; việc lấy proton từ carbon 1 tạo ra enolate, mà histidine ổn định bằng cách proton hóa oxy cacbonyl.'
+right: 'Một glutamate ở vị trí hoạt động loại bỏ một proton từ carbon 1, trong khi một histidine phân cực nhóm carbonyl của carbon 2.',
+wrong: ['Photphat được chuyển lên enzyme.', 'Nước cộng vào carbonyl carbonyl ở vị trí carbon 2 để tạo thành hydrat.'],
+hints: ['Nguyên tử carbon liền kề với nhóm carbonyl có các proton mà một bazơ có thể lấy đi.', 'Acid và bazơ cùng hoạt động ở hai đầu của liên kết C1-C2.'],
+explain: 'Glutamate là bazơ chung; việc lấy proton từ carbon 1 tạo ra enolate, mà histidine ổn định bằng cách proton hóa oxy carbonyl.'
 },
 {
 id: 'tp.2', text: 'Nguyên tử proton đã rời khỏi nguyên tử carbon 1. Chất trung gian nào được hình thành?',
-right: 'Một cis-enediol (enediolate), với liên kết đôi giữa cacbon 1 và 2 và một nhóm hydroxyl trên mỗi nguyên tử cacbon.',
+right: 'Một cis-enediol (enediolate), với liên kết đôi giữa carbon 1 và 2 và một nhóm hydroxyl trên mỗi nguyên tử carbon.',
 wrong: ['Một liên kết Schiff giữa chất nền và lysine', 'Methylglyoxal, sau khi phosphat bị loại bỏ'],
 hints: ['Cả hai nguyên tử oxy giờ đều đã được chuyển hóa thành nhóm hydroxyl.', 'Nó là chất trung gian phổ biến giữa ketose và aldose.'],
 explain: 'Enediol có liên kết đôi C1=C2 với nhóm hydroxyl trên mỗi nguyên tử carbon; nó là điểm trung gian giữa dihydroxyacetone phosphate (nhóm ketone ở carbon 2) và glyceraldehyde 3-phosphate (nhóm aldehyde ở carbon 1).'
 },
 {
 id: 'tp.3', text: 'Enediol đã nằm trong vị trí hoạt động. Điều gì sẽ xảy ra tiếp theo?',
-right: 'Nguyên tử glutamat nhường proton của nó cho cacbon 2 trong khi nhóm hydroxyl ở cacbon 1 nhường proton của nó, do đó tạo thành anđehit ở cacbon 1.',
-wrong: ['ATP phosphoryl hóa nhóm hydroxyl ở carbon 2.', NADPLUS + ' oxy hóa cacbon 1 thành cacboxylat'],
-hints: ['Cùng một bazơ đó giờ lại hoạt động như một axit, tác dụng lên nguyên tử cacbon còn lại.', 'Không có chất đồng yếu tố nào tham gia vào bất kỳ giai đoạn nào của enzyme này.'],
+right: 'Nguyên tử glutamate nhường proton của nó cho carbon 2 trong khi nhóm hydroxyl ở carbon 1 nhường proton của nó, do đó tạo thành anđehit ở carbon 1.',
+wrong: ['ATP phosphoryl hóa nhóm hydroxyl ở carbon 2.', NADPLUS + ' oxy hóa carbon 1 thành carboxylate'],
+hints: ['Cùng một bazơ đó giờ lại hoạt động như một acid, tác dụng lên nguyên tử carbon còn lại.', 'Không có chất đồng yếu tố nào tham gia vào bất kỳ giai đoạn nào của enzyme này.'],
 explain: 'Glyceraldehyde 3-phosphate được hình thành: nhóm carbonyl đã chuyển từ carbon 2 sang carbon 1 (' + equation('glycolysis', 'tpi') + ').',
 after: fig('g3p', 'Glyceraldehyde 3-phosphate')
 },
@@ -1217,7 +1217,7 @@ after: fig('g3p', 'Glyceraldehyde 3-phosphate')
 id: 'tp.4', text: 'Tại sao vòng xoắn của enzyme lại khép lại trên vị trí hoạt động trong quá trình phản ứng?',
 right: 'Để ngăn enediol phosphate loại bỏ nhóm phosphate của nó, điều này sẽ tạo ra methylglyoxal độc hại.',
 wrong: ['Để ngăn oxy xâm nhập, vì chất trung gian là một gốc tự do.', 'Để giữ lại lượng ATP cần thiết cho phản ứng.'],
-hints: ['Chất trung gian có một nhóm rời đi ngay cạnh liên kết đôi của nó.', 'Phản ứng phụ tạo ra một hợp chất hai cacbonyl độc hại và photphat vô cơ.'],
+hints: ['Chất trung gian có một nhóm rời đi ngay cạnh liên kết đôi của nó.', 'Phản ứng phụ tạo ra một hợp chất hai carbonyl độc hại và photphat vô cơ.'],
 explain: 'Ở dạng tự do trong dung dịch, enediol phosphate sẽ mất nhóm phosphate để tạo thành methylglyoxal; vòng khép kín giữ nhóm phosphate và khiến cho quá trình đồng phân hóa gần như là kết quả duy nhất.'
 },
 {
@@ -1231,21 +1231,21 @@ explain: 'Ở trạng thái cân bằng, khoảng 96% hỗn hợp là dihydroxya
 }));
 register(walkthrough({
 id: 'mech-gapdh', title: 'GAPDH: thioester, rồi đến acyl phosphate', subtitle: 'Cách phản ứng oxy hóa cung cấp năng lượng để tạo liên kết phosphate giàu năng lượng',
-summary: 'GAPDH oxy hóa aldehyd thành thioeste trên cysteine của nó, khử NAD⁺, và sau đó cho phép phosphat (không phải nước) lấy nhóm acyl, do đó năng lượng của quá trình oxy hóa được giữ lại trong 1,3-bisphosphoglycerate.',
+summary: 'GAPDH oxy hóa aldehyde thành thioeste trên cysteine của nó, khử NAD⁺, và sau đó cho phép phosphat (không phải nước) lấy nhóm acyl, do đó năng lượng của quá trình oxy hóa được giữ lại trong 1,3-bisphosphoglycerate.',
 start: fig('g3p', 'Glyceraldehyde 3-phosphate'),
 moves: [
 {
 id: 'gd.1', text: 'Glyceraldehyde 3-phosphate liên kết bên cạnh ' + NADPLUS + 'Điều gì sẽ xảy ra tiếp theo?',
-right: 'Một nhóm thiol cysteine tại vị trí hoạt động tấn công nguyên tử cacbon của aldehyd, tạo thành thiohemiacetal.',
-wrong: ['Photphat vô cơ tấn công trực tiếp vào cacbon của anđehit.', NADPLUS + ' phosphoryl hóa aldehyd'],
+right: 'Một nhóm thiol cysteine tại vị trí hoạt động tấn công nguyên tử carbon của aldehyde, tạo thành thiohemiacetal.',
+wrong: ['Photphat vô cơ tấn công trực tiếp vào carbon của anđehit.', NADPLUS + ' phosphoryl hóa aldehyde'],
 hints: ['Enzyme sẽ tạo liên kết cộng hóa trị với chất nền trước tiên.', 'Iodoacetate tiêu diệt enzyme này bằng cách alkyl hóa nhóm tấn công.'],
 explain: 'Thiohemiacetal liên kết carbon 1 với cysteine của enzyme; chất trung gian cộng hóa trị này cho phép thu giữ năng lượng oxy hóa trong các bước tiếp theo.'
 },
 {
 id: 'gd.2', text: 'Thiohemiacetal được hình thành. Điều gì sẽ xảy ra tiếp theo?',
-right: 'Một nguyên tử hydride từ cacbon 1 được chuyển đến ' + NADPLUS + ', để lại một acyl thioester trên enzyme và NADH',
-wrong: ['Thiohemiacetal mất nước để tạo thành thioeste mà không thay đổi trạng thái oxy hóa.', 'FAD lấy hai nguyên tử hydro từ cacbon 1 và 2.'],
-hints: ['Đây là bước oxy hóa, và chất mang là nicotinamide.', 'Sản phẩm là một nhóm acyl được giữ dưới dạng thioeste, chứ không phải là một axit tự do.'],
+right: 'Một nguyên tử hydride từ carbon 1 được chuyển đến ' + NADPLUS + ', để lại một acyl thioester trên enzyme và NADH',
+wrong: ['Thiohemiacetal mất nước để tạo thành thioeste mà không thay đổi trạng thái oxy hóa.', 'FAD lấy hai nguyên tử hydro từ carbon 1 và 2.'],
+hints: ['Đây là bước oxy hóa, và chất mang là nicotinamide.', 'Sản phẩm là một nhóm acyl được giữ dưới dạng thioeste, chứ không phải là một acid tự do.'],
 explain: 'Anđehit bị oxy hóa thành nhóm acyl, nhưng năng lượng của nó được giữ lại dưới dạng thioeste năng lượng cao thay vì bị mất đi dưới dạng nhiệt; các electron chuyển đến ' + NADPLUS + '.'
 },
 {
@@ -1257,7 +1257,7 @@ explain: 'Chất mang bị khử được thay thế bằng chất mang bị oxy
 },
 {
 id: 'gd.4', text: 'Acyl thioeste đã sẵn sàng. Bước tiếp theo là gì?',
-right: 'Photphat vô cơ tấn công cacbon thioeste, giải phóng 1,3-bisphosphoglycerat (một acyl photphat) và cysteine tự do.',
+right: 'Photphat vô cơ tấn công carbon thioeste, giải phóng 1,3-bisphosphoglycerat (một acyl photphat) và cysteine tự do.',
 wrong: ['Nước thủy phân thioeste, giải phóng 3-phosphoglycerate', 'ADP tấn công thioester, tạo ra ATP trực tiếp.'],
 hints: ['Phản ứng photphoryl hóa, không phải thủy phân.', 'Sản phẩm vẫn giữ liên kết năng lượng cao, hiện tại nằm trên nguyên tử carbon số 1.'],
 explain: 'Photphat gắn với nhóm acyl: ' + equation('glycolysis', 'gapdh') + 'Acyl phosphate mang năng lượng đến phosphoglycerate kinase, enzyme này sẽ tạo ra ATP từ năng lượng đó.',
@@ -1275,14 +1275,14 @@ explain: 'Acyl arsenat bị phân hủy trước khi phosphoglycerate kinase có
 register(walkthrough({
 id: 'mech-pdc', title: 'Phức hợp pyruvate dehydrogenase: E1, E2, E3', subtitle: 'Năm đồng yếu tố theo thứ tự: TPP, lipoamide, coenzyme A, FAD và NAD⁺',
 summary: 'TPP ở E1 khử carboxyl pyruvate, lipoamide ở E2 mang và oxy hóa hai nguyên tử carbon rồi chuyển chúng cho coenzyme A, và FAD sau đó NAD⁺ ở E3 mang các electron đi: pyruvate + CoA + NAD⁺ tạo ra acetyl-CoA, CO₂ và NADH.',
-start: fig('pyruvate', 'Pyruvat'),
+start: fig('pyruvate', 'Pyruvate'),
 moves: [
 {
 id: 'pd.1', text: 'Pyruvate đi đến E1, nơi chứa thiamine pyrophosphate (TPP). Điều gì sẽ xảy ra tiếp theo?',
-right: 'Anion cacbon TPP (ylide) tấn công nhóm cacbonyl cacbon 2 của pyruvat, và sản phẩm cộng hợp bị mất đi ' + CO2 + ', để lại hydroxyethyl-TPP',
-wrong: ['Lipoamide tấn công trực tiếp pyruvate và giải phóng ' + CO2, NADPLUS + ' oxy hóa pyruvat thành axetat và ' + CO2],
+right: 'Anion carbon TPP (ylide) tấn công nhóm carbonyl carbon 2 của pyruvate, và sản phẩm cộng hợp bị mất đi ' + CO2 + ', để lại hydroxyethyl-TPP',
+wrong: ['Lipoamide tấn công trực tiếp pyruvate và giải phóng ' + CO2, NADPLUS + ' oxy hóa pyruvate thành axetat và ' + CO2],
 hints: ['Vòng thiazolium của coenzyme có thể mất một proton và trở thành carbanion.', 'Nguyên tử carbon rời đi chính là nguyên tử carbon của nhóm carboxyl.'],
-explain: 'TPP là đồng yếu tố của mọi phản ứng khử cacbon của axit α-keto: vòng thiazolium của nó ổn định anion cacbon còn lại sau phản ứng. ' + CO2 + ' lá, tạo ra hydroxyethyl-TPP trên E1.'
+explain: 'TPP là đồng yếu tố của mọi phản ứng khử carbon của acid α-keto: vòng thiazolium của nó ổn định anion carbon còn lại sau phản ứng. ' + CO2 + ' lá, tạo ra hydroxyethyl-TPP trên E1.'
 },
 {
 id: 'pd.2', text: 'Hydroxyethyl-TPP nằm trên E1, và nhánh lipoyl dài của E2 xoay vào. Điều gì sẽ xảy ra tiếp theo?',
@@ -1325,7 +1325,7 @@ id: 'ac.1', text: 'Citrate liên kết với aconitase. Điều gì giữ nó l�
 right: 'Nhóm hydroxyl và nhóm carboxylate của nó liên kết với sắt của cụm [4Fe-4S] không có phối tử cysteine.',
 wrong: ['Một bazơ Schiff với lysine', 'Ion magiê liên kết với ATP'],
 hints: ['Enzyme này có một cụm kim loại, nhưng nó không có chức năng vận chuyển electron.', 'Một nguyên tử sắt trong cụm có thể tự do liên kết với chất nền.'],
-explain: 'Aconitase là một loại enzyme sắt-lưu huỳnh không tham gia vào phản ứng oxy hóa khử: nguyên tử sắt lộ ra trong cụm hoạt động như một axit Lewis giữ chặt chất nền và giúp nhóm hydroxyl tách ra.'
+explain: 'Aconitase là một loại enzyme sắt-lưu huỳnh không tham gia vào phản ứng oxy hóa khử: nguyên tử sắt lộ ra trong cụm hoạt động như một acid Lewis giữ chặt chất nền và giúp nhóm hydroxyl tách ra.'
 },
 {
 id: 'ac.2', text: 'Citrate được giữ lại trên cụm. Điều gì sẽ xảy ra tiếp theo?',
@@ -1417,7 +1417,7 @@ explain: 'Các electron bị phân tách: cytochrome c chỉ nhận một electr
 id: 'qc.2', text: 'Ubiquinol đã mất một electron và cả hai proton, để lại một semiquinone ở Qₒ. Electron thứ hai sẽ đi đâu?',
 right: 'Quá trình này diễn ra theo chiều ngược lại, thông qua các heme bₗ và bₕ, đến một ubiquinone liên kết tại vị trí Qᵢ ở phía chất nền, tạo thành một semiquinone tại đó.',
 wrong: ['Nó cũng đi đến cytochrome c, thông qua trung tâm Rieske.', 'Nó làm giảm ' + O2 + ' để tưới nước'],
-hints: ['Phức hợp này có hai nhóm heme b trải dài qua màng tế bào.', 'Một vị trí quinone thứ hai hướng về phía ma trận.'],
+hints: ['Phức hợp này có hai nhóm heme b trải dài qua màng tế bào.', 'Một vị trí quinone thứ hai hướng về phía chất nền ty thể.'],
 explain: 'Electron thứ hai đi qua màng tế bào thông qua hai nhóm heme b và khử một nửa ubiquinone đang chờ ở vị trí Qᵢ; ubiquinone bị oxy hóa ở vị trí Qₒ rời đi.'
 },
 {
@@ -1431,7 +1431,7 @@ explain: 'Ubiquinol thứ hai lặp lại một nửa chu trình đầu tiên: m
 id: 'qc.4', text: 'Electron thứ hai của nó đi qua các heme b đến vị trí Qᵢ. Điều gì xảy ra ở đó?',
 right: 'Semiquinone tại Qᵢ lấy electron và hai proton từ chất nền, trở thành ubiquinol, sau đó tái gia nhập nhóm.',
 wrong: ['Semiquinone trả lại electron cho Qₒ', 'Semiquinone tách ra dưới dạng gốc tự do.'],
-hints: ['Hai lần giảm một nửa sẽ tạo thành một lần giảm toàn phần.', 'Các proton này đến từ phía ma trận.'],
+hints: ['Hai lần giảm một nửa sẽ tạo thành một lần giảm toàn phần.', 'Các proton này đến từ phía chất nền ty thể.'],
 explain: 'Semiquinone Qᵢ bị khử thành ubiquinol, lấy đi hai proton từ chất nền, do đó một trong hai ubiquinol bị oxy hóa đã được tạo thành lại.',
 after: fig('ubiquinol', 'Ubiquinol được sản xuất lại tại Qᵢ')
 },
@@ -1447,27 +1447,27 @@ explain: 'Hai phân tử ubiquinol đi vào, một phân tử đi ra: kết qu�
 register(walkthrough({
 id: 'mech-betaox', title: 'Beta-oxidation: những bước đầu tiên', subtitle: 'Từ acid béo tự do đến acetyl-CoA đầu tiên: hoạt hóa, hệ vận chuyển carnitine và bốn bước của một chu kỳ',
 summary: 'Kích hoạt, vận chuyển vào, sau đó oxy hóa (FAD), hydrat hóa, oxy hóa (NAD⁺) và cắt (thiolase): mỗi chu trình tạo ra một FADH₂, một NADH, một acetyl-CoA và một acyl-CoA ngắn hơn hai nguyên tử carbon.',
-start: fig('fattyacid', 'Một axit béo'),
+start: fig('fattyacid', 'Một acid béo'),
 moves: [
 {
-id: 'bo.1', text: 'Một axit béo đi đến màng ngoài của ty thể. Điều gì xảy ra đầu tiên?',
+id: 'bo.1', text: 'Một acid béo đi đến màng ngoài của ty thể. Điều gì xảy ra đầu tiên?',
 right: 'Acyl-CoA synthetase kết hợp nó với coenzyme A thông qua một acyl-adenylate, sử dụng ATP để tạo ra AMP và PPᵢ.',
-wrong: ['Carnitine liên kết với axit tự do và vận chuyển nó vào bên trong.', 'FAD loại bỏ hai nguyên tử hydro khỏi axit tự do'],
-hints: ['Trước tiên, cần phải chuyển hóa axit thành thioeste.', 'Hai liên kết năng lượng cao của ATP bị tiêu hao.'],
+wrong: ['Carnitine liên kết với acid tự do và vận chuyển nó vào bên trong.', 'FAD loại bỏ hai nguyên tử hydro khỏi acid tự do'],
+hints: ['Trước tiên, cần phải chuyển hóa acid thành thioeste.', 'Hai liên kết năng lượng cao của ATP bị tiêu hao.'],
 explain: 'Activation: ' + equation('betaox', 'acs') + 'Acyl-adenylate là chất trung gian; việc tách PPᵢ thúc đẩy bước phản ứng tiến lên.',
-after: fig('acylcoa', 'Axit béo acyl-CoA')
+after: fig('acylcoa', 'Acid béo acyl-CoA')
 },
 {
 id: 'bo.2', text: 'Fattyline acyl-CoA nằm trong bào tương, nhưng quá trình beta-oxy hóa diễn ra trong chất nền. Điều gì sẽ xảy ra tiếp theo?',
 right: 'Carnitine palmitoyltransferase I (CPT I) thay thế CoA bằng carnitine; acyl-carnitine đi qua màng trong và CPT II tái tạo acyl-CoA trong chất nền.',
 wrong: ['Acyl-CoA khuếch tán thẳng qua màng trong.', 'Nhóm acyl được chuyển giao cho protein mang acyl.'],
 hints: ['Màng trong không cho phép acyl-CoA đi qua.', 'Một phân tử vận chuyển nhỏ mang nhóm acyl đi và quay trở lại mà không mang theo gì.'],
-explain: 'Cơ chế vận chuyển carnitine: CPT I nằm trên màng ngoài, translocase nằm ở màng trong và CPT II nằm ở phía màng trong; CPT I là điểm kiểm soát chính của quá trình oxy hóa axit béo.'
+explain: 'Cơ chế vận chuyển carnitine: CPT I nằm trên màng ngoài, translocase nằm ở màng trong và CPT II nằm ở phía màng trong; CPT I là điểm kiểm soát chính của quá trình oxy hóa acid béo.'
 },
 {
-id: 'bo.3', text: 'Acyl-CoA nằm trong ma trận. Phản ứng đầu tiên của vòng này là gì?',
-right: 'Acyl-CoA dehydrogenase loại bỏ hai nguyên tử hydro từ các nguyên tử cacbon α và β, tạo thành liên kết đôi trans và ' + FADH2,
-wrong: ['Nước được thêm vào dọc theo chuỗi bên cạnh thioester', NADPLUS + ' oxy hóa cacbon β thành xeton'],
+id: 'bo.3', text: 'Acyl-CoA nằm trong chất nền ty thể. Phản ứng đầu tiên của vòng này là gì?',
+right: 'Acyl-CoA dehydrogenase loại bỏ hai nguyên tử hydro từ các nguyên tử carbon α và β, tạo thành liên kết đôi trans và ' + FADH2,
+wrong: ['Nước được thêm vào dọc theo chuỗi bên cạnh thioester', NADPLUS + ' oxy hóa carbon β thành xeton'],
 hints: ['Bước oxy hóa đầu tiên tạo ra liên kết đôi, giống như hoạt động của succinate dehydrogenase.', 'Chất mang là một loại flavin.'],
 explain: equation('betaox', 'acadh') + 'Các electron đi qua ETF đến ubiquinone.',
 after: fig('enoylcoa', 'trans-Δ²-Enoyl-CoA')
@@ -1477,22 +1477,22 @@ id: 'bo.4', text: 'Trans-Δ²-Enoyl-CoA được hình thành. Điều gì sẽ 
 right: 'Enoyl-CoA hydratase thêm nước vào liên kết đôi, tạo ra L-β-hydroxyacyl-CoA.',
 wrong: ['Thiolase cắt chuỗi tại liên kết đôi.', 'FAD tạo ra liên kết đôi thứ hai'],
 hints: ['Đây là một bước tương tự như hoạt động của enzyme fumarase trong chu trình TCA.', 'Không có sự thay đổi về trạng thái oxy hóa.'],
-explain: equation('betaox', 'enoylh') + 'Nhóm hydroxyl nằm trên nguyên tử cacbon β với cấu hình lập thể L.',
+explain: equation('betaox', 'enoylh') + 'Nhóm hydroxyl nằm trên nguyên tử carbon β với cấu hình lập thể L.',
 after: fig('hydroxyacylcoa', 'L-β-Hydroxyacyl-CoA')
 },
 {
 id: 'bo.5', text: 'L-β-Hydroxyacyl-CoA được hình thành. Điều gì sẽ xảy ra tiếp theo?',
 right: 'L-Hydroxyacyl-CoA dehydrogenase oxy hóa nhóm β-hydroxyl thành ketone với ' + NADPLUS + ', tạo ra β-ketoacyl-CoA và NADH',
-wrong: ['Enoyl-CoA hydratase loại bỏ nước một lần nữa.', 'Coenzyme A tấn công nguyên tử cacbon β.'],
+wrong: ['Enoyl-CoA hydratase loại bỏ nước một lần nữa.', 'Coenzyme A tấn công nguyên tử carbon β.'],
 hints: ['Đây là một bước tương tự như bước của malate dehydrogenase trong chu trình TCA.', 'Chất mang là nicotinamide.'],
-explain: equation('betaox', 'hadh') + 'Cacbon β lúc này là một xeton, sẵn sàng bị tấn công.',
+explain: equation('betaox', 'hadh') + 'Carbon β lúc này là một xeton, sẵn sàng bị tấn công.',
 after: fig('ketoacylcoa', 'β-Ketoacyl-CoA')
 },
 {
 id: 'bo.6', text: 'β-Ketoacyl-CoA được hình thành. Điều gì sẽ xảy ra tiếp theo?',
 right: 'Thiolase: một coenzyme A thứ hai tấn công carbon β-keto, cắt đứt acetyl-CoA và để lại acyl-CoA ngắn hơn hai carbon.',
-wrong: ['Nước thủy phân thioeste thành axit tự do.', CO2 + ' được giải phóng từ cacbon β'],
-hints: ['Liên kết giữa các nguyên tử cacbon α và β bị đứt.', 'Nhóm tấn công là một thiol, không phải nước.'],
+wrong: ['Nước thủy phân thioeste thành acid tự do.', CO2 + ' được giải phóng từ carbon β'],
+hints: ['Liên kết giữa các nguyên tử carbon α và β bị đứt.', 'Nhóm tấn công là một thiol, không phải nước.'],
 explain: equation('betaox', 'thiolase') + 'Acyl-CoA rút ngắn sẽ quay trở lại quá trình oxy hóa đầu tiên, và chu trình này lặp lại cho đến khi chuỗi được sử dụng hết.',
 after: fig('acetylcoa', 'Acetyl-CoA')
 }

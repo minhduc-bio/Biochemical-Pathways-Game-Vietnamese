@@ -26,7 +26,7 @@ presets: [
 everything: 'everything-lipids'
 },
 {
-id: 'aminoacids', title: 'Axit amin', color: '#9CCBEA',
+id: 'aminoacids', title: 'Amino acid', color: '#9CCBEA',
 pathways: ['gluala', 'urea'],
 everything: 'everything-aminoacids'
 },
@@ -212,7 +212,7 @@ function lactateNames(r) {
 return glycolysisIds[r.id] ? glycolysisNames(r) : ['Lên men lactic', 'LAC'];
 }
 var pyeNames = numbered('Vận chuyển pyruvate', 'PYE');
-var mdyNames = numbered('Phân hạch và hợp nhất', 'MDY');
+var mdyNames = numbered('Phân đôi và hợp nhất', 'MDY');
 var ainNames = numbered('Apoptosis nội sinh', 'AIN');
 var aexNames = numbered('Apoptosis ngoại sinh', 'AEX');
 var ecpNames = numbered('Chất mang điện tử', 'ECP');
@@ -257,7 +257,7 @@ blocks: [
 { from: 'glycolysis', names: glycolysisNames, regions: false, patch: FORWARD_BESIDE },
 {
 from: 'gluconeogenesis', key: 'gng', share: shareGly(), place: { oaa: [SIDE, row(9)] }, skip: REVERSED,
-names: numbered('Quá trình tân tạo glucose', 'GNG'), regions: false, notes: false, patch: BYPASS_BESIDE
+names: numbered('Tân tạo glucose', 'GNG'), regions: false, notes: false, patch: BYPASS_BESIDE
 },
 {
 from: 'glycogen', key: 'glg', share: { g6p: 'g6p' }, names: numbered('Glycogen', 'GLG'), regions: false, notes: false,
@@ -349,7 +349,7 @@ var SUMMARY_LIPIDS = [
 ];
 var lipids = compose({
 id: 'everything-lipids', title: 'Tất cả: Lipid',
-subtitle: 'β-oxy hóa, sinh tổng hợp axit béo, desaturase, TAG/GPL và điều hòa ACC–CAT I trên một bản đồ',
+subtitle: 'β-oxy hóa, sinh tổng hợp acid béo, desaturase, TAG/GPL và điều hòa ACC–CAT I trên một bản đồ',
 tag: 'ALL', location: 'Tế bào chất, lưới nội chất và ty thể', color: '#B8CC8A',
 summary: SUMMARY_LIPIDS, scope: { type: 'category', id: 'lipids' },
 blocks: [
@@ -445,7 +445,7 @@ links: [
 extraNotes: [
 note('NADH và FADH₂ từ quá trình đường phân, chu trình TCA và quá trình beta-oxy hóa cung cấp nguyên liệu cho chuỗi phản ứng.', CHAIN.x + 20, 2170),
 note('Glycerol đi vào', FAO_DX + 150 - 100, FAO_DY + 440 + 120), note('quá trình đường phân tại DHAP', FAO_DX + 150 - 100, FAO_DY + 440 + 150),
-note('được giải phóng qua các lỗ chân lông Bax', CHAIN.x + 910 + 20, CHAIN.y - 30)
+note('được giải phóng qua các lỗ Bax', CHAIN.x + 910 + 20, CHAIN.y - 30)
 ]
 });
 everything.start = everything.start.filter(function (n) { return n !== 'pyrm'; });
@@ -455,7 +455,7 @@ MG.everything[p.id] = p;
 Object.defineProperty(MG.pathways, p.id, { value: p, enumerable: false, writable: false, configurable: true });
 });
 var NAMES = {
-glycolysis: glycolysisNames, lactate: lactateNames, ethanol: ethanolNames, gluconeogenesis: numbered('Quá trình tân tạo glucose', 'GNG'),
+glycolysis: glycolysisNames, lactate: lactateNames, ethanol: ethanolNames, gluconeogenesis: numbered('Tân tạo glucose', 'GNG'),
 glycogen: numbered('Glycogen', 'GLG'), pdhtca: oxidationNames, tca: tcaNames, full: oxidationNames, betaox: faoNames,
 etc: etcNames, etcsimple: etcSimpleNames, boxsimple: faoSimpleNames, etcpath: ecpNames, gpshuttle: gpsNames, masshuttle: masNames, antport: antNames, pyrentry: pyeNames,
 mitodyn: mdyNames, apopint: ainNames, apopext: aexNames, urea: ureNames, gluala: glaNames, fermentations: fermentationNames,
@@ -499,7 +499,7 @@ var LIPID_GRID = {
 var TRACK_OFFSETS = [0, 52, -52, 104, -104];
 var CROSS_LINKS = [
   { id: 'lnkPalmElo',  tier: 'primary',   role: 'transfer', fromMods: ['fas'],                 fromNode: 'palmitate',    exitSide: 'south', toMods: ['faelong'],   toNode: 'palmitate',    entrySide: 'west',  on: 'elo1',      twoWay: false, label: 'Palmitate 16:0 → kéo dài & khử bão hòa' },
-  { id: 'lnkPalmTag',  tier: 'primary',   role: 'transfer', fromMods: ['fas'],                 fromNode: 'palmitate',    exitSide: 'south', toMods: ['tag'],       toNode: 'fattyacid',    entrySide: 'east',  on: 'facs1',     twoWay: false, label: 'Axit béo → tổng hợp TAG/GPL' },
+  { id: 'lnkPalmTag',  tier: 'primary',   role: 'transfer', fromMods: ['fas'],                 fromNode: 'palmitate',    exitSide: 'south', toMods: ['tag'],       toNode: 'fattyacid',    entrySide: 'east',  on: 'facs1',     twoWay: false, label: 'Acid béo → tổng hợp TAG/GPL' },
   { id: 'lnkMalReg',   tier: 'primary',   role: 'reg',      fromMods: ['fas'],                 fromNode: 'malonylcoa',   exitSide: 'west',  toMods: ['lipidsreg'], toNode: 'malonylcoar',  entrySide: 'south', entryStub: [{ dx: -125, dy: 155 }], on: 'regacc3', twoWay: true, label: 'Điều hòa ACC – Mal-CoA – CAT I' },
   { id: 'lnkDesMech',  tier: 'primary',   role: 'mech',     fromMods: ['desatmech'],           fromNode: 'cytb5',        exitSide: 'north', toMods: ['faelong'],   toNode: 'oleate',       toPill: 'des9b', entrySide: 'south', entryStub: [{ dx: 110, dy: 120 }], on: 'etccyt', twoWay: false, label: 'Cơ chế 2e⁻ Cyt b₅ cho Desaturase ER' },
   { id: 'lnkTagCycle', tier: 'primary',   role: 'cycle',    fromMods: ['betaox'],              fromNode: 'tag',          exitSide: 'west',  toMods: ['tag'],       toNode: 'tag',          entrySide: 'west',  on: 'dgat1',     twoWay: true,  label: 'Tổng hợp TAG ↔ Lipolysis' },
@@ -902,7 +902,7 @@ function rebuildLipidsEverything() {
   var rec = composeGridParts(parts, {
     id: 'everything-lipids',
     title: base ? base.title : 'Tất cả: Lipid',
-    subtitle: base ? base.subtitle : 'β-oxy hóa, sinh tổng hợp axit béo, desaturase, TAG/GPL và điều hòa ACC–CAT I trên một bản đồ',
+    subtitle: base ? base.subtitle : 'β-oxy hóa, sinh tổng hợp acid béo, desaturase, TAG/GPL và điều hòa ACC–CAT I trên một bản đồ',
     tag: 'ALL',
     location: base ? base.location : 'Tế bào chất, lưới nội chất và ty thể',
     color: (cat && cat.color) || '#B8CC8A',

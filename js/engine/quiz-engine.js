@@ -152,32 +152,32 @@ var OXIDIZED = { nad: 'nadh', nadp: 'nadph', fad: 'fadh2', q: 'qh2' };
 var REDUCED = { nadh: 'nad', nadph: 'nadp', fadh2: 'fad', qh2: 'q' };
 var CARRIERS = ['nad', 'nadh', 'fad', 'fadh2', 'q', 'qh2', 'cytcox'];
 var VERBS = [
-{ re: /^(phosphoryl transfer|phosphorylation|pyrophosphoryl transfer)/, shape: '1:1', text: 'phosphoryl hóa {S} thành {P}' },
-{ re: /^(isomerization|epimerization|phosphoryl shift|cyclization)/, shape: '1:1', text: 'sắp xếp lại cấu trúc {S} thành {P}' },
-{ re: /^(oxidative decarboxylation|oxidation|oxidative deamination|water oxidation)/, shape: '1:1', text: 'oxi hóa {S} thành {P}' },
-{ re: /^(oxidative decarboxylation|oxidation|oxidative deamination)/, shape: '1:2', text: 'oxi hóa {S} thành {P1} và {P2}' },
-{ re: /^(reduction|reductive amination)/, shape: '1:1', text: 'khử {S} thành {P}' },
-{ re: /^(reduction|reductive amination)/, shape: '2:1', text: 'khử {S} thành {P}' },
-{ re: /^dehydration/, shape: '1:1', skip: ['h2o'], text: 'tách nước từ {S}, tạo ra {P}' },
-{ re: /^hydration/, shape: '1:1', skip: ['h2o'], text: 'cộng nước vào {S}, tạo ra {P}' },
-{ re: /^decarboxylation/, shape: '1:1', needsOut: 'co2', skip: ['co2'], text: 'tách một carbon từ {S} dưới dạng CO₂, tạo ra {P}' },
-{ re: /^carboxylation/, shape: '1:1', needsIn: 'co2', skip: ['co2'], text: 'cộng một carbon từ CO₂ vào {S}, tạo thành {P}' },
-{ re: /^carboxylation/, shape: '1:1', needsIn: 'hco3', skip: ['hco3'], text: 'cộng một carbon từ HCO₃⁻ vào {S}, tạo thành {P}' },
-{ re: /^carboxylation/, shape: '1:1', text: 'cộng một carbon vào {S}, tạo thành {P}' },
-{ re: /^transamination/, shape: '2:2', text: 'chuyển nhóm amin từ {S1} sang {S2}, tạo ra {P1} và {P2}' },
-{ re: /^transamination/, shape: '1:1', text: 'đổi nhóm amin lấy nhóm ceto, biến {S} thành {P}' },
-{ re: /^(hydrolysis|proteolysis|proteolytic)/, shape: '1:2', skip: ['h2o'], text: 'thủy phân {S} thành {P1} và {P2}' },
-{ re: /^(hydrolysis|proteolysis|proteolytic|dephosphorylation|gtpase action)/, shape: '1:1', skip: ['h2o'], text: 'thủy phân {S}, tạo ra {P}' },
-{ re: /^phosphorolysis/, shape: '1:1', needsIn: 'pi', skip: ['pi'], text: 'phân cắt {S} bằng phosphat, tạo ra {P}' },
-{ re: /^(thiolysis|cleavage)/, shape: '1:2', needsIn: 'coa', skip: ['coa'], text: 'phân cắt {S} bằng CoA-SH thành {P1} và {P2}' },
-{ re: /^(aldol cleavage|elimination|thiolysis|cleavage|phosphorolysis)/, shape: '1:2', text: 'phân cắt {S} thành {P1} và {P2}' },
-{ re: /^(cleavage|phosphorolysis)/, shape: '1:1', text: 'phân cắt {S}, tạo ra {P}' },
-{ re: /^(condensation|aldol condensation|amide bond|amidation|ring closure|complex assembly|carbamoyl transfer|glycosyl transfer|nucleotidyl transfer|transfer of|two-carbon transfer|amidotransfer)/, shape: '2:1', text: 'nối {S1} và {S2} thành {P}' },
-{ re: /^(condensation|aldol condensation)/, shape: '2:2', text: 'ngưng tụ {S1} và {S2}, tạo ra {P1} và {P2}' },
-{ re: /^photoexcitation/, shape: '1:1', needsIn: 'photon', skip: ['photon'], text: 'kích thích {S} thành {P} bằng năng lượng photon' },
-{ re: /^(electron transfer|reduction of o|release into the quinone)/, shape: '1:1', skip: CARRIERS, pump: true, text: 'thu nhận electron từ {S} và truyền tiếp, tạo ra {P}' },
-{ re: /^(atp synthesis|photophosphorylation)/, shape: '1:1', skip: ['pi', 'hplus'], text: 'tạo {P} từ {S} và Pᵢ' },
-{ re: /^(antiport|symport|transport|facilitated diffusion|movement|uptake|entry)/, shape: 'same', skip: ['hplus'], text: 'vận chuyển {S} qua màng' }
+{ re: /^(phosphoryl transfer|phosphorylation|pyrophosphoryl transfer|chuyển nhóm phosphoryl|phosphoryl hóa|chuyển nhóm pyrophosphoryl)/, shape: '1:1', text: 'phosphoryl hóa {S} thành {P}' },
+{ re: /^(isomerization|epimerization|phosphoryl shift|cyclization|đồng phân hóa|epime hóa|chuyển vị nhóm phosphoryl|đóng vòng)/, shape: '1:1', text: 'sắp xếp lại cấu trúc {S} thành {P}' },
+{ re: /^(oxidative decarboxylation|oxidation|oxidative deamination|water oxidation|khử carboxyl oxy hóa|oxy hóa|khử amin oxy hóa|oxy hóa nước)/, shape: '1:1', text: 'oxy hóa {S} thành {P}' },
+{ re: /^(oxidative decarboxylation|oxidation|oxidative deamination|khử carboxyl oxy hóa|oxy hóa|khử amin oxy hóa)/, shape: '1:2', text: 'oxy hóa {S} thành {P1} và {P2}' },
+{ re: /^(reduction|reductive amination|khử\b|amin hóa khử)/, shape: '1:1', text: 'khử {S} thành {P}' },
+{ re: /^(reduction|reductive amination|khử\b|amin hóa khử)/, shape: '2:1', text: 'khử {S} thành {P}' },
+{ re: /^(dehydration|khử nước)/, shape: '1:1', skip: ['h2o'], text: 'tách nước từ {S}, tạo ra {P}' },
+{ re: /^(hydration|hydrat hóa)/, shape: '1:1', skip: ['h2o'], text: 'cộng nước vào {S}, tạo ra {P}' },
+{ re: /^(decarboxylation|khử carboxyl\b)/, shape: '1:1', needsOut: 'co2', skip: ['co2'], text: 'tách một carbon từ {S} dưới dạng CO₂, tạo ra {P}' },
+{ re: /^(carboxylation|carboxyl hóa)/, shape: '1:1', needsIn: 'co2', skip: ['co2'], text: 'cộng một carbon từ CO₂ vào {S}, tạo thành {P}' },
+{ re: /^(carboxylation|carboxyl hóa)/, shape: '1:1', needsIn: 'hco3', skip: ['hco3'], text: 'cộng một carbon từ HCO₃⁻ vào {S}, tạo thành {P}' },
+{ re: /^(carboxylation|carboxyl hóa)/, shape: '1:1', text: 'cộng một carbon vào {S}, tạo thành {P}' },
+{ re: /^(transamination|chuyển amin)/, shape: '2:2', text: 'chuyển nhóm amin từ {S1} sang {S2}, tạo ra {P1} và {P2}' },
+{ re: /^(transamination|chuyển amin)/, shape: '1:1', text: 'đổi nhóm amin lấy nhóm keto, biến {S} thành {P}' },
+{ re: /^(hydrolysis|proteolysis|proteolytic|thủy phân|phân giải các protein|hoạt hóa bằng phân giải protein)/, shape: '1:2', skip: ['h2o'], text: 'thủy phân {S} thành {P1} và {P2}' },
+{ re: /^(hydrolysis|proteolysis|proteolytic|dephosphorylation|gtpase action|thủy phân|phân giải các protein|hoạt hóa bằng phân giải protein|khử phosphoryl hóa|hoạt tính thủy phân gtp|hoạt tính gtpase)/, shape: '1:1', skip: ['h2o'], text: 'thủy phân {S}, tạo ra {P}' },
+{ re: /^(phosphorolysis|phân cắt bằng p)/, shape: '1:1', needsIn: 'pi', skip: ['pi'], text: 'phân cắt {S} bằng phosphate, tạo ra {P}' },
+{ re: /^(thiolysis|cleavage|phân cắt)/, shape: '1:2', needsIn: 'coa', skip: ['coa'], text: 'phân cắt {S} bằng CoA-SH thành {P1} và {P2}' },
+{ re: /^(aldol cleavage|elimination|thiolysis|cleavage|phosphorolysis|phân cắt|tách loại|phosphorolysis)/, shape: '1:2', text: 'phân cắt {S} thành {P1} và {P2}' },
+{ re: /^(cleavage|phosphorolysis|phân cắt|phosphorolysis)/, shape: '1:1', text: 'phân cắt {S}, tạo ra {P}' },
+{ re: /^(condensation|aldol condensation|amide bond|amidation|ring closure|complex assembly|carbamoyl transfer|glycosyl transfer|nucleotidyl transfer|transfer of|two-carbon transfer|amidotransfer|ngưng tụ|hình thành liên kết amide|amid hóa|đóng vòng|lắp ráp phức hợp|chuyển nhóm|chuyển mảnh)/, shape: '2:1', text: 'nối {S1} và {S2} thành {P}' },
+{ re: /^(condensation|aldol condensation|ngưng tụ)/, shape: '2:2', text: 'ngưng tụ {S1} và {S2}, tạo ra {P1} và {P2}' },
+{ re: /^(photoexcitation|quang kích thích)/, shape: '1:1', needsIn: 'photon', skip: ['photon'], text: 'kích thích {S} thành {P} bằng năng lượng photon' },
+{ re: /^(electron transfer|reduction of o|release into the quinone|vận chuyển electron|khử o₂|giải phóng vào bể plastoquinone)/, shape: '1:1', skip: CARRIERS, pump: true, text: 'thu nhận electron từ {S} và truyền tiếp, tạo ra {P}' },
+{ re: /^(atp synthesis|photophosphorylation|tổng hợp atp|quang phosphoryl hóa)/, shape: '1:1', skip: ['pi', 'hplus'], text: 'tạo {P} từ {S} và Pᵢ' },
+{ re: /^(antiport|symport|transport|facilitated diffusion|movement|uptake|entry|đối vận chuyển|đồng vận chuyển|vận chuyển|khuếch tán|di chuyển|thu nhận|hormone khuếch tán)/, shape: 'same', skip: ['hplus'], text: 'vận chuyển {S} qua màng' }
 ];
 var SENTENCE_START = /^(It|Its|The|A|An|This|These|In|At|On|Once|When|After|Before|Because|Since|As|With|Without|Here|Each|Every|Both|Most|Many|Some|One|Two|Three|Only|Unlike|Like|If|Where|While|Then|There|Their|Nothing|Hydrolysis|Binding|Breakdown|Protons|Electrons|Small|Cells|Muscle|Liver|Brain|Plants|Animals|Adaptors|Lipases|Mitofusins)\b/;
 var BARE_VERB = /^[A-Z][a-z]+(?:[^s]s|zes|ses|ches|shes)$/;
@@ -259,14 +259,14 @@ if (spent) { return 'Phản ứng không thuận nghịch trong tế bào: năng
 if (madeIrr && subs.length) { return 'Phản ứng không thuận nghịch trong tế bào: liên kết giàu năng lượng của ' + joinNames(subs) + ' cung cấp năng lượng để tạo ' + cofName(MADE[madeIrr]) + '.'; }
 if (outs.indexOf('co2') >= 0) { return 'Phản ứng không thuận nghịch trong tế bào: CO₂ thoát ra không thể hoàn nguyên lại.'; }
 if (outs.indexOf('ppi') >= 0) { return 'Phản ứng không thuận nghịch trong tế bào: pyrophosphat giải phóng bị thủy phân ngay lập tức, kéo phản ứng dịch chuyển về phía trước.'; }
-if (/condensation|thioester/.test(base) && outs.indexOf('coa') >= 0) { return 'Phản ứng không thuận nghịch trong tế bào: sự thủy phân liên kết thioester kéo phản ứng dịch chuyển về phía trước.'; }
-if (/hydrolysis|phosphatase|gtpase|dephosphorylation/.test(base) && outs.indexOf('pi') >= 0) { return 'Phản ứng không thuận nghịch trong tế bào: sự giải phóng nhóm phosphat giải phóng thế năng rất lớn.'; }
-if (/hydrolysis|proteolysis|proteolytic/.test(base)) { return 'Phản ứng không thuận nghịch trong tế bào: một liên kết đã bị thủy phân và không thể tự đảo ngược.'; }
+if (/condensation|thioester|ngưng tụ/.test(base) && outs.indexOf('coa') >= 0) { return 'Phản ứng không thuận nghịch trong tế bào: sự thủy phân liên kết thioester kéo phản ứng dịch chuyển về phía trước.'; }
+if (/hydrolysis|phosphatase|gtpase|dephosphorylation|thủy phân|khử phosphoryl/.test(base) && outs.indexOf('pi') >= 0) { return 'Phản ứng không thuận nghịch trong tế bào: sự giải phóng nhóm phosphate giải phóng thế năng rất lớn.'; }
+if (/hydrolysis|proteolysis|proteolytic|thủy phân|phân giải/.test(base)) { return 'Phản ứng không thuận nghịch trong tế bào: một liên kết đã bị thủy phân và không thể tự đảo ngược.'; }
 return 'Phản ứng không thuận nghịch trong tế bào, vì vậy nó chỉ xảy ra theo một chiều.';
 }
 if (rxn.twoWay === true) { return 'Phản ứng thuận nghịch: chiều phản ứng phụ thuộc vào sự chênh lệch nồng độ chất ở hai phía.'; }
-if (/atp synthesis|photophosphorylation/.test(base)) { return 'Dòng proton chảy xuôi gradient nồng độ làm quay enzyme, cung cấp năng lượng để tổng hợp ATP.'; }
-if (/electron transfer|reduction of o/.test(base)) { return 'Electron dịch chuyển theo chiều giảm thế năng: mỗi chất mang giữ electron chặt hơn chất mang đứng trước.'; }
+if (/atp synthesis|photophosphorylation|tổng hợp atp|quang phosphoryl/.test(base)) { return 'Dòng proton chảy xuôi gradient nồng độ làm quay enzyme, cung cấp năng lượng để tổng hợp ATP.'; }
+if (/electron transfer|reduction of o|vận chuyển electron|khử o₂/.test(base)) { return 'Electron dịch chuyển theo chiều giảm thế năng: mỗi chất mang giữ electron chặt hơn chất mang đứng trước.'; }
 var reduced = ins.filter(function (id) { return REDUCED[id] && outs.indexOf(REDUCED[id]) >= 0; })[0];
 if (reduced) { return cofName(reduced) + ' cung cấp electron và trở thành ' + cofName(REDUCED[reduced]) + '.'; }
 var oxidized = ins.filter(function (id) { return OXIDIZED[id] && outs.indexOf(OXIDIZED[id]) >= 0; })[0];
@@ -276,8 +276,8 @@ if (made && subs.length) { return 'Liên kết bị bẻ gãy trong ' + joinName
 if (spent && outs.indexOf('pi') >= 0) { return 'Năng lượng từ sự thủy phân ' + cofName(spent) + ' cung cấp cho phản ứng.'; }
 if (spent) { return cofName(spent) + ' cung cấp nhóm phosphat và năng lượng.'; }
 if (ins.indexOf('photon') >= 0) { return 'Năng lượng đến từ ánh sáng mà sắc tố hấp thụ.'; }
-if (/symport/.test(base) || (/transport|uptake|entry/.test(base) && ins.indexOf('hplus') >= 0)) { return 'Gradient nồng độ proton qua màng là động lực thúc đẩy phản ứng.'; }
-if (/antiport|exchange/.test(base)) { return 'Không có liên kết nào bị tạo ra hay bẻ gãy: một phân tử đi qua màng khi một phân tử khác đi theo chiều ngược lại.'; }
+if (/symport|đồng vận chuyển/.test(base) || (/transport|uptake|entry|vận chuyển|thu nhận/.test(base) && ins.indexOf('hplus') >= 0)) { return 'Gradient nồng độ proton qua màng là động lực thúc đẩy phản ứng.'; }
+if (/antiport|exchange|đối vận chuyển|trao đổi/.test(base)) { return 'Không có liên kết nào bị tạo ra hay bẻ gãy: một phân tử đi qua màng khi một phân tử khác đi theo chiều ngược lại.'; }
 return '';
 }
 function contentWords(t) {

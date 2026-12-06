@@ -54,8 +54,8 @@ nprocess: 'Toàn bộ quá trình', cellmachine: 'Bộ máy tế bào'
 };
 var FAMILY_LABEL = {
 adenylate: 'Nucleotide adenylate', redox: 'Chất mang oxy hóa-khử', carrier: 'Nhóm chất mang', small: 'Phân tử nhỏ',
-etc: 'Chuỗi vận chuyển electron', lipid: 'Chuyển hóa lipid', sugar: 'Đường', acid: 'Axit cacboxylic',
-c3: 'Hợp chất ba carbon', coa: 'Acyl-CoA', aminoacid: 'Axit amin', messenger: 'Hormone hoặc chất truyền tin', sigstate: 'Trạng thái protein',
+etc: 'Chuỗi vận chuyển electron', lipid: 'Chuyển hóa lipid', sugar: 'Đường', acid: 'Acid carboxylic',
+c3: 'Hợp chất ba carbon', coa: 'Acyl-CoA', aminoacid: 'Amino acid', messenger: 'Hormone hoặc chất truyền tin', sigstate: 'Trạng thái protein',
 siglipid: 'Lipid màng', nucleotide: 'Nucleotide', photocarrier: 'Chất mang electron hoặc sắc tố', photon: 'Ánh sáng',
 b6: 'Coenzyme vitamin B6', plpint: 'Chất trung gian PLP', nucint: 'Chất trung gian nucleotide', tissuepool: 'Nhóm phân tử', folate: 'Coenzyme folate'
 };
@@ -426,7 +426,7 @@ var RXN_TYPE_LABEL = {
   "Hydrolysis of an amide": "Thủy phân liên kết amid",
   "Facilitated diffusion through a channel": "Khuếch tán tăng cường qua kênh",
   "Symport with H\\u207a": "Đồng vận chuyển cùng H⁺",
-  "Fission, spends GTP": "Phân hạch ty thể, tiêu tốn GTP",
+  "Fission, spends GTP": "Phân đôi ty thể, tiêu tốn GTP",
   "Outer membrane fusion, spends GTP": "Hợp nhất màng ngoài, tiêu tốn GTP",
   "Inner membrane fusion, spends GTP": "Hợp nhất màng trong, tiêu tốn GTP",
   "Pore formation and release": "Tạo lỗ màng và giải phóng",

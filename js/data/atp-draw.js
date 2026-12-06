@@ -59,7 +59,7 @@ carbons: c, doubleBonds: k, label: label, name: FA_NAMES[label] || null,
 rounds: c / 2 - 1, acetyl: c / 2
 };
 }
-function faTitle(fa) { return fa.name ? fa.name.charAt(0).toUpperCase() + fa.name.slice(1) + ' (' + fa.label + ')' : fa.label + ' axit béo'; }
+function faTitle(fa) { return fa.name ? fa.name.charAt(0).toUpperCase() + fa.name.slice(1) + ' (' + fa.label + ')' : fa.label + ' acid béo'; }
 function article(n) { return n === 8 || n === 18 ? 'an' : 'a'; }
 function round3(v) { return Math.round(v * 1000) / 1000; }
 var DB_AT = { '16:1': [9], '18:1': [9], '18:2': [9, 12], '18:3': [9, 12, 15], '20:4': [5, 8, 11, 14] };
@@ -100,7 +100,7 @@ bbox: { x0: -0.866, y0: -1, x1: round3((n - 1) * 0.866), y1: 0.5 }
 };
 }
 var MOLECULE_FOR = { tca: 'acetylcoa', pyruvate: 'pyruvate', glycolysis: 'glucose', glucose: 'glucose', fermentation: 'glucose', uncoupled: 'glucose' };
-var MOLECULE_NAME = { acetylcoa: 'Acetyl-CoA', pyruvate: 'Pyruvat', glucose: 'Glucose' };
+var MOLECULE_NAME = { acetylcoa: 'Acetyl-CoA', pyruvate: 'Pyruvate', glucose: 'Glucose' };
 var MOLECULE_CARBONS = { acetylcoa: 2, pyruvate: 3, glucose: 6 };
 function structureOf(id, opts) {
 var o = normalizeOpts(opts);
@@ -109,7 +109,7 @@ if (packed && typeof packed.ledger === 'function') { return packed.ledger(o).str
 if (id === 'fattyacid') {
 var fa = fattyAcid(o.carbons, o.doubleBonds);
 return {
-kind: 'fatty', mol: null, carbons: fa.carbons, doubleBonds: fa.doubleBonds, name: faTitle(fa), blind: 'Một axit béo',
+kind: 'fatty', mol: null, carbons: fa.carbons, doubleBonds: fa.doubleBonds, name: faTitle(fa), blind: 'Một acid béo',
 facts: [fa.carbons + ' cacbon', fa.doubleBonds + ' C=C kép ' + plural(fa.doubleBonds, 'bond')]
 };
 }
@@ -125,7 +125,7 @@ function readPrompt(st) {
 var p = { id: 'read', stage: 'read', kind: 'read', recipe: '' };
 if (st.kind === 'fatty') {
 var bonds = st.doubleBonds ? st.doubleBonds + ' gấp đôi ' + plural(st.doubleBonds, 'bond') : 'không có liên kết đôi';
-p.text = 'Hãy nhìn vào cấu trúc. Chuỗi này có bao nhiêu nguyên tử cacbon và có bao nhiêu liên kết đôi C=C?';
+p.text = 'Hãy nhìn vào cấu trúc. Chuỗi này có bao nhiêu nguyên tử carbon và có bao nhiêu liên kết đôi C=C?';
 p.fields = [fieldFor('carbons', 'Cacbon', st.carbons, 1, 2, 40), fieldFor('doubleBonds', 'liên kết đôi C=C', st.doubleBonds, 1, 0, 8)];
 p.hints = [
 'Mỗi góc và điểm cuối của đường zigzag đều là một nguyên tử carbon, và nguyên tử carbon của nhóm carboxyl ở đầu bên trái cũng vậy.',
@@ -141,10 +141,10 @@ p.hints = [
 'Glucose là một loại hexose, và hex- có nghĩa là sáu.'
 ];
 } else if (st.mol === 'pyruvate') {
-p.text = 'Hãy nhìn vào cấu trúc. Pyruvate có bao nhiêu nguyên tử cacbon?';
+p.text = 'Hãy nhìn vào cấu trúc. Pyruvate có bao nhiêu nguyên tử carbon?';
 p.hints = [
 'Một góc hoặc một đầu không có nhãn là một carbon.',
-'Pyruvate là một axit keto: gồm một nhóm metyl, một nhóm cacbonyl và một nhóm cacboxylat, mỗi nhóm đều có một nguyên tử cacbon riêng.'
+'Pyruvate là một keto acid: gồm một nhóm methyl, một nhóm carbonyl và một nhóm carboxylate, mỗi nhóm đều có một nguyên tử carbon riêng.'
 ];
 } else {
 p.text = 'Hãy nhìn vào cấu trúc. Nhóm acetyl của acetyl-CoA mang bao nhiêu nguyên tử carbon vào chu trình?';
@@ -271,20 +271,20 @@ if (id === 'fattyacid') {
 var fa = fattyAcid(o.carbons, o.doubleBonds);
 var out = [
 {
-id: 'act', title: 'Kích hoạt', where: 'Tế bào chất', runs: 1, per: 'axit béo',
+id: 'act', title: 'Kích hoạt', where: 'Tế bào chất', runs: 1, per: 'acid béo',
 each: [{ kind: 'atp', n: -2, label: 'lượng ATP tương đương' }],
-rule: 'Việc gắn axit béo vào coenzyme A sẽ phân tách ATP thành AMP và pyrophosphate: hãy đếm số liên kết năng lượng cao bị tiêu hao.'
+rule: 'Việc gắn acid béo vào coenzyme A sẽ phân tách ATP thành AMP và pyrophosphate: hãy đếm số liên kết năng lượng cao bị tiêu hao.'
 },
 {
 id: 'box', title: 'Quá trình oxy hóa beta', where: 'Chất nền ty thể', runs: fa.rounds, per: 'round',
-runsText: 'Quá trình beta-oxy hóa diễn ra bao nhiêu vòng? ' + article(fa.carbons) + ' ' + fa.carbons + '-Cần axit béo cacbon?', runsLabel: 'vòng',
+runsText: 'Quá trình beta-oxy hóa diễn ra bao nhiêu vòng? ' + article(fa.carbons) + ' ' + fa.carbons + '-Cần acid béo carbon?', runsLabel: 'vòng',
 runsHint: 'Mỗi vòng cắt bỏ hai nguyên tử carbon, và vòng cuối cùng để lại hai phân tử acetyl-CoA cùng một lúc, vì vậy số vòng cắt ít hơn số lượng acetyl-CoA một đơn vị.',
 each: [{ kind: 'fadh2', n: 1 }, { kind: 'nadh', n: 1 }],
 rule: 'Mỗi chu trình đều có một bước oxy hóa làm giảm FAD và một bước khác làm giảm NAD⁺.'
 },
 {
 id: 'tca', title: 'Acetyl-CoA trong chu trình TCA', where: 'Chất nền ty thể', runs: fa.acetyl, per: 'acetyl-CoA',
-runsText: 'Có bao nhiêu acetyl-CoA? ' + article(fa.carbons) + ' ' + fa.carbons + 'Axit béo cacbon cho ra?', runsLabel: 'acetyl-CoA',
+runsText: 'Có bao nhiêu acetyl-CoA? ' + article(fa.carbons) + ' ' + fa.carbons + 'Acid béo carbon cho ra?', runsLabel: 'acetyl-CoA',
 runsHint: 'Cứ mỗi hai nguyên tử carbon trong chuỗi sẽ tách ra thành một acetyl-CoA.',
 each: [{ kind: 'nadh', n: 3 }, { kind: 'fadh2', n: 1 }, { kind: 'atp', n: 1, label: 'GTP' }],
 rule: 'Mỗi phân tử acetyl-CoA đều trải qua một vòng chu trình TCA: hãy đếm số bước NAD⁺, bước FAD và bước tạo ra nucleoside triphosphate.'
@@ -341,7 +341,7 @@ if (id === 'fattyacid') {
 var fa = fattyAcid(o.carbons, o.doubleBonds);
 var before = format(total + 2);
 var text = before + ' ATP được tạo ra từ acyl-CoA; 2 đơn vị ATP tương đương cho quá trình hoạt hóa đã được tiêu hao.';
-if (fa.label === '18:0' && o.convention === 'modern') { text += ' Như vậy, tổng lượng ATP của axit stearic là 120 ATP.'; }
+if (fa.label === '18:0' && o.convention === 'modern') { text += ' Như vậy, tổng lượng ATP của acid stearic là 120 ATP.'; }
 if (fa.doubleBonds > 1) { text += ' Liên kết đôi tại nguyên tử carbon chẵn cũng cần NADPH, điều mà quy tắc đơn giản này bỏ qua.'; }
 return text;
 }
@@ -386,7 +386,7 @@ var lines = [dedupeWork(sumWorking) + ' ATP.'];
 if (id === 'fattyacid') {
 var f = fattyAcid(o.carbons, o.doubleBonds);
 var c = o.convention === 'classic' ? { a: 8.5, b: 7, db: 2 } : { a: 7, b: 6, db: 1.5 };
-lines.push('Đường tắt cho chuỗi n nguyên tử cacbon: ' + format(c.a) + ' × n − ' + c.b + (f.doubleBonds ? ' − ' + format(c.db) + ' × (liên kết đôi)' : '') + ' = ' +
+lines.push('Đường tắt cho chuỗi n nguyên tử carbon: ' + format(c.a) + ' × n − ' + c.b + (f.doubleBonds ? ' − ' + format(c.db) + ' × (liên kết đôi)' : '') + ' = ' +
 format(c.a) + ' × ' + f.carbons + ' − ' + c.b + (f.doubleBonds ? ' − ' + format(c.db) + ' × ' + f.doubleBonds : '') + ' = ' + format(total) + '.');
 }
 if (note) { lines.push(note); }
@@ -596,7 +596,7 @@ function (s) { return s.id === 'modern' ? 'P/O là 1,5 đối với FADH' + SUB2
 ['FADH' + SUB2 + ' Tham gia vào chuỗi sau Phức hợp I.']),
 fact('shuttle-ma', 'Các hãng vận chuyển', 'Một phân tử NADH trong tế bào chất tương đương với bao nhiêu ATP nhờ cơ chế vận chuyển malate-aspartate?', 'ATP',
 function (s) { return s.nadh; },
-function () { return 'Con thoi tái tạo NADH bên trong ma trận, vì vậy nó có giá trị tương đương với bất kỳ NADH nào trong ma trận.'; },
+function () { return 'Con thoi tái tạo NADH bên trong chất nền ty thể, vì vậy nó có giá trị tương đương với bất kỳ NADH nào trong chất nền ty thể.'; },
 ['Con thoi di chuyển các electron vào và tạo ra NADH một lần nữa bên trong.']),
 fact('shuttle-gp', 'Các hãng vận chuyển', 'Một phân tử NADH trong tế bào chất tương đương với bao nhiêu ATP nhờ cơ chế vận chuyển glycerol phosphate?', 'ATP',
 function (s) { return s.fadh2; },
@@ -629,7 +629,7 @@ function (s) { return '3 × ' + format(s.nadh) + ' + 1 × ' + format(s.fadh2) + 
 fact('link-nadh', 'Glucose', 'Một phân tử pyruvate sẽ giải phóng bao nhiêu NADH khi chuyển hóa thành acetyl-CoA?', 'NADH',
 function () { return 1; },
 function () { return 'Pyruvate dehydrogenase tạo ra một NADH, một CO' + SUB2 + ' và acetyl-CoA.'; },
-['Bước này là quá trình khử cacbon oxy hóa.']),
+['Bước này là quá trình khử carbon oxy hóa.']),
 fact('gly-atp', 'Glucose', 'Một phân tử glucose được tạo ra trực tiếp bao nhiêu ATP từ quá trình đường phân?', 'ATP',
 function () { return 2; },
 function () { return 'Bốn phân tử được tạo ra tại hai kinase trả tiền và hai phân tử được tiêu hao tại hexokinase và phosphofructokinase.'; },
@@ -642,23 +642,23 @@ fact('glc-acetyl', 'Glucose', 'Một phân tử glucose cung cấp bao nhiêu ac
 function () { return 2; },
 function () { return 'Một phân tử glucose tạo ra hai phân tử pyruvate, và mỗi phân tử pyruvate lại trở thành một phân tử acetyl-CoA.'; },
 ['Glucose có sáu nguyên tử carbon, còn acetyl-CoA mang hai trong số đó.']),
-fact('fa-act', 'Chất béo', 'Việc hoạt hóa một axit béo tiêu tốn bao nhiêu đơn vị ATP?', 'lượng ATP tương đương',
+fact('fa-act', 'Chất béo', 'Việc hoạt hóa một acid béo tiêu tốn bao nhiêu đơn vị ATP?', 'lượng ATP tương đương',
 function () { return 2; },
 function () { return 'ATP chuyển hóa thành AMP và pyrophosphate: hai liên kết năng lượng cao, tương đương với 2 ATP.'; },
 ['Sự phân tách này diễn ra đến tận AMP.']),
-fact('fa-rounds', 'Chất béo', 'Axit palmitic (16:0) cần bao nhiêu vòng oxy hóa beta?', 'rounds',
+fact('fa-rounds', 'Chất béo', 'Acid palmitic (16:0) cần bao nhiêu vòng oxy hóa beta?', 'rounds',
 function () { return 7; },
 function () { return 'Mười sáu nguyên tử carbon tạo ra tám phân tử acetyl-CoA, và vòng cuối cùng tạo ra hai phân tử cùng một lúc: 7 vòng.'; },
 ['Số vòng ít hơn số lượng acetyl-CoA một vòng.']),
-fact('fa-acetyl', 'Chất béo', 'Axit palmitic (16:0) cung cấp bao nhiêu acetyl-CoA?', 'acetyl-CoA',
+fact('fa-acetyl', 'Chất béo', 'Acid palmitic (16:0) cung cấp bao nhiêu acetyl-CoA?', 'acetyl-CoA',
 function () { return 8; },
 function () { return 'Mỗi phân tử acetyl-CoA có hai nguyên tử carbon, và 16 / 2 = 8.'; },
-['Chia đôi số nguyên tử cacbon.']),
+['Chia đôi số nguyên tử carbon.']),
 fact('fa-round-carriers', 'Chất béo', 'Có bao nhiêu người mang mầm bệnh (FADH)' + SUB2 + ' và NADH cùng nhau) một chu kỳ beta-oxy hóa tạo ra bao nhiêu?', 'carriers',
 function () { return 2; },
 function () { return 'Một FADH' + SUB2 + ' tại acyl-CoA dehydrogenase và một NADH tại L-hydroxyacyl-CoA dehydrogenase.'; },
 ['Hãy xem xét các bước oxy hóa của một chu kỳ.']),
-fact('fa-double', 'Chất béo', 'Mỗi liên kết đôi của axit béo lấy đi bao nhiêu ATP?', 'ATP',
+fact('fa-double', 'Chất béo', 'Mỗi liên kết đôi của acid béo lấy đi bao nhiêu ATP?', 'ATP',
 function (s) { return s.fadh2; },
 function (s) { return 'Enzyme isomerase thay thế acyl-CoA dehydrogenase ở bước đó, do đó cần một FADH' + SUB2 + ' (' + format(s.fadh2) + ' ATP) không được tạo ra.'; },
 ['Hãy suy nghĩ xem enzyme isomerase bỏ qua bước nào.'])
@@ -778,7 +778,7 @@ var key = item.id + (item.id === 'fattyacid' ? '.' + b.structure.carbons + ':' +
 if (seen[key] || out.length >= count) { return; }
 seen[key] = true;
 var words = {
-fattyacid: 'Axit béo này có giá trị bao nhiêu ATP khi nó bị oxy hóa hoàn toàn (sau khi trừ đi năng lượng hoạt hóa)?',
+fattyacid: 'Acid béo này có giá trị bao nhiêu ATP khi nó bị oxy hóa hoàn toàn (sau khi trừ đi năng lượng hoạt hóa)?',
 glucose: 'Một phân tử glucose có giá trị bao nhiêu ATP khi bị oxy hóa hoàn toàn? ' + (b.shuttle === 'gp' ? 'sự vận chuyển glycerol phosphate' : 'the malate-aspartate shuttle') + '?',
 pyruvate: 'Một phân tử pyruvate có giá trị bao nhiêu ATP khi bị oxy hóa thành CO₂' + SUB2 + '?',
 tca: 'Một phân tử acetyl-CoA tương đương với bao nhiêu ATP sau một chu trình TCA?'
@@ -796,8 +796,8 @@ working: b.working, sheet: b.sheet
 return out;
 }
 var EXPLAINERS = [
-{ id: 'saturated', title: 'Axit béo bão hòa', subtitle: 'Axit palmitic, 16:0', scenario: 'fattyacid', carbons: 16, doubleBonds: 0, options: [] },
-{ id: 'unsaturated', title: 'Một axit béo không bão hòa', subtitle: 'Axit oleic, 18:1', scenario: 'fattyacid', carbons: 18, doubleBonds: 1, options: [] },
+{ id: 'saturated', title: 'Acid béo bão hòa', subtitle: 'Axit palmitic, 16:0', scenario: 'fattyacid', carbons: 16, doubleBonds: 0, options: [] },
+{ id: 'unsaturated', title: 'Một acid béo không bão hòa', subtitle: 'Axit oleic, 18:1', scenario: 'fattyacid', carbons: 18, doubleBonds: 1, options: [] },
 { id: 'glucose', title: 'Glucose', subtitle: 'Một phân tử glucose, bị oxy hóa hoàn toàn.', scenario: 'glucose', carbons: 16, doubleBonds: 0, options: ['shuttle'] }
 ];
 function explainerOf(id) {
@@ -820,15 +820,15 @@ var at = doubleBondAt(fa);
 var lines = function (id) { return b.sheet.filter(function (x) { return x.id === id; })[0].lines; };
 var steps = [];
 steps.push(stepOf('read', 'Đọc cấu trúc',
-'Đánh số các nguyên tử cacbon từ nhóm carboxyl ở đầu bên trái, tức là cacbon số 1. Số cuối cùng là chiều dài của chuỗi: ' + n + ' cacbon. ' +
-(k ? 'Liên kết đôi được vẽ bằng hai đường thẳng song song. Chuỗi này có ' + (k === 1 ? 'một, giữa các nguyên tử cacbon ' : k + ', giữa các nguyên tử cacbon ') + bondPlaces(at) + '.' :
+'Đánh số các nguyên tử carbon từ nhóm carboxyl ở đầu bên trái, tức là carbon số 1. Số cuối cùng là chiều dài của chuỗi: ' + n + ' cacbon. ' +
+(k ? 'Liên kết đôi được vẽ bằng hai đường thẳng song song. Chuỗi này có ' + (k === 1 ? 'một, giữa các nguyên tử cacbon ' : k + ', giữa các nguyên tử carbon ') + bondPlaces(at) + '.' :
 'Mỗi liên kết giữa hai nguyên tử carbon là một đường thẳng, vì vậy chuỗi này không có liên kết đôi.'),
 [n + ' cacbon, ' + (k ? k + ' gấp đôi ' + plural(k, 'bond') : 'không có liên kết đôi') + '.'],
 { kind: 'fatty', carbons: n, doubleBonds: k, numbered: true, hl: k ? ['carboxyl', 'doubleBonds'] : ['carboxyl'] }));
 steps.push(stepOf('act', 'Thanh toán phí kích hoạt',
-'Trước khi được đốt cháy, axit béo sẽ liên kết với coenzyme A trong bào tương. Quá trình này phân tách ATP thành AMP và pyrophosphate, sử dụng hai liên kết năng lượng cao, do đó chi phí hoạt hóa tương đương 2 ATP.',
+'Trước khi được đốt cháy, acid béo sẽ liên kết với coenzyme A trong bào tương. Quá trình này phân tách ATP thành AMP và pyrophosphate, sử dụng hai liên kết năng lượng cao, do đó chi phí hoạt hóa tương đương 2 ATP.',
 lines('act')));
-steps.push(stepOf('count', 'Đếm các mảnh có hai nguyên tử cacbon',
+steps.push(stepOf('count', 'Đếm các mảnh có hai nguyên tử carbon',
 'Quá trình beta-oxy hóa cắt chuỗi thành các đoạn hai nguyên tử carbon, và mỗi đoạn được tách ra dưới dạng acetyl-CoA. Vòng cuối cùng tạo ra hai acetyl-CoA cùng một lúc, vì vậy số vòng ít hơn số lượng acetyl-CoA tạo thành.',
 lines('count')));
 steps.push(stepOf('box', 'Những gì vòng quay tạo nên',
@@ -852,7 +852,7 @@ var acetyl = 3 * st.nadh + st.fadh2 + 1;
 var A = (round + acetyl) / 2;
 var B = 2 + round;
 steps.push(stepOf('shortcut', 'Cách rút gọn để tính tổng',
-'Thực hiện tất cả các giai đoạn cùng một lúc cho một chuỗi n nguyên tử cacbon. Chi phí kích hoạt là 2. Có n ÷ 2 − 1 vòng, mỗi vòng trị giá ' + format(round) + ' (FADH' + SUB2 + ' và NADH), và n ÷ 2 acetyl-CoA, mỗi chất có giá trị ' + format(acetyl) +
+'Thực hiện tất cả các giai đoạn cùng một lúc cho một chuỗi n nguyên tử carbon. Chi phí kích hoạt là 2. Có n ÷ 2 − 1 vòng, mỗi vòng trị giá ' + format(round) + ' (FADH' + SUB2 + ' và NADH), và n ÷ 2 acetyl-CoA, mỗi chất có giá trị ' + format(acetyl) +
 ' (3 NADH, FADH' + SUB2 + ' và GTP). Việc thu thập các điều khoản mang lại ' + format(A) + ' × n − ' + format(B) + (k ? 'và mỗi liên kết đôi tách ra ' + format(st.fadh2) : '') + '.',
 ['−2 + (n ÷ 2 − 1) × ' + format(round) + ' + (n ÷ 2) × ' + format(acetyl) + ' = ' + format(A) + ' × n − ' + format(B),
 'n = ' + n + ': ' + format(A) + ' × ' + n + ' − ' + format(B) + (k ? ' − ' + format(st.fadh2) + ' × ' + k : '') + ' = ' + format(b.total) + '.']));
@@ -901,8 +901,8 @@ var o = ex.scenario === 'glucose'
 var b = build(ex.scenario, o);
 var steps = ex.scenario === 'glucose' ? glucoseExplainSteps(o, b) : fattyExplainSteps(o, b);
 var intro = {
-saturated: 'Hãy bắt đầu từ hình vẽ và tính toán ATP theo vài bước. Đây là axit palmitic, một axit béo bão hòa có 16 nguyên tử carbon.',
-unsaturated: 'Axit oleic có một liên kết đôi. Các bước thực hiện tương tự như đối với axit béo bão hòa, chỉ khác ở chỗ có một liên kết đôi.',
+saturated: 'Hãy bắt đầu từ hình vẽ và tính toán ATP theo vài bước. Đây là acid palmitic, một acid béo bão hòa có 16 nguyên tử carbon.',
+unsaturated: 'Acid oleic có một liên kết đôi. Các bước thực hiện tương tự như đối với acid béo bão hòa, chỉ khác ở chỗ có một liên kết đôi.',
 glucose: 'Glucose được oxy hóa qua ba giai đoạn: đường phân trong bào tương, sau đó là phản ứng liên kết và chu trình TCA trong chất nền. NADH trong bào tương cần một chất vận chuyển.'
 }[ex.id];
 return {
@@ -1728,7 +1728,7 @@ return (order === 2 ? '=' : MINUS) + base;
 }
 function pieceName(key, order, atom) {
 var bond = order === 2 ? 'liên kết đôi với ' : 'liên kết đơn với ';
-if (key === 'C') { return order === 2 ? 'liên kết đôi đến cuối mạch, một CH2' : 'liên kết đơn đến cuối mạch, một nhóm metyl'; }
+if (key === 'C') { return order === 2 ? 'liên kết đôi đến cuối mạch, một CH2' : 'liên kết đơn đến cuối mạch, một nhóm methyl'; }
 var named = NAMED[key];
 return bond + (named ? named.name : (atom && atom.label ? runsText(atom.label.runs) : key));
 }

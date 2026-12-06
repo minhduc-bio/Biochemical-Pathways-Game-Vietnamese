@@ -27,7 +27,7 @@ var reactions = [
 {
 id: 'hk', step: 1, enzyme: 'hexokinase', substrates: ['glc'], products: ['g6p'],
 ins: ['atp'], outs: ['adp'], arrows: [{ from: 'glc', to: 'g6p' }], cof: LEFT_RIGHT,
-type: 'Phosphoryl transfer', irreversible: true,
+type: 'Chuyển nhóm phosphoryl', irreversible: true,
 equation: 'Glucose + ATP → Glucose 6-phosphate + ADP + H⁺',
 hint: 'Một nhóm phosphat được chuyển từ chất cho giàu năng lượng sang carbon cuối (carbon 6) của phân tử đường. Phân tử đường mang điện tích nên bị giữ chặt bên trong tế bào. Bước này về bản chất là không thuận nghịch.',
 hl: { sub: { glc: ['o6'] }, prod: { g6p: ['p6'] } }
@@ -35,7 +35,7 @@ hl: { sub: { glc: ['o6'] }, prod: { g6p: ['p6'] } }
 {
 id: 'pgi', step: 2, enzyme: 'pgi', substrates: ['g6p'], products: ['f6p'],
 ins: [], outs: [], arrows: [{ from: 'g6p', to: 'f6p' }], twoWay: true,
-type: 'Sự đồng phân hóa', irreversible: false,
+type: 'Đồng phân hóa', irreversible: false,
 equation: 'Glucose 6-phosphate ⇌ Fructose 6-phosphate',
 hint: 'Vòng 6 cạnh mở ra, nhóm carbonyl chuyển từ carbon 1 sang carbon 2 (aldose chuyển thành ketose), rồi phân tử đường đóng vòng lại thành vòng 5 cạnh. Phản ứng không cần đồng yếu tố và hoàn toàn thuận nghịch.',
 hl: {}
@@ -43,7 +43,7 @@ hl: {}
 {
 id: 'pfk1', step: 3, enzyme: 'pfk1', substrates: ['f6p'], products: ['f16bp'],
 ins: ['atp'], outs: ['adp'], arrows: [{ from: 'f6p', to: 'f16bp' }], cof: LEFT_RIGHT,
-type: 'Phosphoryl transfer', irreversible: true,
+type: 'Chuyển nhóm phosphoryl', irreversible: true,
 equation: 'Fructose 6-phosphate + ATP → Fructose 1,6-bisphosphate + ADP + H⁺',
 hint: 'Nhóm phosphat thứ hai được chuyển từ chất cho giàu năng lượng, lần này gắn vào carbon 1 của vòng 5 cạnh. Đây là bước quyết định (committed step) và điểm điều hòa chính của con đường, có tính không thuận nghịch.',
 hl: { sub: { f6p: ['o1'] }, prod: { f16bp: ['p1'] } }
@@ -52,7 +52,7 @@ hl: { sub: { f6p: ['o1'] }, prod: { f16bp: ['p1'] } }
 id: 'aldolase', step: 4, enzyme: 'aldolase', substrates: ['f16bp'], products: ['g3p', 'dhap'],
 ins: [], outs: [],
 arrows: [{ from: 'f16bp', to: 'g3p' }, { from: 'f16bp', to: 'dhap' }], twoWay: true,
-type: 'Aldol cleavage', irreversible: false,
+type: 'Phân cắt aldol', irreversible: false,
 equation: 'Fructose 1,6-bisphosphate ⇌ Dihydroxyacetone phosphate + Glyceraldehyde 3-phosphate',
 hint: 'Phân tử đường 6 carbon bị phân cắt giữa carbon 3 và carbon 4, tạo ra hai mảnh 3 carbon: một mảnh mang nhóm ketone và một mảnh mang nhóm aldehyde. Không có chất nào khác bị tiêu thụ hay giải phóng.',
 hl: {}
@@ -60,7 +60,7 @@ hl: {}
 {
 id: 'tpi', step: 5, enzyme: 'tpi', substrates: ['dhap'], products: ['g3p'],
 ins: [], outs: [], arrows: [{ from: 'dhap', to: 'g3p' }], twoWay: true,
-type: 'Sự đồng phân hóa', irreversible: false,
+type: 'Đồng phân hóa', irreversible: false,
 equation: 'Dihydroxyacetone phosphate ⇌ Glyceraldehyde 3-phosphate',
 hint: 'Triose mang nhóm ketone được chuyển thành đồng phân aldehyde của nó bằng cách dịch chuyển nhóm carbonyl, giúp cả hai nửa của phân tử đường ban đầu đều đi tiếp theo con đường. Không có đồng yếu tố tham gia.',
 hl: { sub: { dhap: ['ket'] }, prod: { g3p: ['ald'] } }
@@ -69,7 +69,7 @@ hl: { sub: { dhap: ['ket'] }, prod: { g3p: ['ald'] } }
 id: 'gapdh', step: 6, enzyme: 'gapdh', substrates: ['g3p'], products: ['bpg13'],
 ins: ['nad', 'pi'], outs: ['nadh'], arrows: [{ from: 'g3p', to: 'bpg13' }],
 cof: LEFT_RIGHT, twoWay: true,
-type: 'Oxidation + phosphorylation', irreversible: false,
+type: 'Oxy hóa và phosphoryl hóa', irreversible: false,
 equation: 'Glyceraldehyde 3-phosphate + NAD⁺ + Pᵢ ⇌ 1,3-Bisphosphoglycerate + NADH + H⁺',
 hint: 'Nhóm aldehyde bị oxi hóa đồng thời hình thành một liên kết có năng lượng tự do thủy phân cao tại chính carbon đó, sử dụng một ion vô cơ từ dung dịch. Các electron tách ra được thu nhận bởi một chất mang electron. Đây là bước bảo toàn năng lượng đầu tiên và xảy ra hai lần cho mỗi phân tử glucose.',
 hl: { sub: { g3p: ['ald'] }, prod: { bpg13: ['acylp'] } }
@@ -78,7 +78,7 @@ hl: { sub: { g3p: ['ald'] }, prod: { bpg13: ['acylp'] } }
 id: 'pgk', step: 7, enzyme: 'pgk', substrates: ['bpg13'], products: ['pg3'],
 ins: ['adp'], outs: ['atp'], arrows: [{ from: 'bpg13', to: 'pg3' }],
 cof: LEFT_RIGHT, twoWay: true,
-type: 'Substrate-level phosphorylation', irreversible: false,
+type: 'Phosphoryl hóa mức cơ chất', irreversible: false,
 equation: '1,3-Bisphosphoglycerate + ADP ⇌ 3-Phosphoglycerate + ATP',
 hint: 'Nhóm giàu năng lượng ở carbon 1 được chuyển sang một nucleotide diphosphate, tạo thành triphosphate. Đây là phản ứng phosphoryl hóa ở mức cơ chất, giúp hoàn trả khoản đầu tư năng lượng ở nửa đầu con đường.',
 hl: { sub: { bpg13: ['acylp'] }, prod: { pg3: ['coo'] } }
@@ -86,7 +86,7 @@ hl: { sub: { bpg13: ['acylp'] }, prod: { pg3: ['coo'] } }
 {
 id: 'pgm', step: 8, enzyme: 'pgm', substrates: ['pg3'], products: ['pg2'],
 ins: [], outs: [], arrows: [{ from: 'pg3', to: 'pg2' }], twoWay: true,
-type: 'Phosphoryl shift', irreversible: false,
+type: 'Chuyển vị nhóm phosphoryl', irreversible: false,
 equation: '3-Phosphoglycerate ⇌ 2-Phosphoglycerate',
 hint: 'Một nhóm phosphat chuyển vị từ carbon 3 sang carbon 2 trên cùng phân tử. Không có gì được thêm vào hay tách ra; phân tử chỉ được sắp xếp lại.',
 hl: { sub: { pg3: ['p3'] }, prod: { pg2: ['p2'] } }
@@ -95,7 +95,7 @@ hl: { sub: { pg3: ['p3'] }, prod: { pg2: ['p2'] } }
 id: 'enolase', step: 9, enzyme: 'enolase', substrates: ['pg2'], products: ['pep'],
 ins: [], outs: ['h2o'], arrows: [{ from: 'pg2', to: 'pep' }],
 cof: LEFT_RIGHT, twoWay: true,
-type: 'Mất nước', irreversible: false,
+type: 'Khử nước (loại H₂O)', irreversible: false,
 equation: '2-Phosphoglycerate ⇌ Phosphoenolpyruvate + H₂O',
 hint: 'Một phân tử nhỏ bị tách khỏi cơ chất, tạo ra một liên kết đôi và một enol phosphate rất giàu năng lượng. Bước này cần ion magie (Mg²⁺).',
 hl: { sub: { pg2: ['oh3'] }, prod: { pep: ['cc'] } }
@@ -103,7 +103,7 @@ hl: { sub: { pg2: ['oh3'] }, prod: { pep: ['cc'] } }
 {
 id: 'pk', step: 10, enzyme: 'pk', substrates: ['pep'], products: ['pyr'],
 ins: ['adp'], outs: ['atp'], arrows: [{ from: 'pep', to: 'pyr' }], cof: LEFT_RIGHT,
-type: 'Substrate-level phosphorylation', irreversible: true,
+type: 'Phosphoryl hóa mức cơ chất', irreversible: true,
 equation: 'Phosphoenolpyruvate + ADP + H⁺ → Pyruvate + ATP',
 hint: 'Enol phosphate chuyển nhóm phosphat của nó sang một nucleotide diphosphate, còn phần enol còn lại chuyển thành ketone. Đây là bước phosphoryl hóa ở mức cơ chất thứ hai và là phản ứng không thuận nghịch.',
 hl: { sub: { pep: ['enolp'] }, prod: { pyr: ['ket'] } }
@@ -131,8 +131,8 @@ function linkReaction() {
 return {
 id: 'pdc', step: 'Liên kết', enzyme: 'pdc', substrates: ['pyr'], products: ['acetylcoa'],
 ins: ['coa', 'nad'], outs: ['co2', 'nadh'], avoid: ['fad', 'fadh2'], arrows: [{ from: 'pyr', to: 'acetylcoa' }],
-type: 'Oxidative decarboxylation', irreversible: true,
-equation: 'Pyruvat + CoA-SH + NAD⁺ → Acetyl-CoA + CO₂ + NADH',
+type: 'Khử carboxyl oxy hóa', irreversible: true,
+equation: 'Pyruvate + CoA-SH + NAD⁺ → Acetyl-CoA + CO₂ + NADH',
 hint: 'Acid keto mất một carbon dưới dạng khí, đơn vị 2 carbon còn lại gắn vào chất mang chứa lưu huỳnh tạo liên kết thioester, và các electron được thu nhận bởi chất mang electron. Phản ứng do một phức hợp đa enzyme với năm đồng yếu tố xúc tác và có tính không thuận nghịch.',
 hl: { sub: { pyr: ['coo'] }, prod: { acetylcoa: ['thioester'] } }
 };
@@ -154,7 +154,7 @@ id: 'cs', step: 1, enzyme: 'cs', substrates: ['acetylcoa', 'oaa'], products: ['c
 ins: ['h2o'], outs: ['coa'], avoid: ['glyoxylate'],
 arrows: [{ from: 'oaa', to: 'citrate' }, { from: 'acetylcoa', to: 'citrate' }],
 cof: { 'in': 'R', out: 'R' },
-type: 'Sự ngưng tụ', irreversible: true,
+type: 'Ngưng tụ', irreversible: true,
 equation: 'Acetyl-CoA + Oxaloacetate + H₂O → Citrate + CoA-SH + H⁺',
 hint: 'Đơn vị acetyl 2 carbon được nối vào carbon carbonyl của một acid 4 carbon; sự thủy phân liên kết thioester giải phóng chất mang và kéo phản ứng tiến mạnh về phía trước. Sản phẩm có 6 carbon và 3 nhóm carboxyl.',
 hl: { sub: { acetylcoa: ['methyl'], oaa: ['ket'] }, prod: { citrate: ['oh'] } }
@@ -162,15 +162,15 @@ hl: { sub: { acetylcoa: ['methyl'], oaa: ['ket'] }, prod: { citrate: ['oh'] } }
 {
 id: 'aconitase', step: 2, enzyme: 'aconitase', substrates: ['citrate'], products: ['isocitrate'],
 ins: [], outs: [], arrows: [{ from: 'citrate', to: 'isocitrate' }], twoWay: true,
-type: 'Isomerization (dehydration, then rehydration)', irreversible: false,
-equation: 'Citrat ⇌ cis-Aconitat + H₂O ⇌ Isocitrat',
+type: 'Đồng phân hóa (khử nước rồi hydrat hóa lại)', irreversible: false,
+equation: 'Citrate ⇌ cis-Aconitate + H₂O ⇌ Isocitrate',
 hint: 'Nhóm hydroxyl dịch chuyển từ carbon bậc ba sang carbon kế cận thông qua một chất trung gian chưa bão hòa, biến một rượu không thể bị oxi hóa thành rượu có thể bị oxi hóa. Không có đồng yếu tố nào bị biến đổi.',
 hl: { sub: { citrate: ['oh'] }, prod: { isocitrate: ['oh'] } }
 },
 {
 id: 'idh', step: 3, enzyme: 'idh', substrates: ['isocitrate'], products: ['akg'],
 ins: ['nad'], outs: ['co2', 'nadh'], avoid: ['nadp', 'nadph'], arrows: [{ from: 'isocitrate', to: 'akg' }],
-type: 'Oxidative decarboxylation', irreversible: true,
+type: 'Khử carboxyl oxy hóa', irreversible: true,
 equation: 'Isocitrate + NAD⁺ → α-Ketoglutarate + CO₂ + NADH',
 hint: 'Một rượu bậc hai bị oxi hóa thành ketone và ngay trên cùng enzyme đó, một nhóm carboxyl bị tách ra dưới dạng khí. Các electron được thu nhận bởi chất mang electron. Đây là phản ứng khử carboxyl oxi hóa đầu tiên của chu trình và là một điểm điều hòa then chốt.',
 hl: { sub: { isocitrate: ['oh'] }, prod: { akg: ['ket'] } }
@@ -178,7 +178,7 @@ hl: { sub: { isocitrate: ['oh'] }, prod: { akg: ['ket'] } }
 {
 id: 'kgdh', step: 4, enzyme: 'kgdh', substrates: ['akg'], products: ['succoa'],
 ins: ['coa', 'nad'], outs: ['co2', 'nadh'], avoid: ['fad', 'fadh2'], arrows: [{ from: 'akg', to: 'succoa' }],
-type: 'Oxidative decarboxylation', irreversible: true,
+type: 'Khử carboxyl oxy hóa', irreversible: true,
 equation: 'α-Ketoglutarate + CoA-SH + NAD⁺ → Succinyl-CoA + CO₂ + NADH',
 hint: 'Một acid keto 5 carbon bị khử carboxyl oxi hóa: một carbon thoát ra dưới dạng khí, một liên kết thioester được tạo với chất mang chứa lưu huỳnh, và các electron được thu nhận bởi chất mang electron. Enzyme là một phức hợp đa enzyme có cấu trúc tương tự enzyme ở phản ứng nối.',
 hl: { sub: { akg: ['cooa'] }, prod: { succoa: ['thioester'] } }
@@ -186,7 +186,7 @@ hl: { sub: { akg: ['cooa'] }, prod: { succoa: ['thioester'] } }
 {
 id: 'scs', step: 5, enzyme: 'scs', substrates: ['succoa'], products: ['succinate'],
 ins: ['gdp', 'pi'], outs: ['gtp', 'coa'], arrows: [{ from: 'succoa', to: 'succinate' }], twoWay: true,
-type: 'Substrate-level phosphorylation', irreversible: false,
+type: 'Phosphoryl hóa mức cơ chất', irreversible: false,
 equation: 'Succinyl-CoA + GDP + Pᵢ ⇌ Succinate + GTP + CoA-SH',
 hint: 'Năng lượng của liên kết thioester được dùng để nối một ion vô cơ vào nucleotide diphosphate, tạo thành nucleotide triphosphate đồng thời giải phóng chất mang. Đây là bước phosphoryl hóa ở mức cơ chất duy nhất trong chu trình.',
 hl: { sub: { succoa: ['thioester'] }, prod: { succinate: ['coo'] } }
@@ -194,7 +194,7 @@ hl: { sub: { succoa: ['thioester'] }, prod: { succinate: ['coo'] } }
 {
 id: 'sdh', step: 6, enzyme: 'sdh', substrates: ['succinate'], products: ['fumarate'],
 ins: ['fad'], outs: ['fadh2'], arrows: [{ from: 'succinate', to: 'fumarate' }],
-type: 'Oxidation (FAD)', irreversible: false,
+type: 'Oxy hóa (FAD)', irreversible: false,
 equation: 'Succinate + FAD ⇌ Fumarate + FADH₂',
 hint: 'Hai nguyên tử hydro bị tách khỏi liên kết đơn carbon-carbon bão hòa, tạo ra một liên kết đôi trans. Các electron đi tới một đồng yếu tố flavin gắn cộng hóa trị với enzyme nằm trên màng trong ty thể.',
 hl: { sub: { succinate: ['ch2ch2'] }, prod: { fumarate: ['cc'] } }
@@ -202,15 +202,15 @@ hl: { sub: { succinate: ['ch2ch2'] }, prod: { fumarate: ['cc'] } }
 {
 id: 'fumarase', step: 7, enzyme: 'fumarase', substrates: ['fumarate'], products: ['malate'],
 ins: ['h2o'], outs: [], arrows: [{ from: 'fumarate', to: 'malate' }], twoWay: true,
-type: 'Cấp nước', irreversible: false,
-equation: 'Fumarat + H₂O ⇌ L-Malat',
+type: 'Hydrat hóa (cộng H₂O)', irreversible: false,
+equation: 'Fumarate + H₂O ⇌ L-Malate',
 hint: 'Một phân tử nhỏ cộng vào liên kết đôi carbon-carbon, gắn nhóm hydroxyl lên một carbon với cấu hình không gian (L) chính xác. Không có sự thay đổi trạng thái oxi hóa.',
 hl: { sub: { fumarate: ['cc'] }, prod: { malate: ['choh'] } }
 },
 {
 id: 'mdh', step: 8, enzyme: 'mdh', substrates: ['malate'], products: ['oaa'],
 ins: ['nad'], outs: ['nadh'], arrows: [{ from: 'malate', to: 'oaa' }], twoWay: true,
-type: 'Oxidation (NAD⁺)', irreversible: false,
+type: 'Oxy hóa (NAD⁺)', irreversible: false,
 equation: 'L-Malate + NAD⁺ ⇌ Oxaloacetate + NADH + H⁺',
 hint: 'Một rượu bậc hai bị oxi hóa thành ketone và các electron được thu nhận bởi chất mang electron. Sản phẩm là chất nhận 4 carbon dùng để khởi đầu vòng chu trình tiếp theo.',
 hl: { sub: { malate: ['choh'] }, prod: { oaa: ['ket'] } }
@@ -221,7 +221,7 @@ nodes: nodes,
 reactions: reactions,
 order: ['cs', 'aconitase', 'idh', 'kgdh', 'scs', 'sdh', 'fumarase', 'mdh'],
 regions: [
-{ type: 'circle', label: 'Chu trình axit citric', color: TAN, cx: cx, cy: cy, r: R + 150 }
+{ type: 'circle', label: 'Chu trình acid citric', color: TAN, cx: cx, cy: cy, r: R + 150 }
 ],
 notes: []
 };
@@ -230,8 +230,8 @@ function ldhReaction() {
 return {
 id: 'ldh', step: 11, enzyme: 'ldh', substrates: ['pyr'], products: ['lac'],
 ins: ['nadh'], outs: ['nad'], arrows: [{ from: 'pyr', to: 'lac' }], twoWay: true,
-type: 'Reduction (NADH)', irreversible: false,
-equation: 'Pyruvat + NADH + H⁺ ⇌ L-Lactate + NAD⁺',
+type: 'Khử (NADH)', irreversible: false,
+equation: 'Pyruvate + NADH + H⁺ ⇌ L-Lactate + NAD⁺',
 hint: 'Nhóm ketone bị khử thành rượu nhờ các electron từ chất mang electron. Chất mang đó trở lại dạng oxi hóa, giúp bước oxi hóa ở đoạn trước của con đường tiếp tục hoạt động khi không có oxy.',
 hl: { sub: { pyr: ['ket'] }, prod: { lac: ['choh'] } }
 };
@@ -251,8 +251,8 @@ var reactions = [
 id: 'c1', step: 1, enzyme: 'complex1', substrates: ['nadh'], products: ['qh2'],
 ins: ['q'], outs: ['nad', 'hplus'], arrows: [{ from: 'nadh', to: 'qh2' }],
 avoid: ['nadh', 'hplus', 'etcnad'],
-type: 'Electron transfer and proton pumping', irreversible: false,
-equation: 'NADH + H⁺ + Q + 4 H⁺(ma trận) → NAD⁺ + QH₂ + 4 H⁺(khoang giữa màng)',
+type: 'Vận chuyển electron và bơm proton', irreversible: false,
+equation: 'NADH + H⁺ + Q + 4 H⁺(chất nền ty thể) → NAD⁺ + QH₂ + 4 H⁺(khoang gian màng)',
 hint: 'Các electron từ chất mang nucleotide dạng khử đi qua một flavin và chuỗi cụm sắt-lưu huỳnh tới một chất mang tan trong lipid khuếch tán trong màng. Năng lượng giải phóng được dùng để vận chuyển các ion qua màng trong.',
 hl: { sub: { nadh: ['h4'] }, prod: { qh2: ['hq'] } }
 },
@@ -261,7 +261,7 @@ id: 'c2', step: 2, tile: 'Tổ hợp II', enzyme: 'sdh', substrates: ['fadh2'], 
 ins: ['q'], outs: ['fad'], arrows: [{ from: 'fadh2', to: 'qh2' }],
 cof: { 'in': 'east', out: 'east' },
 avoid: ['fadh2', 'etcfad'],
-type: 'Electron transfer (no proton pumping)', irreversible: false,
+type: 'Vận chuyển electron (không bơm proton)', irreversible: false,
 equation: 'FADH₂ + Q → FAD + QH₂',
 hint: 'Các electron từ một flavin gắn cộng hóa trị được chuyển sang cùng chất mang tan trong lipid đó, nhưng phức hợp này không vận chuyển bất kỳ ion nào qua màng.',
 hl: { sub: { fadh2: ['nh'] }, prod: { qh2: ['hq'] } }
@@ -270,8 +270,8 @@ hl: { sub: { fadh2: ['nh'] }, prod: { qh2: ['hq'] } }
 id: 'c3', step: 3, enzyme: 'complex3', substrates: ['qh2'], products: ['cytc'],
 ins: ['cytcox'], outs: ['q', 'hplus'], arrows: [{ from: 'qh2', to: 'cytc' }],
 avoid: ['hplus', 'ubiquinone'],
-type: 'Electron transfer and proton pumping (quinone cycle)', irreversible: false,
-equation: 'QH₂ + 2 cyt c (Fe³⁺) + 2 H⁺(ma trận) → Q + 2 cyt c (Fe²⁺) + 4 H⁺(khoảng gian màng)',
+type: 'Vận chuyển electron và bơm proton (chu trình Q)', irreversible: false,
+equation: 'QH₂ + 2 cyt c (Fe³⁺) + 2 H⁺(chất nền ty thể) → Q + 2 cyt c (Fe²⁺) + 4 H⁺(khoảng gian màng)',
 hint: 'Chất mang tan trong lipid dạng khử truyền từng electron một cho một protein heme nhỏ di động trong khoang gian màng (chu trình quinone), đồng thời các ion được bơm qua màng. Antimycin A ức chế bước này.',
 hl: { sub: { qh2: ['hq'] }, prod: { cytc: ['fe'] } }
 },
@@ -279,8 +279,8 @@ hl: { sub: { qh2: ['hq'] }, prod: { cytc: ['fe'] } }
 id: 'c4', step: 4, enzyme: 'complex4', substrates: ['cytc'], products: ['h2o'],
 ins: ['o2'], outs: ['cytcox', 'hplus'], arrows: [{ from: 'cytc', to: 'h2o' }],
 avoid: ['hplus', 'h2o', 'cytcoxm'],
-type: 'Electron transfer to O₂ and proton pumping', irreversible: true,
-equation: '4 cyt c (Fe²⁺) + O₂ + 8 H⁺(ma trận) → 4 cyt c (Fe³⁺) + 2 H₂O + 4 H⁺(khoảng gian màng)',
+type: 'Vận chuyển electron tới O₂ và bơm proton', irreversible: true,
+equation: '4 cyt c (Fe²⁺) + O₂ + 8 H⁺(chất nền ty thể) → 4 cyt c (Fe³⁺) + 2 H₂O + 4 H⁺(khoảng gian màng)',
 hint: 'Protein heme nhỏ được tái oxi hóa khi bốn electron được chuyển qua các trung tâm đồng và heme tới chất nhận electron cuối cùng của hô hấp hiếu khí, làm chất này bị khử hoàn toàn. Các ion được bơm qua màng. Cyanide và carbon monoxide ức chế bước này.',
 hl: { sub: { cytc: ['fe'] } }
 },
@@ -288,8 +288,8 @@ hl: { sub: { cytc: ['fe'] } }
 id: 'c5', step: 5, tile: 'Phức hợp V', enzyme: 'atpsynthase', substrates: ['adp'], products: ['atp'],
 ins: ['pi', 'hplus'], outs: ['h2o'], arrows: [{ from: 'adp', to: 'atp' }],
 avoid: ['adp', 'atp', 'hplus', 'etcwater'],
-type: 'ATP synthesis (chemiosmosis)', irreversible: false,
-equation: 'ADP + Pᵢ + H⁺ + 4 H⁺ (khoảng gian màng) → ATP + H₂O + 4 H⁺ (chất nền)',
+type: 'Tổng hợp ATP (hóa thẩm thấu)', irreversible: false,
+equation: 'ADP + Pᵢ + H⁺ + 4 H⁺ (khoảng gian màng) → ATP + H₂O + 4 H⁺ (chất nền ty thể)',
 hint: 'Các ion chảy ngược qua màng xuyên qua một động cơ quay, và chuyển động quay dẫn động đầu xúc tác nối nucleotide diphosphate với một ion vô cơ để tạo nucleotide triphosphate.',
 hl: { sub: { adp: ['tail'] }, prod: { atp: ['tail'] } }
 }
@@ -301,7 +301,7 @@ order: ['c1', 'c2', 'c3', 'c4', 'c5'],
 regions: [
 { type: 'rect', label: 'Khoảng gian màng', color: BLUE, x: 20, y: 20, w: 1520, h: 250 },
 { type: 'rect', label: 'màng trong ty thể', color: '#EDCB93', x: 20, y: 270, w: 1520, h: 250 },
-{ type: 'rect', label: 'Ma trận', color: TAN, x: 20, y: 520, w: 1520, h: 540 },
+{ type: 'rect', label: 'Chất nền ty thể', color: TAN, x: 20, y: 520, w: 1520, h: 540 },
 { type: 'rect', label: 'tổng hợp ATP', color: '#EFD9B3', x: 790, y: 810, w: 640, h: 230 }
 ],
 notes: []
@@ -319,7 +319,7 @@ var reactions = [
 id: 'se1', step: 1, enzyme: 'complex1', substrates: ['nadh'], products: ['qh2'],
 ins: [], outs: ['nad'], arrows: [{ from: 'nadh', to: 'qh2' }],
 avoid: ['nadh', 'hplus', 'etcnad'],
-type: 'Electron transfer and proton pumping', irreversible: false,
+type: 'Vận chuyển electron và bơm proton', irreversible: false,
 equation: 'NADH + H⁺ + Q → NAD⁺ + QH₂',
 hint: 'Một chất mang chứa đầy electron truyền chúng cho protein lớn đầu tiên trên màng. Protein này chuyển tiếp chúng sang một chất mang nhỏ di động trong màng và dùng năng lượng để đẩy bốn proton ra khỏi chất nền ty thể.',
 hl: { sub: { nadh: ['h4'] }, prod: { qh2: ['hq'] } }
@@ -329,7 +329,7 @@ id: 'se2', step: 2, tile: 'Tổ hợp II', enzyme: 'sdh', substrates: ['fadh2'],
 ins: [], outs: ['fad'], arrows: [{ from: 'fadh2', to: 'qh2' }],
 cof: { 'in': 'west', out: 'east' },
 avoid: ['fadh2', 'etcfad'],
-type: 'Electron transfer (no proton pumping)', irreversible: false,
+type: 'Vận chuyển electron (không bơm proton)', irreversible: false,
 equation: 'FADH₂ + Q → FAD + QH₂',
 hint: 'Một lối vào thứ hai: các electron từ một chất mang khác nhập vào cùng chất mang di động trong màng và bỏ qua protein lớn đầu tiên. Protein này đồng thời là một enzyme của chu trình TCA và hoàn toàn không bơm proton.',
 hl: { sub: { fadh2: ['nh'] }, prod: { qh2: ['hq'] } }
@@ -338,7 +338,7 @@ hl: { sub: { fadh2: ['nh'] }, prod: { qh2: ['hq'] } }
 id: 'se3', step: 3, enzyme: 'complex3', substrates: ['qh2'], products: ['cytc'],
 ins: ['cytcox'], outs: ['q'], arrows: [{ from: 'qh2', to: 'cytc' }],
 avoid: ['hplus', 'ubiquinone'],
-type: 'Electron transfer and proton pumping', irreversible: false,
+type: 'Vận chuyển electron và bơm proton', irreversible: false,
 equation: 'QH₂ + 2 cyt c (oxy hóa) → Q + 2 cyt c (khử)',
 hint: 'Chất mang di động trong màng truyền từng electron một cho một protein heme nhỏ nằm ở mặt ngoài của màng. Phức hợp protein này đẩy thêm bốn proton ra ngoài khi hoạt động.',
 hl: { sub: { qh2: ['hq'] }, prod: { cytc: ['fe'] } }
@@ -347,8 +347,8 @@ hl: { sub: { qh2: ['hq'] }, prod: { cytc: ['fe'] } }
 id: 'se4', step: 4, enzyme: 'complex4', substrates: ['cytc'], products: ['h2o'],
 ins: ['o2'], outs: ['cytcox'], arrows: [{ from: 'cytc', to: 'h2o' }],
 avoid: ['hplus', 'h2o', 'cytcoxm'],
-type: 'Electron transfer to O₂ and proton pumping', irreversible: true,
-equation: '2 cytochrome c (dạng khử) + ½ O₂ + 2 H⁺ → 2 cytochrome c (dạng oxy hóa) + H₂O',
+type: 'Vận chuyển electron tới O₂ và bơm proton', irreversible: true,
+equation: '2 cyt c (khử) + ½ O₂ + 2 H⁺ → 2 cyt c (oxy hóa) + H₂O',
 hint: 'Protein cuối cùng của chuỗi truyền các electron cùng với các proton từ chất nền ty thể tới chất nhận cuối cùng của sự sống hiếu khí, làm nó bị khử hoàn toàn. Các chất độc như cyanide làm ngừng chuỗi ở bước này.',
 hl: { sub: { cytc: ['fe'] } }
 },
@@ -356,7 +356,7 @@ hl: { sub: { cytc: ['fe'] } }
 id: 'se5', step: 5, tile: 'Phức hợp V', enzyme: 'atpsynthase', substrates: ['adp'], products: ['atp'],
 ins: ['pi'], outs: [], arrows: [{ from: 'adp', to: 'atp' }],
 avoid: ['adp', 'atp', 'hplus', 'etcwater', 'h2o'],
-type: 'ATP synthesis (chemiosmosis)', irreversible: false,
+type: 'Tổng hợp ATP (hóa thẩm thấu)', irreversible: false,
 equation: 'ADP + Pᵢ + H⁺ → ATP + H₂O',
 hint: 'Các proton chảy ngược vào chất nền ty thể qua một động cơ protein quay. Chuyển động quay dẫn động đầu xúc tác nối nucleotide diphosphate và ion vô cơ thành triphosphate — đây là nơi gradient nồng độ phát huy tác dụng.',
 hl: { sub: { adp: ['tail'] }, prod: { atp: ['tail'] } }
@@ -367,7 +367,7 @@ nodes: nodes, reactions: reactions, order: ['se1', 'se2', 'se3', 'se4', 'se5'],
 regions: [
 { type: 'rect', label: 'Khoảng gian màng', color: BLUE, x: 20, y: 20, w: 1640, h: 250 },
 { type: 'rect', label: 'màng trong ty thể', color: '#EDCB93', x: 20, y: 270, w: 1640, h: 250 },
-{ type: 'rect', label: 'Ma trận', color: TAN, x: 20, y: 520, w: 1640, h: 540 },
+{ type: 'rect', label: 'Chất nền ty thể', color: TAN, x: 20, y: 520, w: 1640, h: 540 },
 { type: 'rect', label: 'tổng hợp ATP', color: '#EFD9B3', x: 830, y: 810, w: 820, h: 230 }
 ],
 notes: [
@@ -388,7 +388,7 @@ var reactions = [
 {
 id: 'pgmut', step: 1, enzyme: 'pglucomutase', substrates: ['g6p'], products: ['g1p'],
 ins: [], outs: [], arrows: [{ from: 'g6p', to: 'g1p' }], twoWay: true,
-type: 'Phosphoryl shift', irreversible: false,
+type: 'Chuyển vị nhóm phosphoryl', irreversible: false,
 equation: 'Glucose 6-phosphate ⇌ Glucose 1-phosphate',
 hint: 'Một nhóm phosphoryl dịch chuyển từ carbon 6 sang carbon 1 trên cùng phân tử đường thông qua một chất trung gian bisphosphate. Không có chất nào được thêm hay bớt và phản ứng hoàn toàn thuận nghịch.',
 hl: {}
@@ -397,7 +397,7 @@ hl: {}
 id: 'ugp', step: 2, enzyme: 'ugpase', substrates: ['g1p'], products: ['udpg'],
 ins: ['utp'], outs: ['ppi'], arrows: [{ from: 'g1p', to: 'udpg' }], twoWay: true,
 avoid: ['ump'],
-type: 'Nucleotidyl transfer (activation)', irreversible: false,
+type: 'Chuyển nhóm nucleotidyl (hoạt hóa)', irreversible: false,
 equation: 'Glucose 1-phosphate + UTP ⇌ UDP-glucose + PPᵢ',
 hint: 'Đường phosphate tấn công một nucleotide triphosphate, nhận lấy đơn vị nucleoside monophosphate của nó và giải phóng hai nhóm phosphoryl còn lại cùng nhau. Phân tử đường nay đã được hoạt hóa cho tổng hợp polymer. Sự phân cắt cặp phosphat được giải phóng giúp kéo phản ứng tiến về phía trước.',
 hl: { prod: { udpg: ['udp'] } }
@@ -406,7 +406,7 @@ hl: { prod: { udpg: ['udp'] } }
 id: 'gsyn', step: 3, enzyme: 'glycogensynthase', substrates: ['udpg'], products: ['glycogen'],
 ins: [], outs: ['udp'], arrows: [{ from: 'udpg', to: 'glycogen' }],
 cof: { 'in': 'east', out: 'east' },
-type: 'Glycosyl transfer', irreversible: true,
+type: 'Chuyển nhóm glycosyl', irreversible: true,
 equation: 'UDP-glucose + Glycogen(n) → UDP + Glycogen(n+1) + H⁺',
 hint: 'Phân tử đường đã hoạt hóa được chuyển lên đầu không khử của chuỗi polymer dự trữ đang dài ra, tạo liên kết alpha-1,4 glycosidic và giải phóng nucleoside diphosphate. Đây là bước điều hòa chủ chốt của quá trình dự trữ.',
 hl: { sub: { udpg: ['udp'] }, prod: { glycogen: ['glyc'] } }
@@ -414,7 +414,7 @@ hl: { sub: { udpg: ['udp'] }, prod: { glycogen: ['glyc'] } }
 {
 id: 'gphos', step: 4, enzyme: 'glycogenphosphorylase', substrates: ['glycogen'], products: ['g1p'],
 ins: ['pi'], outs: [], arrows: [{ from: 'glycogen', to: 'g1p' }],
-type: 'Sự phân giải photphoric', irreversible: false,
+type: 'Phosphorolysis (phân cắt bằng Pᵢ)', irreversible: false,
 equation: 'Glycogen(n) + Pᵢ → Glycogen(n-1) + Glucose 1-phosphate',
 hint: 'Chuỗi polymer bị phân cắt từ đầu không khử nhờ sự tấn công của một ion vô cơ thay vì nước, nên phân tử đường giải phóng ra đã mang sẵn nhóm phosphoryl mà không tốn ATP.',
 hl: {}
@@ -437,15 +437,15 @@ var reactions = [
 id: 'pc', step: 1, enzyme: 'pc', substrates: ['pyr'], products: ['oaa'],
 ins: ['atp'], outs: ['adp', 'pi'], arrows: [{ from: 'pyr', to: 'oaa' }],
 avoid: ['co2', 'hco3'],
-type: 'Carboxylation (bypass of pyruvate kinase)', irreversible: true,
-equation: 'Pyruvat + HCO₃⁻ + ATP → Oxaloaxetat + ADP + Pᵢ + H⁺',
+type: 'Carboxyl hóa (bước đi vòng qua pyruvate kinase)', irreversible: true,
+equation: 'Pyruvate + HCO₃⁻ + ATP → Oxaloacetate + ADP + Pᵢ + H⁺',
 hint: 'Một đơn vị 1 carbon từ bicarbonate được gắn vào acid keto 3 carbon tạo nhóm carboxyl mới nhờ năng lượng của nucleotide triphosphate, sinh ra một acid 4 carbon. Enzyme cần biotin, hoạt động trong ty thể và là bước vòng tránh (bypass) đầu tiên của con đường đảo ngược.',
 hl: {}
 },
 {
 id: 'pepck', step: 2, enzyme: 'pepck', substrates: ['oaa'], products: ['pep'],
 ins: ['gtp'], outs: ['gdp', 'co2'], arrows: [{ from: 'oaa', to: 'pep' }],
-type: 'Decarboxylation and phosphorylation (bypass of pyruvate kinase)', irreversible: false,
+type: 'Khử carboxyl và phosphoryl hóa (bước đi vòng qua pyruvate kinase)', irreversible: false,
 equation: 'Oxaloacetate + GTP → Phosphoenolpyruvate + CO₂ + GDP',
 hint: 'Acid 4 carbon mất một nhóm carboxyl dưới dạng khí đồng thời một nucleotide triphosphate cho một nhóm phosphoryl, tạo thành enol phosphate giàu năng lượng. Cùng với bước trước, phản ứng này hoàn tất việc vòng tránh bước cuối của đường phân.',
 hl: {}
@@ -453,7 +453,7 @@ hl: {}
 {
 id: 'enolr', step: 3, enzyme: 'enolase', substrates: ['pep'], products: ['pg2'],
 ins: ['h2o'], outs: [], arrows: [{ from: 'pep', to: 'pg2' }], cof: LEFT_RIGHT, twoWay: true,
-type: 'Hydration (reverse of glycolysis)', irreversible: false,
+type: 'Hydrat hóa (chiều ngược đường phân)', irreversible: false,
 equation: 'Phosphoenolpyruvate + H₂O ⇌ 2-Phosphoglycerate',
 hint: 'Một phân tử nhỏ cộng vào liên kết đôi của enol phosphate. Chính enzyme hoạt động trong đường phân xúc tác bước này theo chiều ngược lại.',
 hl: {}
@@ -461,7 +461,7 @@ hl: {}
 {
 id: 'pgmr', step: 4, enzyme: 'pgm', substrates: ['pg2'], products: ['pg3'],
 ins: [], outs: [], arrows: [{ from: 'pg2', to: 'pg3' }], twoWay: true,
-type: 'Phosphoryl shift (reverse of glycolysis)', irreversible: false,
+type: 'Chuyển vị nhóm phosphoryl (chiều ngược đường phân)', irreversible: false,
 equation: '2-Phosphoglycerate ⇌ 3-Phosphoglycerate',
 hint: 'Một nhóm phosphat chuyển vị từ carbon 2 sang carbon 3 trên cùng phân tử. Không có gì được thêm vào hay tách ra. Đây là cùng enzyme như trong đường phân nhưng chạy theo chiều ngược lại.',
 hl: {}
@@ -470,7 +470,7 @@ hl: {}
 id: 'pgkr', step: 5, enzyme: 'pgk', substrates: ['pg3'], products: ['bpg13'],
 ins: ['atp'], outs: ['adp'], arrows: [{ from: 'pg3', to: 'bpg13' }],
 cof: LEFT_RIGHT, twoWay: true,
-type: 'Phosphoryl transfer (reverse of glycolysis)', irreversible: false,
+type: 'Chuyển nhóm phosphoryl (chiều ngược đường phân)', irreversible: false,
 equation: '3-Phosphoglycerate + ATP ⇌ 1,3-Bisphosphoglycerate + ADP',
 hint: 'Một nhóm phosphoryl được chuyển từ nucleotide triphosphate lên nhóm carboxyl, tạo thành acyl phosphate giàu năng lượng. Đây là liên kết giàu năng lượng thứ ba bị tiêu tốn cho mỗi đơn vị 3 carbon, sau hai liên kết đã dùng để vòng tránh pyruvate kinase.',
 hl: {}
@@ -479,7 +479,7 @@ hl: {}
 id: 'gapdhr', step: 6, enzyme: 'gapdh', substrates: ['bpg13'], products: ['g3p'],
 ins: ['nadh'], outs: ['nad', 'pi'], arrows: [{ from: 'bpg13', to: 'g3p' }],
 cof: LEFT_RIGHT, twoWay: true,
-type: 'Reduction (reverse of glycolysis)', irreversible: false,
+type: 'Khử (chiều ngược đường phân)', irreversible: false,
 equation: '1,3-Bisphosphoglycerate + NADH + H⁺ ⇌ Glyceraldehyde 3-phosphate + NAD⁺ + Pᵢ',
 hint: 'Nhóm acyl giàu năng lượng bị khử thành aldehyde nhờ các electron từ chất mang electron, đồng thời giải phóng một ion vô cơ. Chính enzyme của đường phân xúc tác bước này theo chiều ngược lại.',
 hl: {}
@@ -488,7 +488,7 @@ hl: {}
 id: 'tpir', step: 7, enzyme: 'tpi', substrates: ['g3p'], products: ['dhap'],
 ins: [], outs: [], arrows: [{ from: 'g3p', to: 'dhap' }],
 cof: { 'in': 'up', out: 'down' }, twoWay: true,
-type: 'Isomerization (reverse of glycolysis)', irreversible: false,
+type: 'Đồng phân hóa (chiều ngược đường phân)', irreversible: false,
 equation: 'Glyceraldehyde 3-phosphate ⇌ Dihydroxyacetone phosphate',
 hint: 'Triose mang nhóm aldehyde được chuyển thành đồng phân ketone của nó bằng cách dịch chuyển nhóm carbonyl, để hai mảnh 3 carbon có thể nối với nhau. Không có đồng yếu tố tham gia.',
 hl: {}
@@ -496,7 +496,7 @@ hl: {}
 {
 id: 'aldolr', step: 8, enzyme: 'aldolase', substrates: ['dhap', 'g3p'], products: ['f16bp'],
 ins: [], outs: [], arrows: [{ from: 'dhap', to: 'f16bp' }, { from: 'g3p', to: 'f16bp' }], twoWay: true,
-type: 'Aldol condensation (reverse of glycolysis)', irreversible: false,
+type: 'Ngưng tụ aldol (chiều ngược đường phân)', irreversible: false,
 equation: 'Dihydroxyacetone phosphate + Glyceraldehyde 3-phosphate ⇌ Fructose 1,6-bisphosphate',
 hint: 'Hai mảnh 3 carbon, một mảnh mang nhóm ketone và một mảnh mang nhóm aldehyde, được nối với nhau giữa carbon 3 và carbon 4 để tạo đường bisphosphate 6 carbon. Không có chất nào khác bị tiêu thụ hay giải phóng.',
 hl: {}
@@ -504,7 +504,7 @@ hl: {}
 {
 id: 'fbpase', step: 9, enzyme: 'fbpase', substrates: ['f16bp'], products: ['f6p'],
 ins: ['h2o'], outs: ['pi'], arrows: [{ from: 'f16bp', to: 'f6p' }], cof: LEFT_RIGHT,
-type: 'Hydrolysis (bypass of phosphofructokinase)', irreversible: true,
+type: 'Thủy phân (bước đi vòng qua phosphofructokinase)', irreversible: true,
 equation: 'Fructose 1,6-bisphosphate + H₂O → Fructose 6-phosphate + Pᵢ',
 hint: 'Nhóm phosphoryl ở carbon 1 bị loại bỏ bằng thủy phân và giải phóng dưới dạng ion vô cơ, tạo thành dạng monophosphate. Bước này vòng tránh điểm điều hòa chính của đường phân và là bước điều hòa chủ chốt của con đường đảo ngược.',
 hl: {}
@@ -512,7 +512,7 @@ hl: {}
 {
 id: 'pgir', step: 10, enzyme: 'pgi', substrates: ['f6p'], products: ['g6p'],
 ins: [], outs: [], arrows: [{ from: 'f6p', to: 'g6p' }], twoWay: true,
-type: 'Isomerization (reverse of glycolysis)', irreversible: false,
+type: 'Đồng phân hóa (chiều ngược đường phân)', irreversible: false,
 equation: 'Fructose 6-phosphate ⇌ Glucose 6-phosphate',
 hint: 'Vòng 5 cạnh của ketose mở ra, nhóm carbonyl chuyển từ carbon 2 sang carbon 1, rồi phân tử đường đóng lại thành vòng 6 cạnh. Không cần đồng yếu tố.',
 hl: {}
@@ -520,7 +520,7 @@ hl: {}
 {
 id: 'g6pase', step: 11, enzyme: 'g6pase', substrates: ['g6p'], products: ['glc'],
 ins: ['h2o'], outs: ['pi'], arrows: [{ from: 'g6p', to: 'glc' }], cof: LEFT_RIGHT,
-type: 'Hydrolysis (bypass of hexokinase)', irreversible: true,
+type: 'Thủy phân (bước đi vòng qua hexokinase)', irreversible: true,
 equation: 'Glucose 6-phosphate + H₂O → Glucose + Pᵢ',
 hint: 'Nhóm phosphoryl ở carbon 6 bị loại bỏ bằng thủy phân và giải phóng dưới dạng ion vô cơ, trả lại phân tử đường tự do có thể rời khỏi tế bào. Bước này vòng tránh bước đầu của đường phân và xảy ra chủ yếu ở gan và thận.',
 hl: {}
@@ -529,7 +529,7 @@ hl: {}
 return {
 nodes: nodes, reactions: reactions,
 order: ['pc', 'pepck', 'enolr', 'pgmr', 'pgkr', 'gapdhr', 'tpir', 'aldolr', 'fbpase', 'pgir', 'g6pase'],
-regions: [{ type: 'rect', label: 'Quá trình tân tạo glucose', color: PINK, x: 20, y: 20, w: 810, h: row(9) + 76 + 84 - 20 }],
+regions: [{ type: 'rect', label: 'Tân tạo glucose', color: PINK, x: 20, y: 20, w: 810, h: row(9) + 76 + 84 - 20 }],
 notes: [
 note('Vượt qua cơ chế hoạt động của hexokinase,', 40, row(0) + 200), note('bước 11', 40, row(0) + 230),
 note('Đường vòng của', 40, row(2) + 150), note('phosphofructokinase-1,', 40, row(2) + 180), note('bước 9', 40, row(2) + 210),
@@ -543,15 +543,15 @@ return [
 {
 id: 'pdecarb', step: 11, enzyme: 'pyrdecarb', substrates: ['pyr'], products: ['acet'],
 ins: [], outs: ['co2'], arrows: [{ from: 'pyr', to: 'acet' }],
-type: 'Khử cacbon', irreversible: true,
-equation: 'Pyruvat + H⁺ → Acetaldehyde + CO₂',
+type: 'Khử carboxyl (Decarboxyl hóa)', irreversible: true,
+equation: 'Pyruvate + H⁺ → Acetaldehyde + CO₂',
 hint: 'Acid keto 3 carbon mất nhóm carboxyl dưới dạng khí, để lại một aldehyde 2 carbon. Enzyme cần thiamine pyrophosphate và có ở nấm men cùng một số vi khuẩn, không có ở động vật.',
 hl: {}
 },
 {
 id: 'adh', step: 12, enzyme: 'adh', substrates: ['acet'], products: ['etoh'],
 ins: ['nadh'], outs: ['nad'], arrows: [{ from: 'acet', to: 'etoh' }], twoWay: true,
-type: 'Reduction (NADH)', irreversible: false,
+type: 'Khử (NADH)', irreversible: false,
 equation: 'Acetaldehyde + NADH + H⁺ ⇌ Ethanol + NAD⁺',
 hint: 'Aldehyde bị khử thành rượu nhờ các electron từ chất mang electron; chất mang này trở lại dạng oxi hóa để đường phân có thể tiếp tục chạy khi không có oxy.',
 hl: {}
@@ -569,23 +569,23 @@ var reactions = [
 id: 'lipase', step: 1, enzyme: 'lipase', substrates: ['tag'], products: ['fa', 'glycerol'],
 ins: ['h2o'], outs: [], arrows: [{ from: 'tag', to: 'fa' }, { from: 'tag', to: 'glycerol' }],
 type: 'Thủy phân', irreversible: false,
-equation: 'Triacylglycerol + 3 H₂O → Glycerol + 3 Axit béo + 3 H⁺',
+equation: 'Triacylglycerol + 3 H₂O → Glycerol + 3 Fatty acids + 3 H⁺',
 hint: 'Các liên kết ester giữ ba chuỗi acyl trên khung rượu 3 carbon bị cắt bằng phản ứng thủy phân, giải phóng các chuỗi tự do dưới dạng acid và khung rượu. Ở tế bào mỡ, bước này được bật lên bởi các hormone như epinephrine và glucagon.',
 hl: { sub: { tag: ['ester'] } }
 },
 {
 id: 'acs', step: 2, enzyme: 'acs', substrates: ['fa'], products: ['acoa'],
 ins: ['coa', 'atp'], outs: ['amp', 'ppi'], arrows: [{ from: 'fa', to: 'acoa' }], cof: LEFT_RIGHT,
-type: 'Activation (thioester formation)', irreversible: true,
-equation: 'Axit béo + CoA-SH + ATP → Axit béo acyl-CoA + AMP + PPᵢ',
+type: 'Hoạt hóa (hình thành liên kết thioester)', irreversible: true,
+equation: 'Fatty acid + CoA-SH + ATP → Fatty acyl-CoA + AMP + PPᵢ',
 hint: 'Acid tự do được hoạt hóa: nó được nối với chất mang chứa lưu huỳnh qua liên kết thioester, dùng một nucleotide triphosphate bị cắt thành monophosphate và giải phóng cùng lúc hai nhóm phosphoryl. Quá trình này tiêu tốn hai liên kết giàu năng lượng, sau đó chuỗi đã hoạt hóa được vận chuyển vào ty thể.',
 hl: {}
 },
 {
 id: 'acadh', step: 3, enzyme: 'acadh', substrates: ['acoa'], products: ['enoyl'],
 ins: ['fad'], outs: ['fadh2'], arrows: [{ from: 'acoa', to: 'enoyl' }], cof: LEFT_RIGHT,
-type: 'Oxidation (FAD)', irreversible: false,
-equation: 'Acyl-CoA béo + FAD → trans-Δ²-Enoyl-CoA + FADH₂',
+type: 'Oxy hóa (FAD)', irreversible: false,
+equation: 'Fatty acyl-CoA + FAD → trans-Δ²-Enoyl-CoA + FADH₂',
 hint: 'Hai nguyên tử hydro bị tách khỏi các carbon kế cận liên kết thioester, tạo ra một liên kết đôi trans. Các electron đi tới một đồng yếu tố flavin gắn trên enzyme.',
 hl: {}
 },
@@ -593,7 +593,7 @@ hl: {}
 id: 'enoylh', step: 4, enzyme: 'enoylh', substrates: ['enoyl'], products: ['hydroxy'],
 ins: ['h2o'], outs: [], arrows: [{ from: 'enoyl', to: 'hydroxy' }],
 cof: LEFT_RIGHT,
-type: 'Cấp nước', irreversible: false,
+type: 'Hydrat hóa (cộng H₂O)', irreversible: false,
 equation: 'trans-Δ²-Enoyl-CoA + H₂O ⇌ L-β-Hydroxyacyl-CoA',
 hint: 'Một phân tử nhỏ cộng vào liên kết đôi trans, gắn nhóm hydroxyl vào carbon beta với cấu hình không gian L. Không có sự thay đổi trạng thái oxi hóa.',
 hl: {}
@@ -602,7 +602,7 @@ hl: {}
 id: 'hadh', step: 5, enzyme: 'hadh', substrates: ['hydroxy'], products: ['keto'],
 ins: ['nad'], outs: ['nadh'], arrows: [{ from: 'hydroxy', to: 'keto' }],
 cof: LEFT_RIGHT,
-type: 'Oxidation (NAD⁺)', irreversible: false,
+type: 'Oxy hóa (NAD⁺)', irreversible: false,
 equation: 'L-β-Hydroxyacyl-CoA + NAD⁺ ⇌ β-Ketoacyl-CoA + NADH + H⁺',
 hint: 'Nhóm beta-hydroxyl bị oxi hóa thành ketone và các electron được thu nhận bởi một chất mang electron.',
 hl: {}
@@ -611,15 +611,15 @@ hl: {}
 id: 'thiolase', step: 6, enzyme: 'thiolase', substrates: ['keto'], products: ['acetyl', 'acoa'],
 ins: ['coa'], outs: [],
 arrows: [{ from: 'keto', to: 'acetyl' }, { from: 'keto', to: 'acoa', via: [{ x: 290, y: row(4) }, { x: 290, y: row(1) }] }],
-type: 'Thiolysis', irreversible: false,
-equation: 'β-Ketoacyl-CoA + CoA-SH ⇌ Acetyl-CoA + Fatty acyl-CoA (ngắn hơn hai nguyên tử carbon)',
+type: 'Phân cắt bằng thiol (thiolysis)', irreversible: false,
+equation: 'β-Ketoacyl-CoA + CoA-SH ⇌ Acetyl-CoA + Fatty acyl-CoA (ngắn hơn 2 carbon)',
 hint: 'Một chất mang chứa lưu huỳnh thứ hai tấn công vào carbon beta-keto và cắt chuỗi giữa carbon alpha và beta. Một đơn vị 2 carbon rời đi làm phân tử đầu vào của chu trình TCA, còn chuỗi ngắn đi 2 carbon quay lại đầu vòng xoắn.',
 hl: {}
 }
 ];
 return {
 nodes: nodes, reactions: reactions, order: ['lipase', 'acs', 'acadh', 'enoylh', 'hadh', 'thiolase'],
-regions: [{ type: 'rect', label: 'Quá trình oxy hóa axit béo', color: GREEN, x: 20, y: 20, w: 1010, h: row(4) + 76 + 84 - 20 }],
+regions: [{ type: 'rect', label: 'Quá trình oxy hóa acid béo', color: GREEN, x: 20, y: 20, w: 1010, h: row(4) + 76 + 84 - 20 }],
 notes: [
 note('Ngắn hơn 2 nguyên tử carbon,', 270, row(2) + 150, 'end', 18), note('quay lại bước 3', 270, row(2) + 176, 'end', 18),
 note('Chu trình xoắn ốc lặp lại cho đến khi hết dây chuyền.', 40, row(4) + 130, 'start', 18)
@@ -635,23 +635,23 @@ var reactions = [
 {
 id: 'sb1', step: 1, enzyme: 'acs', substrates: ['fa'], products: ['acoa'],
 ins: ['coa', 'atp'], outs: ['amp', 'ppi'], arrows: [{ from: 'fa', to: 'acoa' }], cof: LEFT_RIGHT,
-type: 'Activation (thioester formation)', irreversible: true,
-equation: 'Axit béo + CoA-SH + ATP → Axit béo acyl-CoA + AMP + PPᵢ',
+type: 'Hoạt hóa (hình thành liên kết thioester)', irreversible: true,
+equation: 'Fatty acid + CoA-SH + ATP → Fatty acyl-CoA + AMP + PPᵢ',
 hint: 'Một chuỗi dài tự do có đầu acid chưa thể đi vào chu trình ngay. Trước tiên nó được gắn với một chất mang chứa lưu huỳnh có nguồn gốc từ vitamin nhóm B, và năng lượng cho việc gắn kết lấy từ một nucleotide bị cắt tận gốc, tốn tương đương hai liên kết giàu năng lượng.',
 hl: {}
 },
 {
 id: 'sb2', step: 2, enzyme: 'acadh', substrates: ['acoa'], products: ['enoyl'],
 ins: ['fad'], outs: ['fadh2'], arrows: [{ from: 'acoa', to: 'enoyl' }],
-type: 'Oxidation (FAD)', irreversible: false,
-equation: 'Acyl-CoA béo + FAD → trans-Δ²-Enoyl-CoA + FADH₂',
+type: 'Oxy hóa (FAD)', irreversible: false,
+equation: 'Fatty acyl-CoA + FAD → trans-Δ²-Enoyl-CoA + FADH₂',
 hint: 'Chu trình bắt đầu bằng một phản ứng oxi hóa: hai hydro bị tách khỏi carbon thứ hai và thứ ba của chuỗi, để lại một liên kết đôi trans. Các electron được thu nhận bởi chất mang flavin rồi chuyển tiếp tới chuỗi truyền electron.',
 hl: {}
 },
 {
 id: 'sb3', step: 3, enzyme: 'enoylh', substrates: ['enoyl'], products: ['hydroxy'],
 ins: ['h2o'], outs: [], arrows: [{ from: 'enoyl', to: 'hydroxy' }],
-type: 'Cấp nước', irreversible: false,
+type: 'Hydrat hóa (cộng H₂O)', irreversible: false,
 equation: 'trans-Δ²-Enoyl-CoA + H₂O ⇌ L-β-Hydroxyacyl-CoA',
 hint: 'Một phân tử nhỏ từ môi trường cộng vào liên kết đôi mới tạo và gắn nhóm hydroxyl vào carbon thứ ba. Không có sự oxi hóa hay khử nào trong bước này.',
 hl: {}
@@ -659,7 +659,7 @@ hl: {}
 {
 id: 'sb4', step: 4, enzyme: 'hadh', substrates: ['hydroxy'], products: ['keto'],
 ins: ['nad'], outs: ['nadh'], arrows: [{ from: 'hydroxy', to: 'keto' }],
-type: 'Oxidation (NAD⁺)', irreversible: false,
+type: 'Oxy hóa (NAD⁺)', irreversible: false,
 equation: 'L-β-Hydroxyacyl-CoA + NAD⁺ ⇌ β-Ketoacyl-CoA + NADH + H⁺',
 hint: 'Nhóm hydroxyl ở carbon thứ ba bị oxi hóa thành ketone, và lần này các electron được thu nhận bởi một chất mang di động tự do có thể vận chuyển chúng tới chuỗi truyền electron.',
 hl: {}
@@ -667,15 +667,15 @@ hl: {}
 {
 id: 'sb5', step: 5, enzyme: 'thiolase', substrates: ['keto'], products: ['acetyl', 'acoa'],
 ins: ['coa'], outs: [], arrows: [{ from: 'keto', to: 'acetyl' }, { from: 'keto', to: 'acoa' }], cof: { 'in': 'up', out: 'down' },
-type: 'Cleavage (thiolysis)', irreversible: false,
-equation: 'β-Ketoacyl-CoA + CoA-SH ⇌ Acetyl-CoA + Fatty acyl-CoA (ngắn hơn hai nguyên tử carbon)',
+type: 'Phân cắt (thiolysis)', irreversible: false,
+equation: 'β-Ketoacyl-CoA + CoA-SH ⇌ Acetyl-CoA + Fatty acyl-CoA (ngắn hơn 2 carbon)',
 hint: 'Một chất mang chứa lưu huỳnh khác tấn công vào carbon ketone và cắt đứt chuỗi giữa carbon thứ hai và thứ ba. Hai carbon rời đi làm nhiên liệu cho chu trình TCA, còn phần chuỗi ngắn đi 2 carbon quay lại đầu chu trình.',
 hl: {}
 }
 ];
 return {
 nodes: nodes, reactions: reactions, order: ['sb1', 'sb2', 'sb3', 'sb4', 'sb5'],
-regions: [{ type: 'rect', label: 'Quá trình oxy hóa axit béo', color: GREEN, x: 20, y: 20, w: 1480, h: 1410 }],
+regions: [{ type: 'rect', label: 'Quá trình oxy hóa acid béo', color: GREEN, x: 20, y: 20, w: 1480, h: 1410 }],
 notes: [
 note('Ngắn hơn 2 nguyên tử carbon,', 700, 676, 'end', 18), note('quay lại bước 2', 700, 702, 'end', 18),
 note('Lặp lại cho đến khi hết dây chuyền.', 1000, 900, 'middle', 20)
@@ -692,7 +692,7 @@ var reactions = [
 {
 id: 'ep1', step: 1, enzyme: 'complex1', substrates: ['nadh'], products: ['fmn'],
 ins: [], outs: ['nad'], arrows: [{ from: 'nadh', to: 'fmn' }], avoid: ['hplus'],
-type: 'Electron transfer (2 e⁻ and 2 H⁺)', irreversible: false,
+type: 'Vận chuyển electron (2 e⁻ và 2 H⁺)', irreversible: false,
 equation: 'NADH + FMN + H⁺ → NAD⁺ + FMNH₂',
 hint: 'Chất mang nucleotide dạng khử nhường hai electron và một proton (tức một ion hydride) cho một flavin nằm bên trong phức hợp màng đầu tiên, còn nucleotide rời đi ở dạng oxi hóa.',
 hl: { sub: { nadh: ['h4'] }, prod: { fmn: ['nh'] } }
@@ -700,7 +700,7 @@ hl: { sub: { nadh: ['h4'] }, prod: { fmn: ['nh'] } }
 {
 id: 'ep2', step: 2, enzyme: 'complex1', substrates: ['fmn'], products: ['fes'],
 ins: [], outs: [], arrows: [{ from: 'fmn', to: 'fes' }],
-type: 'Electron transfer (1 e⁻ at a time)', irreversible: false,
+type: 'Vận chuyển electron (từng 1 e⁻)', irreversible: false,
 equation: 'FMNH₂ + 2 Fe-S (oxy hóa) → FMN + 2 Fe-S (khử) + 2 H⁺',
 hint: 'Flavin chuyển hai electron của nó, từng electron một, sang các cụm kim loại được giữ trong protein bởi các gốc cysteine, nên từ đây các electron di chuyển đơn lẻ.',
 hl: { prod: { fes: ['fe'] } }
@@ -708,30 +708,30 @@ hl: { prod: { fes: ['fe'] } }
 {
 id: 'ep3', step: 3, enzyme: 'complex1', substrates: ['fes'], products: ['qh2'],
 ins: ['q'], outs: [], arrows: [{ from: 'fes', to: 'qh2' }], avoid: ['hplus'],
-type: 'Electron transfer (2 e⁻ and 2 H⁺)', irreversible: false,
-equation: '2 Fe-S (khử) + Q + 2 H⁺ (ma trận) → 2 Fe-S (oxy hóa) + QH₂',
+type: 'Vận chuyển electron (2 e⁻ và 2 H⁺)', irreversible: false,
+equation: '2 Fe-S (khử) + Q + 2 H⁺ (chất nền ty thể) → 2 Fe-S (oxy hóa) + QH₂',
 hint: 'Các trung tâm kim loại mang từng electron đơn lẻ truyền chúng cho một chất mang tan trong lipid không bao giờ rời khỏi màng, và chất mang này nhận hai hydro từ chất nền ty thể khi bị khử. Phức hợp cũng bơm bốn ion qua màng nhờ năng lượng giải phóng. Rotenone chặn chuỗi tại đây bằng cách phong bế vị trí gắn của chất mang.',
 hl: { sub: { fes: ['fe'] }, prod: { qh2: ['hq'] } }
 },
 {
 id: 'ep4', step: 4, enzyme: 'complex3', substrates: ['qh2'], products: ['cytb'],
 ins: [], outs: ['q', 'hplus'], arrows: [{ from: 'qh2', to: 'cytb' }],
-type: 'Electron transfer (heme iron Fe³⁺ to Fe²⁺)', irreversible: false,
-equation: 'QH₂ + 2 cyt b (Fe³⁺) → Q + 2 cyt b (Fe²⁺) + 2 H⁺(khoảng không gian giữa màng)',
+type: 'Vận chuyển electron (sắt nhân heme Fe³⁺ → Fe²⁺)', irreversible: false,
+equation: 'QH₂ + 2 cyt b (Fe³⁺) → Q + 2 cyt b (Fe²⁺) + 2 H⁺(khoang gian màng)',
 hint: 'Chất mang màng dạng khử truyền các electron của nó cho một protein heme thuộc phức hợp bơm tiếp theo và được giải phóng ở dạng oxi hóa, trong khi các điện tích dương nó mang xuất hiện ở phía khoang gian màng. Antimycin A gắn vào phức hợp ngay cạnh protein heme này và làm ngừng hoạt động của nó.',
 hl: { sub: { qh2: ['hq'] } }
 },
 {
 id: 'ep5', step: 5, enzyme: 'complex3', substrates: ['cytb'], products: ['cytc1'],
 ins: [], outs: [], arrows: [{ from: 'cytb', to: 'cytc1' }],
-type: 'Electron transfer (heme to heme)', irreversible: false,
+type: 'Vận chuyển electron (giữa các nhân heme)', irreversible: false,
 equation: '2 cyt b (Fe²⁺) + 2 cyt c₁ (Fe³⁺) → 2 cyt b (Fe³⁺) + 2 cyt c₁ (Fe²⁺)',
 hint: 'Electron tiếp tục di chuyển bên trong cùng phức hợp tới một protein heme thứ hai, protein heme cuối cùng của phức hợp nằm hướng ra khoang gian màng.'
 },
 {
 id: 'ep6', step: 6, enzyme: 'complex3', substrates: ['cytc1'], products: ['cytc'],
 ins: ['cytcox'], outs: [], arrows: [{ from: 'cytc1', to: 'cytc' }],
-type: 'Electron transfer (heme to heme)', irreversible: false,
+type: 'Vận chuyển electron (giữa các nhân heme)', irreversible: false,
 equation: '2 cyt c₁ (Fe²⁺) + 2 cyt c (Fe³⁺) → 2 cyt c₁ (Fe³⁺) + 2 cyt c (Fe²⁺)',
 hint: 'Heme cuối cùng của phức hợp truyền electron của nó cho một protein heme nhỏ tan trong nước, chất này sau đó mang từng electron một qua khoang gian màng tới phức hợp tiếp theo. Tính chung cả phức hợp vận chuyển bốn ion qua màng cho mỗi phân tử ubiquinol bị oxi hóa.',
 hl: { prod: { cytc: ['fe'] } }
@@ -739,7 +739,7 @@ hl: { prod: { cytc: ['fe'] } }
 {
 id: 'ep7', step: 7, enzyme: 'complex4', substrates: ['cytc'], products: ['cyta'],
 ins: [], outs: ['cytcox'], arrows: [{ from: 'cytc', to: 'cyta' }],
-type: 'Electron transfer (copper and heme)', irreversible: false,
+type: 'Vận chuyển electron (đồng và nhân heme)', irreversible: false,
 equation: '2 cyt c (Fe²⁺) + 2 cyt a (Fe³⁺) → 2 cyt c (Fe³⁺) + 2 cyt a (Fe²⁺)',
 hint: 'Protein heme di động giao electron của nó cho phức hợp bơm cuối cùng của chuỗi, nơi electron đi tới một cặp nguyên tử đồng trước rồi tới một heme của phức hợp đó, còn chất mang được giải phóng ở dạng oxi hóa.',
 hl: { sub: { cytc: ['fe'] } }
@@ -747,15 +747,15 @@ hl: { sub: { cytc: ['fe'] } }
 {
 id: 'ep8', step: 8, enzyme: 'complex4', substrates: ['cyta'], products: ['cyta3'],
 ins: [], outs: [], arrows: [{ from: 'cyta', to: 'cyta3' }],
-type: 'Electron transfer (heme to heme)', irreversible: false,
+type: 'Vận chuyển electron (giữa các nhân heme)', irreversible: false,
 equation: '2 cyt a (Fe²⁺) + 2 cyt a₃ (Fe³⁺) → 2 cyt a (Fe³⁺) + 2 cyt a₃ (Fe²⁺)',
 hint: 'Electron di chuyển bên trong phức hợp tới một heme thứ hai ghép cặp với một nguyên tử đồng; cả hai cùng tạo thành vị trí nơi chất nhận electron cuối cùng sẽ gắn vào.'
 },
 {
 id: 'ep9', step: 9, enzyme: 'complex4', substrates: ['cyta3'], products: ['h2o'],
 ins: ['o2', 'hplus'], outs: [], arrows: [{ from: 'cyta3', to: 'h2o' }],
-type: 'Reduction of O₂ (4 e⁻)', irreversible: true,
-equation: '4 cyt a₃ (Fe²⁺) + O₂ + 4 H⁺(ma trận) → 4 cyt a₃ (Fe³⁺) + 2 H₂O',
+type: 'Khử O₂ (4 e⁻)', irreversible: true,
+equation: '4 cyt a₃ (Fe²⁺) + O₂ + 4 H⁺(chất nền ty thể) → 4 cyt a₃ (Fe³⁺) + 2 H₂O',
 hint: 'Bốn electron lần lượt đi tới và được trao cho chất nhận electron cuối cùng — một chất khí bị tách ra và kết hợp với các điện tích dương từ chất nền ty thể để tạo sản phẩm cuối của chuỗi. Phức hợp cũng bơm thêm bốn ion qua màng. Cyanide và carbon monoxide chặn chuỗi tại đây.'
 }
 ];
@@ -780,7 +780,7 @@ var reactions = [
 {
 id: 'gp1', step: 1, enzyme: 'glycerol3pdh', substrates: ['dhap'], products: ['g3p'],
 ins: ['nadh'], outs: ['nad'], arrows: [{ from: 'dhap', to: 'g3p' }], avoid: ['hplus'],
-type: 'Reduction (NADH)', irreversible: false,
+type: 'Khử (NADH)', irreversible: false,
 equation: 'Dihydroxyacetone phosphate + NADH + H⁺ → Glycerol 3-phosphate + NAD⁺',
 hint: 'Trong bào tương, nhóm ketone của một phân tử phosphate 3 carbon bị khử thành rượu nhờ các electron từ chất mang tạo ra trong đường phân, giúp chất mang trở lại dạng oxi hóa còn các electron nằm trên phân tử có thể đi tới ty thể.',
 hl: { sub: { dhap: ['ket'] } }
@@ -788,7 +788,7 @@ hl: { sub: { dhap: ['ket'] } }
 {
 id: 'gp2', step: 2, enzyme: 'gpd2', substrates: ['g3p'], products: ['dhap2'],
 ins: ['fad'], outs: ['fadh2'], arrows: [{ from: 'g3p', to: 'dhap2' }],
-type: 'Oxidation (FAD)', irreversible: false,
+type: 'Oxy hóa (FAD)', irreversible: false,
 equation: 'Glycerol 3-phosphate + FAD → Dihydroxyacetone phosphate + FADH₂',
 hint: 'Ở mặt ngoài của màng trong ty thể, một enzyme có đồng yếu tố gắn chặt tách hai hydro khỏi phân tử rượu để tái tạo nhóm ketone và chuyển thẳng các electron sang chất mang tan trong lipid của chuỗi; nhờ vậy chúng đi vào chuỗi ở cùng mức năng lượng với electron từ succinate và bỏ qua phức hợp I.'
 }
@@ -814,22 +814,22 @@ var reactions = [
 {
 id: 'ma1', step: 1, enzyme: 'mdh1', substrates: ['oaa'], products: ['malc'],
 ins: ['nadh'], outs: ['nad'], arrows: [{ from: 'oaa', to: 'malc' }], avoid: ['hplus'],
-type: 'Reduction (NADH)', irreversible: false,
-equation: 'Oxaloaxetat + NADH + H⁺ → Malate + NAD⁺',
+type: 'Khử (NADH)', irreversible: false,
+equation: 'Oxaloacetate + NADH + H⁺ → Malate + NAD⁺',
 hint: 'Nhóm ketone của một acid 4 carbon trong bào tương bị khử thành rượu nhờ các electron từ chất mang tạo ra trong đường phân, đưa các electron lên một phân tử mà màng trong ty thể có thể vận chuyển.',
 hl: { sub: { oaa: ['ket'] }, prod: { malc: ['choh'] } }
 },
 {
 id: 'ma2', step: 2, enzyme: 'mkat', substrates: ['malc'], products: ['malm'],
 ins: [], outs: [], avoid: ['akg'], arrows: [{ from: 'malc', to: 'malm' }],
-type: 'Antiport (exchange)', irreversible: false,
-equation: 'Malate (bào tương) + α-Ketoglutarate (chất nền) → Malate (chất nền) + α-Ketoglutarate (bào tương)',
+type: 'Đối vận chuyển (trao đổi chất qua màng)', irreversible: false,
+equation: 'Malate (bào tương) + α-Ketoglutarate (chất nền ty thể) → Malate (chất nền ty thể) + α-Ketoglutarate (bào tương)',
 hint: 'Một chất mang trên màng trong vận chuyển dicarboxylate vào chất nền ty thể và đổi lại đưa một acid keto 5 carbon ra bào tương. Không có sự oxi hóa hay khử nào trong bước này.'
 },
 {
 id: 'ma3', step: 3, enzyme: 'mdh', substrates: ['malm'], products: ['oaam'],
 ins: ['nad'], outs: ['nadh'], arrows: [{ from: 'malm', to: 'oaam' }], avoid: ['hplus'],
-type: 'Oxidation (NAD⁺)', irreversible: false,
+type: 'Oxy hóa (NAD⁺)', irreversible: false,
 equation: 'Malate + NAD⁺ → Oxaloacetate + NADH + H⁺',
 hint: 'Bên trong chất nền ty thể, phân tử rượu bị oxi hóa ngược lại thành ketone bởi chất mang dạng oxi hóa — đây là cách các electron từ chất mang bào tương cuối cùng nhập vào bể chất mang dạng khử cung cấp cho phức hợp I.',
 hl: { sub: { malm: ['choh'] }, prod: { oaam: ['ket'] } }
@@ -837,21 +837,21 @@ hl: { sub: { malm: ['choh'] }, prod: { oaam: ['ket'] } }
 {
 id: 'ma4', step: 4, enzyme: 'ast', substrates: ['oaam'], products: ['aspm'],
 ins: ['glutc'], outs: ['akgc'], arrows: [{ from: 'oaam', to: 'aspm' }],
-type: 'Chuyển hóa amin', irreversible: false,
+type: 'Chuyển amin (transamin hóa)', irreversible: false,
 equation: 'Oxaloacetate + Glutamate → Aspartate + α-Ketoglutarate',
 hint: 'Một nhóm amin được chuyển từ một amino acid sang nhóm ketone của một acid 4 carbon với sự hỗ trợ của vitamin B6, tạo thành một amino acid khác và một acid keto 5 carbon. Không có sự oxi hóa hay khử ròng.'
 },
 {
 id: 'ma5', step: 5, enzyme: 'gaa', substrates: ['aspm'], products: ['aspc'],
 ins: [], outs: [], avoid: ['glutamate'], arrows: [{ from: 'aspm', to: 'aspc' }],
-type: 'Antiport (exchange)', irreversible: true,
-equation: 'Aspartate (chất nền) + Glutamate (bào tương) + H⁺ (bào tương) → Aspartate (bào tương) + Glutamate (chất nền) + H⁺ (chất nền)',
+type: 'Đối vận chuyển (trao đổi chất qua màng)', irreversible: true,
+equation: 'Aspartate (chất nền ty thể) + Glutamate (bào tương) + H⁺ (bào tương) → Aspartate (bào tương) + Glutamate (chất nền ty thể) + H⁺ (chất nền ty thể)',
 hint: 'Một chất mang thứ hai trên màng trong xuất amino acid tạo ra trong chất nền ty thể ra bào tương và nhập amino acid kia vào. Điện thế màng thúc đẩy sự trao đổi này, đó là lý do chu trình chạy theo một chiều trong tế bào.'
 },
 {
 id: 'ma6', step: 6, enzyme: 'ast', substrates: ['aspc'], products: ['oaa2'],
 ins: ['akgc'], outs: ['glutc'], arrows: [{ from: 'aspc', to: 'oaa2' }],
-type: 'Chuyển hóa amin', irreversible: false,
+type: 'Chuyển amin (transamin hóa)', irreversible: false,
 equation: 'Aspartate + α-Ketoglutarate → Oxaloacetate + Glutamate',
 hint: 'Trong bào tương, cùng loại enzyme đó đảo ngược quá trình chuyển nhóm amin, tái tạo acid keto 4 carbon khởi đầu chu trình và amino acid quay trở lại chất nền ty thể.'
 }
@@ -873,7 +873,7 @@ var reactions = [
 {
 id: 'x1', step: 1, enzyme: 'atpsynthase', substrates: ['adp'], products: ['atp'],
 ins: ['pi', 'hplus'], outs: ['h2o'], arrows: [{ from: 'adp', to: 'atp' }],
-type: 'ATP synthesis (binding change)', irreversible: false,
+type: 'Tổng hợp ATP (cơ chế thay đổi ái lực gắn kết)', irreversible: false,
 equation: 'ADP + Pᵢ + H⁺ → ATP + H₂O',
 hint: 'Ba vị trí xúc tác ở đầu enzyme luân phiên qua ba cấu hình khi trục trung tâm quay nhờ dòng ion: một cấu hình gắn lỏng lẻo cơ chất, một cấu hình giữ chặt chúng khi sản phẩm hình thành, và một cấu hình giải phóng sản phẩm.',
 hl: { sub: { adp: ['tail'] }, prod: { atp: ['tail'] } }
@@ -881,8 +881,8 @@ hl: { sub: { adp: ['tail'] }, prod: { atp: ['tail'] } }
 {
 id: 'x2', step: 2, enzyme: 'ant', substrates: ['atp'], products: ['atpc'],
 ins: ['adp'], outs: [], arrows: [{ from: 'atp', to: 'atpc' }], avoid: ['atp', 'amp'],
-type: 'Antiport (exchange)', irreversible: false,
-equation: 'ADP³⁻ (bào tương) + ATP⁴⁻ (chất nền) → ADP³⁻ (chất nền) + ATP⁴⁻ (bào tương)',
+type: 'Đối vận chuyển (trao đổi chất qua màng)', irreversible: false,
+equation: 'ADP³⁻ (bào tương) + ATP⁴⁻ (chất nền ty thể) → ADP³⁻ (chất nền ty thể) + ATP⁴⁻ (bào tương)',
 hint: 'Một chất mang trên màng trong xuất đồng tiền năng lượng ra ngoài và nhập một nucleotide khác vào theo tỉ lệ 1:1 ngược chiều nhau. Vì đồng tiền năng lượng mang nhiều hơn một điện tích âm, điện thế màng dương thuận lợi cho việc xuất nó ra ngoài, tiêu tốn khoảng một phần tư năng lượng của chuỗi.'
 }
 ];
@@ -907,7 +907,7 @@ var reactions = [
 {
 id: 'cps1', step: 1, enzyme: 'cps1', substrates: ['nh4'], products: ['cp'],
 ins: ['hco3', 'atp'], outs: ['adp', 'pi'], arrows: [{ from: 'nh4', to: 'cp' }],
-type: 'Carboxylation and phosphorylation (committed step)', irreversible: true,
+type: 'Carboxyl hóa và phosphoryl hóa (bước cam kết)', irreversible: true,
 equation: 'NH₄⁺ + HCO₃⁻ + 2 ATP → Carbamoyl phosphate + 2 ADP + Pᵢ + 2 H⁺',
 hint: 'Một nguyên tử carbon từ bể carbon vô cơ của tế bào được hoạt hóa bởi một nucleotide triphosphate, chất cho nitơ tấn công vào đó, và một nucleotide triphosphate thứ hai phosphoryl hóa sản phẩm tạo thành. Phản ứng xảy ra trong chất nền ty thể và cần một chất hoạt hóa dị lập thể nhỏ gắn vào.',
 hl: { prod: { cp: ['carb'] } }
@@ -915,7 +915,7 @@ hl: { prod: { cp: ['carb'] } }
 {
 id: 'otc', step: 2, enzyme: 'otc', substrates: ['cp', 'ornm'], products: ['citm'],
 ins: [], outs: ['pi'], arrows: [{ from: 'ornm', to: 'citm' }, { from: 'cp', to: 'citm' }],
-type: 'Carbamoyl transfer', irreversible: true,
+type: 'Chuyển nhóm carbamoyl', irreversible: true,
 equation: 'Carbamoyl phosphate + Ornithine → Citrulline + Pᵢ',
 hint: 'Một nhóm carbamoyl được chuyển từ chất mang đã hoạt hóa sang nhóm amin mạch bên của một amino acid kiềm 5 carbon, tạo thành nhóm ureido và giải phóng một oxyanion vô cơ nhỏ.',
 hl: { sub: { cp: ['carb'], ornm: ['dn'] }, prod: { citm: ['ureido'] } }
@@ -924,15 +924,15 @@ hl: { sub: { cp: ['carb'], ornm: ['dn'] }, prod: { citm: ['ureido'] } }
 id: 'ornt1', step: 3, enzyme: 'ornt1', substrates: ['citm', 'ornc'], products: ['citc', 'ornm'],
 ins: [], outs: [], arrows: [{ from: 'citm', to: 'citc' }, { from: 'ornc', to: 'ornm' }],
 terms: { enz: 'protein' }, pillAt: 0.3,
-type: 'Antiport (exchange)', irreversible: false,
-equation: 'Citrulline (chất nền) + Ornithine (bào tương) ⇌ Citrulline (bào tương) + Ornithine (chất nền)',
+type: 'Đối vận chuyển (trao đổi chất qua màng)', irreversible: false,
+equation: 'Citrulline (chất nền ty thể) + Ornithine (bào tương) ⇌ Citrulline (bào tương) + Ornithine (chất nền ty thể)',
 hint: 'Một chất vận chuyển trên màng trong ty thể trao đổi hai amino acid theo tỉ lệ 1:1: chất được tạo trong chất nền ty thể đi ra bào tương, còn chất tạo trong bào tương đi vào chất nền. Không tiêu tốn năng lượng.',
 hl: {}
 },
 {
 id: 'ass', step: 4, enzyme: 'ass', substrates: ['citc', 'asp'], products: ['asa'],
 ins: ['atp'], outs: ['amp', 'ppi'], arrows: [{ from: 'citc', to: 'asa' }, { from: 'asp', to: 'asa' }],
-type: 'Condensation (activated by ATP)', irreversible: true,
+type: 'Ngưng tụ (hoạt hóa bằng ATP)', irreversible: true,
 equation: 'Citrulline + Aspartate + ATP → Argininosuccinate + AMP + PPᵢ',
 hint: 'Một nucleotide triphosphate hoạt hóa oxy carbonyl của nhóm ureido và bản thân bị cắt thành hai sản phẩm nhỏ hơn. Sau đó một nhóm amin từ một amino acid có tính acid thay thế oxy đó, bổ sung nguyên tử nitơ thứ hai. Enzyme pyrophosphatase phân cắt sản phẩm giải phóng thứ hai để kéo phản ứng tiến về phía trước.',
 hl: { sub: { citc: ['ureido'], asp: ['amino'] }, prod: { asa: ['succ'] } }
@@ -940,7 +940,7 @@ hl: { sub: { citc: ['ureido'], asp: ['amino'] }, prod: { asa: ['succ'] } }
 {
 id: 'asl', step: 5, enzyme: 'asl', substrates: ['asa'], products: ['arg', 'fum'],
 ins: [], outs: [], arrows: [{ from: 'asa', to: 'arg' }, { from: 'asa', to: 'fum' }],
-type: 'Elimination (lyase)', irreversible: false,
+type: 'Tách loại (lyase)', irreversible: false,
 equation: 'Argininosuccinate ⇌ Arginine + Fumarate',
 hint: 'Một acid dicarboxylic 4 carbon có liên kết đôi C=C bị cắt khỏi amino acid được thêm vào ở bước bào tương trước đó; nó cũng là một chất trung gian của chu trình TCA. Phần mang nitơ ở lại tạo thành nhóm guanidino của sản phẩm.',
 hl: { sub: { asa: ['succ'] }, prod: { arg: ['guan'], fum: ['cc'] } }
@@ -980,7 +980,7 @@ var reactions = [
 id: 'ga1', step: 1, enzyme: 'gdh', substrates: ['akg1', 'nh41'], products: ['glu1'],
 ins: ['nadph'], outs: ['nadp', 'h2o'], avoid: ['nad', 'nadh', 'hplus', 'akg', 'ammonium'],
 arrows: [{ from: 'akg1', to: 'glu1' }, { from: 'nh41', to: 'glu1' }],
-type: 'Reductive amination', irreversible: false,
+type: 'Amin hóa khử', irreversible: false,
 equation: 'α-Ketoglutarate + NH₄⁺ + NADPH + H⁺ → Glutamate + NADP⁺ + H₂O',
 hint: 'Acid keto 5 carbon của chu trình TCA nhận nitơ tự do cùng các electron của chất mang dạng khử, biến nhóm carbonyl thành nhóm amin. Đây là một trong hai con đường đưa nitơ tự do vào amino acid.'
 },
@@ -988,7 +988,7 @@ hint: 'Acid keto 5 carbon của chu trình TCA nhận nitơ tự do cùng các e
 id: 'ga2', step: 2, enzyme: 'gs', substrates: ['glu1', 'nh41'], products: ['gln1'],
 ins: ['atp'], outs: ['adp', 'pi'], avoid: ['hplus'],
 arrows: [{ from: 'glu1', to: 'gln1' }, { from: 'nh41', to: 'gln1' }],
-type: 'Amidation (spends ATP)', irreversible: true,
+type: 'Amid hóa (tiêu thụ ATP)', irreversible: true,
 equation: 'Glutamate + NH₄⁺ + ATP → Glutamine + ADP + Pᵢ + H⁺',
 hint: 'Nguyên tử nitơ thứ hai được gắn vào amino acid tại nhóm carboxyl của mạch bên. Đồng tiền năng lượng trước tiên hoạt hóa nhóm đó, rồi nitơ tự do thay thế nhóm đã hoạt hóa, tạo thành một amide vô hại có thể vận chuyển trong máu.'
 },
@@ -996,7 +996,7 @@ hint: 'Nguyên tử nitơ thứ hai được gắn vào amino acid tại nhóm c
 id: 'ga3', step: 3, enzyme: 'glnase', substrates: ['gln2'], products: ['glu2', 'nh42'],
 ins: ['h2o'], outs: [], avoid: ['glutamate', 'ammonium'],
 arrows: [{ from: 'gln2', to: 'glu2' }, { from: 'gln2', to: 'nh42' }, { from: 'gln1', to: 'gln2' }],
-type: 'Hydrolysis of an amide', irreversible: true,
+type: 'Thủy phân liên kết amide', irreversible: true,
 equation: 'Glutamine + H₂O → Glutamate + NH₄⁺',
 hint: 'Cách xa nơi được tổng hợp, ở các mô như gan và thận, nhóm amide của amino acid vận chuyển bị cắt bằng thủy phân. Nitơ được giải phóng lại dưới dạng ion và để lại nhóm carboxyl trên mạch bên.'
 },
@@ -1004,21 +1004,21 @@ hint: 'Cách xa nơi được tổng hợp, ở các mô như gan và thận, nh
 id: 'ga4', step: 4, enzyme: 'gdh', substrates: ['glu2'], products: ['akg2', 'nh42'],
 ins: ['nad', 'h2o'], outs: ['nadh'], avoid: ['nadp', 'nadph', 'hplus', 'akg', 'ammonium'],
 arrows: [{ from: 'glu2', to: 'akg2' }, { from: 'glu2', to: 'nh42' }],
-type: 'Oxidative deamination', irreversible: false,
+type: 'Khử amin oxy hóa', irreversible: false,
 equation: 'Glutamate + NAD⁺ + H₂O → α-Ketoglutarate + NH₄⁺ + NADH + H⁺',
 hint: 'Amino acid bị oxi hóa: nhóm amin của nó tách ra dưới dạng ion tự do trong khi nhóm carbonyl thay thế vào đó, và chất mang dạng oxi hóa thu nhận các electron. Bộ khung carbon còn lại là một acid keto của chu trình TCA.'
 },
 {
 id: 'ga5', step: 5, enzyme: 'alt', substrates: ['ala'], products: ['pyr'],
 ins: ['akgc'], outs: ['glutc'], arrows: [{ from: 'ala', to: 'pyr' }],
-type: 'Chuyển hóa amin', irreversible: false,
+type: 'Chuyển amin (transamin hóa)', irreversible: false,
 equation: 'Alanine + α-Ketoglutarate → Pyruvate + Glutamate',
 hint: 'Một amino acid 3 carbon chuyển nhóm amin của nó cho một acid keto 5 carbon với coenzyme dẫn xuất từ vitamin B6 mang nhóm này trong trung tâm hoạt động. Phân tử 3 carbon trở thành một acid keto của đường phân và không có sự oxi hóa hay khử nào.'
 },
 {
 id: 'ga6', step: 6, enzyme: 'ast', substrates: ['asp'], products: ['oaa'],
 ins: ['akgc'], outs: ['glutc'], arrows: [{ from: 'asp', to: 'oaa' }],
-type: 'Chuyển hóa amin', irreversible: false,
+type: 'Chuyển amin (transamin hóa)', irreversible: false,
 equation: 'Aspartate + α-Ketoglutarate → Oxaloacetate + Glutamate',
 hint: 'Một amino acid 4 carbon có hai nhóm carboxyl chuyển nhóm amin của nó cho một acid keto 5 carbon nhờ coenzyme vitamin B6 trong trung tâm hoạt động, trở thành acid keto 4 carbon nằm trong chu trình TCA.'
 }
@@ -1048,21 +1048,21 @@ var reactions = [
 {
 id: 'pe1', step: 1, enzyme: 'porin', substrates: ['pyrc'], products: ['pyri'],
 ins: [], outs: [], avoid: ['pyrsym'], arrows: [{ from: 'pyrc', to: 'pyri' }],
-type: 'Facilitated diffusion through a channel', irreversible: false,
-equation: 'Pyruvate⁻ (trong tế bào chất) ⇌ Pyruvate⁻ (trong không gian giữa màng)',
+type: 'Khuếch tán tăng cường qua kênh màng', irreversible: false,
+equation: 'Pyruvate⁻ (bào tương) ⇌ Pyruvate⁻ (khoang gian màng)',
 hint: 'Một lỗ chứa nước cấu tạo từ thùng các sợi beta cho phép các phân tử nhỏ trượt qua màng ngoài theo cả hai chiều, nên không tốn năng lượng và không có sự oxi hóa hay khử nào.'
 },
 {
 id: 'pe2', step: 2, enzyme: 'pyrsym', substrates: ['pyri'], products: ['pyrm'],
 ins: [], outs: [], avoid: ['porin'], arrows: [{ from: 'pyri', to: 'pyrm' }],
-type: 'Symport với H⁺', irreversible: false,
-equation: 'Pyruvate⁻ (khoảng gian màng) + H⁺ (khoảng gian màng) ⇌ Pyruvate⁻ (chất nền) + H⁺ (chất nền)',
+type: 'Đồng vận chuyển (symport) cùng H⁺', irreversible: false,
+equation: 'Pyruvate⁻ (khoảng gian màng) + H⁺ (khoảng gian màng) ⇌ Pyruvate⁻ (chất nền ty thể) + H⁺ (chất nền ty thể)',
 hint: 'Màng trong không cho acid này tự đi qua. Một chất mang vận chuyển nó qua màng cùng với một ion dương nhỏ có nồng độ cao hơn ở khoảng giữa hai màng, nên quá trình vận chuyển được thúc đẩy bởi gradient do chuỗi truyền electron tạo ra. Không có sự oxi hóa hay khử nào.'
 },
 {
 id: 'pe3', step: 3, enzyme: 'pdc', substrates: ['pyrm'], products: ['acoa'],
 ins: ['coa', 'nad'], outs: ['co2', 'nadh'], avoid: ['fad', 'fadh2', 'hplus'], arrows: [{ from: 'pyrm', to: 'acoa' }],
-type: link.type, irreversible: true, equation: link.equation + ' (ma trận)', hint: link.hint,
+type: link.type, irreversible: true, equation: link.equation + ' (chất nền ty thể)', hint: link.hint,
 hl: { sub: { pyrm: ['coo'] }, prod: { acoa: ['thioester'] } }
 }
 ];
@@ -1086,21 +1086,21 @@ var reactions = [
 {
 id: 'md1', step: 1, enzyme: 'drp1', substrates: ['fused'], products: ['fiss'],
 ins: ['gtp'], outs: ['gdp', 'pi'], arrows: [{ from: 'fused', to: 'fiss' }], exactAnswers: true, avoid: ['mtnew', 'mtdamaged'],
-type: 'Fission, spends GTP', irreversible: false,
-equation: 'Ty thể hợp nhất + n GTP + n H₂O → Ty thể phân tách + n GDP + n Pᵢ + n H⁺ (vòng Drp1 thủy phân nhiều GTP)',
+type: 'Phân đôi ty thể (tiêu thụ GTP)', irreversible: false,
+equation: 'Ty thể hợp nhất + n GTP + n H₂O → Ty thể phân đôi + n GDP + n Pᵢ + n H⁺ (vòng Drp1 thủy phân nhiều GTP)',
 hint: 'Một vòng gồm một protein lớn hòa tan lắp ráp trên màng ngoài tại vị trí mà một ống lưới nội chất đã thắt hẹp bào quan. Vòng này siết chặt khi tiêu tốn năng lượng từ nucleotide triphosphate, cho đến khi một cấu trúc dài bị cắt đôi thành hai.'
 },
 {
 id: 'md2', step: 2, enzyme: 'mfn', substrates: ['fiss'], products: ['outer'],
 ins: [], outs: [], arrows: [{ from: 'fiss', to: 'outer' }], exactAnswers: true,
-type: 'Outer membrane fusion, spends GTP', irreversible: false,
-equation: 'Ty thể phân chia + n GTP + n H₂O → Màng ngoài hợp nhất + n GDP + n Pᵢ + n H⁺',
+type: 'Hợp nhất màng ngoài (tiêu thụ GTP)', irreversible: false,
+equation: 'Ty thể phân đôi + n GTP + n H₂O → Màng ngoài hợp nhất + n GDP + n Pᵢ + n H⁺',
 hint: 'Các protein trên màng ngoài của hai ty thể lân cận vươn ra liên kết với nhau, và năng lượng từ nucleotide triphosphate kéo hai lớp màng ngoài áp sát cho đến khi hợp nhất thành một, trong khi các màng trong vẫn tách biệt.'
 },
 {
 id: 'md3', step: 3, enzyme: 'opa1', substrates: ['outer'], products: ['fused2'],
 ins: [], outs: [], arrows: [{ from: 'outer', to: 'fused2' }], exactAnswers: true,
-type: 'Inner membrane fusion, spends GTP', irreversible: false,
+type: 'Hợp nhất màng trong (tiêu thụ GTP)', irreversible: false,
 equation: 'Màng ngoài hợp nhất + n GTP + n H₂O → Ty thể hợp nhất + n GDP + n Pᵢ + n H⁺',
 hint: 'Sau khi hai màng ngoài đã hợp nhất, một protein trên màng trong dùng nucleotide triphosphate để kéo hai màng trong hợp nhất với nhau, giúp chất chứa bên trong hai bào quan hòa trộn thành một khoang liên tục.'
 }
@@ -1117,35 +1117,35 @@ var reactions = [
 {
 id: 'ai1', step: 1, enzyme: 'bax', substrates: ['dna'], products: ['cyt'],
 ins: [], outs: [], arrows: [{ from: 'dna', to: 'cyt' }],
-type: 'Pore formation and release', irreversible: true,
+type: 'Tạo lỗ màng và giải phóng cytochrome c', irreversible: true,
 equation: 'Tổn thương DNA nghiêm trọng → (các yếu tố gây chết tế bào kích hoạt Bax) → Bax tạo lỗ trên màng ngoài ty thể → Cytochrome c được giải phóng vào bào tương',
 hint: 'Tổn thương mà tế bào không thể sửa chữa sẽ kích hoạt một protein thuộc họ Bcl-2. Protein này di chuyển tới màng ngoài ty thể và lắp ráp thành các lỗ, khiến một protein nhỏ mang electron từ khoang gian màng thoát ra bên trong tế bào.'
 },
 {
 id: 'ai2', step: 2, enzyme: 'apaf1', substrates: ['cyt'], products: ['apop'],
 ins: [], outs: [], arrows: [{ from: 'cyt', to: 'apop' }],
-type: 'Complex assembly', irreversible: false,
+type: 'Lắp ráp phức hợp', irreversible: false,
 equation: '7 Cytochrome c + 7 Apaf-1 + 7 dATP → Apoptosome (một heptamer)',
 hint: 'Trong bào tương, chất mang thoát ra gắn vào một protein tiếp hợp lớn cùng một nucleotide, và bảy phân tử protein tiếp hợp này kết hợp thành một phức hợp hình bánh xe có trục trung tâm.'
 },
 {
 id: 'ai3', step: 3, enzyme: 'apoptosomeenz', substrates: ['pc9'], products: ['c9'],
 ins: [], outs: [], arrows: [{ from: 'pc9', to: 'c9' }, { from: 'apop', to: 'c9' }],
-type: 'Activation of a precursor by proximity', irreversible: true,
-equation: 'Procaspase-9 → Caspase-9, tại phức hợp apoptosis.',
+type: 'Hoạt hóa tiền chất nhờ lại gần nhau', irreversible: true,
+equation: 'Procaspase-9 → Caspase-9, tại Apoptosome',
 hint: 'Nhiều tiền chất bất hoạt của một protease được tuyển mộ về trục của phức hợp vừa tạo ở bước trước. Khi bị giữ sát nhau, chúng tự cắt và hoạt hóa lẫn nhau, tạo ra protease hoạt động đầu tiên của con đường.'
 },
 {
 id: 'ai4', step: 4, enzyme: 'casp9', substrates: ['pc3'], products: ['c3'],
 ins: [], outs: [], avoid: ['casp8'], arrows: [{ from: 'pc3', to: 'c3' }, { from: 'c9', to: 'c3' }],
-type: 'Proteolytic activation', irreversible: true,
+type: 'Hoạt hóa bằng phân giải protein', irreversible: true,
 equation: 'Procaspase-3 → Caspase-3, bị cắt bởi caspase-9',
 hint: 'Protease hoạt động đầu tiên cắt các tiền chất bất hoạt của nhóm protease thứ hai tại các gốc aspartate đặc hiệu, biến chúng thành các enzyme hoạt động sẽ thực hiện công đoạn phá hủy cuối cùng.'
 },
 {
 id: 'ai5', step: 5, enzyme: 'casp3', substrates: ['prot'], products: ['death'],
 ins: [], outs: [], arrows: [{ from: 'prot', to: 'death' }, { from: 'c3', to: 'death' }],
-type: 'Proteolysis of cell proteins', irreversible: true,
+type: 'Phân giải các protein tế bào', irreversible: true,
 equation: 'Protein tế bào → Protein bị phân cắt bởi caspase-3: tế bào bị phá hủy (quá trình apoptosis)',
 hint: 'Các protease hoạt động của nhóm cuối cắt hàng trăm protein cấu trúc và điều hòa, bao gồm màng lá nhân (nuclear lamina), bộ khung tế bào, một enzyme sửa chữa DNA và chất ức chế của enzyme cắt DNA. Tế bào co rút lại và vỡ thành các mảnh có màng bao bọc.'
 }
@@ -1175,28 +1175,28 @@ var reactions = [
 {
 id: 'ae1', step: 1, enzyme: 'tnfr1', substrates: ['tnf'], products: ['dc'],
 ins: [], outs: [], arrows: [{ from: 'tnf', to: 'dc' }],
-type: 'Receptor activation', irreversible: false,
+type: 'Hoạt hóa thụ thể', irreversible: false,
 equation: 'TNF (một trimer) + 3 TNFR1 → phức hợp TNF-TNFR1 với các miền chết lộ ra',
 hint: 'Một protein tín hiệu do các tế bào khác tiết ra gắn vào thụ thể trên màng sinh chất và kéo ba chuỗi thụ thể lại với nhau, làm bộc lộ vùng gắn protein ở đuôi của chúng (miền chết — death domain) ở mặt trong tế bào.'
 },
 {
 id: 'ae2', step: 2, enzyme: 'fadd', substrates: ['pc8'], products: ['c8'],
 ins: [], outs: [], arrows: [{ from: 'pc8', to: 'c8' }, { from: 'dc', to: 'c8' }],
-type: 'Recruitment and activation of a precursor', irreversible: true,
+type: 'Huy động và hoạt hóa tiền chất', irreversible: true,
 equation: 'Procaspase-8 → Caspase-8, tại phức hợp thụ thể gây chết tế bào (với TRADD và FADD)',
 hint: 'Một chuỗi protein tiếp hợp gắn vào vùng bộc lộ ở một đầu, còn protein cuối cùng gắn với tiền chất bất hoạt của một protease ở đầu kia. Nhiều tiền chất bị giữ sát nhau nên tự cắt và hoạt hóa lẫn nhau.'
 },
 {
 id: 'ae3', step: 3, enzyme: 'casp8', substrates: ['pe'], products: ['ec'],
 ins: [], outs: [], avoid: ['casp9'], arrows: [{ from: 'pe', to: 'ec' }, { from: 'c8', to: 'ec' }],
-type: 'Proteolytic activation', irreversible: true,
-equation: 'Các procaspase thực thi → Các caspase thực thi, bị cắt bởi caspase-8',
+type: 'Hoạt hóa bằng phân giải protein', irreversible: true,
+equation: 'Executioner procaspases → Executioner caspases, bị cắt bởi Caspase-8',
 hint: 'Protease hoạt động đầu tiên cắt các tiền chất bất hoạt của nhóm protease thứ hai tại các gốc aspartate đặc hiệu, biến chúng thành các enzyme hoạt động sẽ thực hiện công đoạn phá hủy cuối cùng.'
 },
 {
 id: 'ae4', step: 4, enzyme: 'casp3', substrates: ['prot'], products: ['death'],
 ins: [], outs: [], arrows: [{ from: 'prot', to: 'death' }, { from: 'ec', to: 'death' }],
-type: 'Proteolysis of cell proteins', irreversible: true,
+type: 'Phân giải các protein tế bào', irreversible: true,
 equation: 'Protein tế bào → Protein bị phân cắt bởi caspase-3: tế bào bị phá hủy (quá trình apoptosis)',
 hint: 'Các protease hoạt động của nhóm cuối cắt hàng trăm protein cấu trúc và điều hòa, bao gồm màng lá nhân, bộ khung tế bào, một enzyme sửa chữa DNA và chất ức chế của enzyme cắt DNA. Tế bào co rút lại và vỡ thành các mảnh có màng bao bọc.'
 }
@@ -1352,7 +1352,7 @@ nodes: lacGly.nodes,
 reactions: lacGly.reactions.concat([ldhReaction()]),
 order: lacGly.order.concat(['ldh']),
 start: ['glc'],
-regions: [glycolysisRegion('quá trình lên men axit lactic', 1160)],
+regions: [glycolysisRegion('quá trình lên men acid lactic', 1160)],
 notes: glycolysisNotes('các bước 6 đến 11').concat([note('Nồng độ O₂ thấp', COL + 380, row(9) - 110, 'middle')]),
 summary: SUMMARY_LAC,
 region: ['gly', 'both', 'all'], noDistractor: ['hplus', 'mg']
@@ -1611,7 +1611,7 @@ var lipidMolecules = {
       note: 'Acid béo thiết yếu omega-3 có ba nối đôi ở thực vật, tiền chất tổng hợp EPA và DHA.'
     },
     pufa: {
-      name: 'Các axit béo không bão hòa đa khác (EPA, DHA)', short: 'PUFA (ω-3)', family: 'lipid', lines: ['PUFA khác', '(EPA, DHA)'],
+      name: 'Other polyunsaturated fatty acids (EPA, DHA)', short: 'PUFA (ω-3)', family: 'lipid', lines: ['Other PUFAs', '(EPA, DHA)'],
       aliases: ['pufa', 'other polyunsaturated fatty acids', 'epa', 'dha', 'polyunsaturated fatty acids'],
       note: 'Các acid béo không no nhiều nối đôi chuỗi dài omega-3 đóng vai trò quan trọng trong não bộ và màng tế bào.'
     },
@@ -1656,7 +1656,7 @@ var lipidMolecules = {
       note: 'Protein chứa nhân heme truyền electron từ reductase sang phức hệ acyl-CoA desaturase.'
     },
     desatcomp: {
-      name: 'Acyl-CoA desaturase', short: 'Khử bão hòa', family: 'lipid', lines: ['Acyl-CoA', 'desaturase'],
+      name: 'Acyl-CoA desaturase', short: 'Desaturase', family: 'lipid', lines: ['Acyl-CoA', 'desaturase'],
       aliases: ['acyl-coa desaturase', 'fatty acyl-coa desaturase'],
       note: 'Enzyme gắn màng ER xúc tác phản ứng tạo liên kết đôi cis đồng thời khử O₂ thành 2 H₂O.'
     },
@@ -1701,22 +1701,22 @@ var lipidMolecules = {
       note: 'Phosphatidylcholine (PC) và Phosphatidylethanolamine (PE) — hai phospholipid màng chính ở động vật tổng hợp từ 1,2-DAG qua con đường Kennedy.'
     },
     accact: {
-      name: 'ACC (Đang hoạt động)', short: 'ACC (Active)', family: 'enzyme', lines: ['ACC (Hoạt động)', 'Đã khử P'],
+      name: 'ACC (Active)', short: 'ACC (Active)', family: 'enzyme', lines: ['ACC (Active)', 'Dephosphorylated'],
       aliases: ['acc active', 'active acc', 'acc-active', 'acc'],
       note: 'Dạng hoạt động của Acetyl-CoA carboxylase khi được phosphatase khử nhóm phosphate (hoạt hóa bởi insulin và citrate).'
     },
     accinact: {
-      name: 'ACC (Không hoạt động)', short: 'ACC-P', family: 'enzyme', lines: ['ACC (Bất hoạt)', 'Đã gắn P'],
+      name: 'ACC (Inactive)', short: 'ACC-P', family: 'enzyme', lines: ['ACC (Inactive)', 'Phosphorylated'],
       aliases: ['acc inactive', 'inactive acc', 'acc-inactive', 'p-acc'],
       note: 'Dạng bất hoạt của Acetyl-CoA carboxylase bị PKA hoặc AMPK gắn nhóm phosphate.'
     },
     insulin: {
-      name: 'Insulin (Đường huyết cao)', short: 'Insulin', family: 'messenger', region: 'both', lines: ['Insulin', '(Đường huyết cao)'],
+      name: 'Insulin (High blood glucose)', short: 'Insulin', family: 'messenger', region: 'both', lines: ['Insulin', '(High glucose)'],
       aliases: ['insulin', 'insulin (hormone)', 'binding of insulin', 'the hormone insulin', 'high glucose', 'high blood glucose'],
       note: 'Hormone kích thích protein phosphatase khử phosphate hoạt hóa ACC, thúc đẩy tổng hợp lipid.'
     },
     glucagon: {
-      name: 'Glucagon / Epinephrine (Đường huyết thấp)', short: 'Glucagon', family: 'messenger', region: 'both', lines: ['/ Epinephrine', '(Đường huyết thấp)'],
+      name: 'Glucagon / Epinephrine (Low blood glucose)', short: 'Glucagon', family: 'messenger', region: 'both', lines: ['/ Epinephrine', '(Low glucose)'],
       aliases: ['glucagon', 'glucagon hormone', 'glucagon (hormone)', 'epinephrine', 'low glucose', 'low blood glucose'],
       note: 'Hormone báo hiệu đói/stress, hoạt hóa PKA phosphoryl hóa bất hoạt ACC, tắt tổng hợp acid béo.'
     },
@@ -1741,19 +1741,19 @@ var lipidMolecules = {
       note: 'Sản phẩm cuối cùng của chu trình β-oxidation trong chất nền ty thể.'
     },
     fascharged: {
-      name: 'Phức hệ FAS đã nạp', short: 'FAS (Đã nạp)', family: 'lipid', lines: ['Phức hệ FAS', '(KS-Acyl+ACP-Mal)'],
+      name: 'Charged FAS complex', short: 'FAS (Charged)', family: 'lipid', lines: ['FAS complex', '(KS-Acyl+ACP-Mal)'],
       aliases: ['fas', 'charged fas', 'phuc he fas'],
       note: 'Phức hệ FAS đã nạp (Vòng 1: KS-Ac + ACP-Mal; Vòng 2–7: KS-Acyl + ACP-Mal).'
     },
     acylks: {
-      name: 'Acyl-KS + ACP-SH tự do', short: 'Acyl-KS', family: 'lipid', lines: ['Acyl-KS +', 'ACP-SH tự do'],
+      name: 'Acyl-KS + free ACP-SH', short: 'Acyl-KS', family: 'lipid', lines: ['Acyl-KS +', 'free ACP-SH'],
       aliases: ['acyl-ks', 'acyl ks'],
       note: 'Gốc acyl được chuyển vị từ ACP sang Cys (-SH) của KS để giải phóng ACP-SH tiếp nhận Malonyl-CoA mới.'
     },
     satfacylcoa: {
-      name: 'Saturated fatty acyl-CoA', short: 'Acyl-CoA (No)', family: 'lipid', lines: ['Saturated', 'fatty acyl-CoA'],
+      name: 'Saturated fatty acyl-CoA', short: 'Acyl-CoA (Sat)', family: 'lipid', lines: ['Saturated', 'fatty acyl-CoA'],
       aliases: ['saturated fatty acyl-coa', 'saturated acyl-coa'],
-      note: 'Axit béo hoạt hóa dạng mạch no (+ O₂ + 2 H⁺), cơ chất của hệ Fatty acyl-CoA desaturase.'
+      note: 'Acid béo hoạt hóa dạng mạch no (+ O₂ + 2 H⁺), cơ chất của hệ Fatty acyl-CoA desaturase.'
     },
     monounsatfacylcoa: {
       name: 'Monounsaturated fatty acyl-CoA', short: 'Acyl-CoA (1=)', family: 'lipid', lines: ['Monounsaturated', 'fatty acyl-CoA'],
@@ -1761,22 +1761,22 @@ var lipidMolecules = {
       note: 'Sản phẩm mang một liên kết đôi cis (ví dụ Oleoyl-CoA hoặc Palmitoleoyl-CoA).'
     },
     fadfadh2: {
-      name: 'FAD → FADH₂ (Nhóm ngoại Cyt b₅ reductase)', short: 'FAD → FADH₂', family: 'redox', lines: ['FAD → FADH₂', '(Cyt b₅ reductase)'],
+      name: 'FAD → FADH₂ (Cyt b₅ reductase prosthetic group)', short: 'FAD → FADH₂', family: 'redox', lines: ['FAD → FADH₂', '(Cyt b₅ reductase)'],
       aliases: ['fad', 'fadh2', 'fad/fadh2', 'cyt b5 reductase fad'],
       note: 'Nhóm ngoại flavin gắn chặt trên Cytochrome b₅ reductase, nhận 2e⁻ từ NADPH + H⁺ rồi truyền từng 1e⁻ sang 2 Cyt b₅.'
     },
     ampksig: {
-      name: 'AMPK (Năng lượng thấp / ↑ AMP)', short: 'AMPK (↑ AMP)', family: 'messenger', lines: ['AMPK', '(Năng lượng thấp)'],
+      name: 'AMPK (Low energy / ↑ AMP)', short: 'AMPK (↑ AMP)', family: 'messenger', lines: ['AMPK', '(Low energy)'],
       aliases: ['ampk', 'amp-activated protein kinase'],
       note: 'Khi năng lượng tế bào thấp (↑ AMP/ATP), AMPK phosphoryl hóa bất hoạt ACC.'
     },
     citratesig: {
-      name: 'Citrate (Hoạt hóa dị lập thể)', short: 'Citrate', family: 'acid', lines: ['Citrate', '(Dị lập thể +)'],
+      name: 'Citrate (Allosteric activator)', short: 'Citrate', family: 'acid', lines: ['Citrate', '(Allosteric +)'],
       aliases: ['citrate', 'citric acid'],
       note: 'Chất hoạt hóa dị lập thể mạnh của ACC, thúc đẩy trùng hợp dạng sợi hoạt động.'
     },
     palmsig: {
-      name: 'Palmitoyl-CoA (Ức chế ngược)', short: 'Palmitoyl-CoA', family: 'lipid', lines: ['Palmitoyl-CoA', '(Ức chế ngược −)'],
+      name: 'Palmitoyl-CoA (Feedback inhibition)', short: 'Palmitoyl-CoA', family: 'lipid', lines: ['Palmitoyl-CoA', '(Feedback −)'],
       aliases: ['palmitoyl-coa', 'palmitoyl coa'],
       note: 'Sản phẩm cuối ức chế dị lập thể ngược (feedback inhibition) ACC.'
     },
@@ -1786,17 +1786,17 @@ var lipidMolecules = {
       note: 'Nguồn cung cấp 2 electron khử cho chuỗi truyền electron desaturase.'
     },
     dietcarb: {
-      name: 'Carbohydrate thức ăn', short: 'Carb thức ăn', family: 'sugar', lines: ['Carbohydrate', 'thức ăn'],
+      name: 'Dietary carbohydrate', short: 'Dietary carb', family: 'sugar', lines: ['Dietary', 'carbohydrate'],
       aliases: ['dietary carbohydrate', 'carbohydrate'],
       note: 'Nguồn tinh bột/đường từ bữa ăn làm tăng đường huyết và cung cấp glucose.'
     },
     highglc: {
-      name: 'Đường huyết cao', short: 'Đường huyết ↑', family: 'messenger', lines: ['Đường huyết', 'cao'],
+      name: 'High blood glucose', short: 'Blood glucose ↑', family: 'messenger', lines: ['High blood', 'glucose'],
       aliases: ['high blood glucose', 'high glucose'],
       note: 'Trạng thái sau ăn kích thích tế bào beta tụy tiết Insulin.'
     },
     lowglc: {
-      name: 'Đường huyết thấp', short: 'Đường huyết ↓', family: 'messenger', lines: ['Đường huyết', 'thấp'],
+      name: 'Low blood glucose', short: 'Blood glucose ↓', family: 'messenger', lines: ['Low blood', 'glucose'],
       aliases: ['low blood glucose', 'low glucose'],
       note: 'Trạng thái đói kích thích tế bào alpha tụy tiết Glucagon.'
     }
@@ -1935,7 +1935,7 @@ var lipidMolecules = {
       note: 'Bốn phản ứng thoái hóa acid béo sinh FADH₂, NADH và giải phóng acetyl-CoA trong ty thể.'
     },
     glycpdh: {
-      name: 'Đường phân → PDH (ty thể) → Con thoi Citrate & ATP-citrate lyase', short: 'Gly→PDH→Citrate→ACL', ec: '2.3.3.8', family: 'oxidoreductase',
+      name: 'Glycolysis → PDH (mitochondria) → Citrate shuttle & ATP-citrate lyase', short: 'Gly→PDH→Citrate→ACL', ec: '2.3.3.8', family: 'oxidoreductase',
       aliases: ['glycolysis', 'pdh', 'citrate shuttle', 'atp-citrate lyase', 'acl'],
       note: 'Glucose qua đường phân tạo Pyruvate vào ty thể (PDH → Acetyl-CoA → Citrate), xuất ra bào tương qua con thoi Citrate và được ATP-citrate lyase cắt lại thành Acetyl-CoA.'
     },
@@ -1955,22 +1955,22 @@ var lipidMolecules = {
       note: 'Enzyme gắn màng ER xúc tác phản ứng tạo nối đôi cis cùng O₂ và 2e⁻ từ Cyt b₅.'
     },
     fas6cycles: {
-      name: 'Lặp thêm 6 vòng nữa (tổng 7 vòng)', short: 'Lặp +6 vòng', ec: '2.3.1.85', family: 'synthase',
+      name: 'Repeat 6 more cycles (7 total)', short: 'Repeat +6 cycles', ec: '2.3.1.85', family: 'synthase',
       aliases: ['fas', '6 cycles', '7 cycles', 'fatty acid synthase'],
       note: 'Chu trình lặp thêm 6 vòng nữa (C4 → C16, tổng 7 vòng từ C2 → C16) tạo Palmitoyl-ACP.'
     },
     digestion: {
-      name: 'Tiêu hóa & hấp thu', short: 'Tiêu hóa & hấp thu', ec: '3.2.1.1', family: 'hydrolase',
+      name: 'Digestion & absorption', short: 'Digestion & absorption', ec: '3.2.1.1', family: 'hydrolase',
       aliases: ['digestion', 'absorption', 'tieu hoa hap thu'],
       note: 'Carbohydrate thức ăn được tiêu hóa và hấp thu vào máu/tế bào dưới dạng Glucose.'
     },
     pufaenz: {
-      name: 'Elongase + Δ⁶/Δ⁵-Desaturase (+ β-oxy hóa peroxisome cho DHA)', short: 'Elongase + Δ⁶/Δ⁵', ec: '1.14.19.3', family: 'oxidoreductase',
+      name: 'Elongase + Δ⁶/Δ⁵-Desaturase (+ peroxisomal β-oxidation for DHA)', short: 'Elongase + Δ⁶/Δ⁵', ec: '1.14.19.3', family: 'oxidoreductase',
       aliases: ['elongase + desaturase', 'pufa', 'epa', 'dha'],
       note: 'Tổng hợp EPA (20:5) và DHA (22:6) thông qua Elongase, Δ⁶/Δ⁵-Desaturase và 1 vòng β-oxy hóa ở peroxisome (cho DHA).'
     },
     etctransfer: {
-      name: 'Truyền từng 1 e⁻ (×2)', short: '2 × 1 e⁻', ec: '1.6.2.2', family: 'oxidoreductase',
+      name: 'Sequential 1 e⁻ transfer (×2)', short: '2 × 1 e⁻', ec: '1.6.2.2', family: 'oxidoreductase',
       aliases: ['electron transfer', '1e- transfer'],
       note: 'Nhóm ngoại FADH₂ trên Cytochrome b₅ reductase truyền lần lượt từng 1 electron (×2) khử 2 phân tử Cyt b₅ (Fe³⁺ → Fe²⁺).'
     },
@@ -2010,7 +2010,7 @@ var lipidMolecules = {
     malonylcof: {
       name: 'Malonyl-CoA', display: 'Mal-CoA', family: 'carrier',
       aliases: ['malonyl-coa', 'mal-coa', 'malonyl coa'],
-      note: 'Chất cho 2 carbon trong phản ứng kéo dài mạch axit béo bởi Elongase tại ER.'
+      note: 'Chất cho 2 carbon trong phản ứng kéo dài mạch acid béo bởi Elongase tại ER.'
     },
     ctp: {
       name: 'CTP', display: 'CTP', family: 'adenylate',
@@ -2079,7 +2079,7 @@ var lipidMolecules = {
         substrates: ['acetylcoa'], products: ['malonylcoa'],
         ins: ['atp', 'hco3'], outs: ['adp', 'pi'],
         arrows: [{ from: 'acetylcoa', to: 'malonylcoa' }],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Carboxylation (Biotin-dependent)',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Carboxyl hóa (phụ thuộc biotin)',
         equation: 'Acetyl-CoA + ATP + HCO₃⁻ → Malonyl-CoA + ADP + Pᵢ + H⁺',
         hint: 'Giai đoạn 1: acetyl-CoA được carboxyl hóa tiêu tốn 1 ATP tạo malonyl-CoA 3 carbon.'
       },
@@ -2088,7 +2088,7 @@ var lipidMolecules = {
         substrates: ['acetylcoa'], products: ['fascharged'],
         ins: [], outs: ['coa'],
         arrows: [{ from: 'acetylcoa', to: 'fascharged' }],
-        cof: { 'in': 'up', out: 'up' }, irreversible: true, type: 'FAS Loading (Acetyl-KS)',
+        cof: { 'in': 'up', out: 'up' }, irreversible: true, type: 'Nạp tiền chất lên FAS (Acetyl-KS)',
         equation: 'Acetyl-CoA + KS-SH → Acetyl-KS + CoA-SH',
         hint: 'Giai đoạn 2a: MAT (AT) nạp gốc acetyl khởi đầu lên nhóm -SH của KS và giải phóng CoA-SH.'
       },
@@ -2097,7 +2097,7 @@ var lipidMolecules = {
         substrates: ['malonylcoa'], products: ['fascharged'],
         ins: [], outs: ['coa'],
         arrows: [{ from: 'malonylcoa', to: 'fascharged' }],
-        cof: { 'in': 'down', out: 'down' }, irreversible: true, type: 'FAS Loading (Malonyl-ACP)',
+        cof: { 'in': 'down', out: 'down' }, irreversible: true, type: 'Nạp tiền chất lên FAS (Malonyl-ACP)',
         equation: 'Malonyl-CoA + ACP-SH → Malonyl-ACP + CoA-SH',
         hint: 'Giai đoạn 2b: MAT (MT) nạp gốc malonyl lên nhóm -SH của ACP và giải phóng CoA-SH.'
       },
@@ -2106,7 +2106,7 @@ var lipidMolecules = {
         substrates: ['fascharged'], products: ['acetoacetylacp'],
         ins: [], outs: ['co2'],
         arrows: [{ from: 'fascharged', to: 'acetoacetylacp' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Condensation',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Ngưng tụ',
         equation: 'Acyl-KS + Malonyl-ACP → β-Ketoacyl-ACP + CO₂',
         hint: 'Bước 1 vòng lặp: ngưng tụ gốc acyl và malonyl giải phóng CO₂ tạo β-ketoacyl-ACP.'
       },
@@ -2115,7 +2115,7 @@ var lipidMolecules = {
         substrates: ['acetoacetylacp'], products: ['hydroxybutyrylacp'],
         ins: ['nadph'], outs: ['nadp'],
         arrows: [{ from: 'acetoacetylacp', to: 'hydroxybutyrylacp' }],
-        cof: TOP_BOTTOM, twoWay: false, irreversible: true, type: 'Reduction (NADPH)',
+        cof: TOP_BOTTOM, twoWay: false, irreversible: true, type: 'Khử (NADPH)',
         equation: 'β-Ketobutyryl-ACP + NADPH + H⁺ → D-β-Hydroxybutyryl-ACP + NADP⁺',
         hint: 'Bước 2 vòng lặp: khử nhóm β-keto thành D-β-hydroxy bằng NADPH (chiều sinh tổng hợp).'
       },
@@ -2124,7 +2124,7 @@ var lipidMolecules = {
         substrates: ['hydroxybutyrylacp'], products: ['butenoylacp'],
         ins: [], outs: ['h2o'],
         arrows: [{ from: 'hydroxybutyrylacp', to: 'butenoylacp' }],
-        cof: LEFT_RIGHT, twoWay: false, irreversible: true, type: 'Dehydration',
+        cof: LEFT_RIGHT, twoWay: false, irreversible: true, type: 'Khử nước (loại H₂O)',
         equation: 'D-β-Hydroxybutyryl-ACP → trans-Δ²-Butenoyl-ACP + H₂O',
         hint: 'Bước 3 vòng lặp: khử một phân tử H₂O tạo liên kết đôi trans-Δ² (chiều sinh tổng hợp).'
       },
@@ -2133,7 +2133,7 @@ var lipidMolecules = {
         substrates: ['butenoylacp'], products: ['butyrylacp'],
         ins: ['nadph'], outs: ['nadp'],
         arrows: [{ from: 'butenoylacp', to: 'butyrylacp' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Reduction (NADPH)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Khử (NADPH)',
         equation: 'trans-Δ²-Butenoyl-ACP + NADPH + H⁺ → Butyryl-ACP + NADP⁺',
         hint: 'Bước 4 vòng lặp: khử liên kết đôi tạo acyl-ACP bão hòa (4C ở vòng 1).'
       },
@@ -2142,8 +2142,8 @@ var lipidMolecules = {
         substrates: ['butyrylacp'], products: ['acylks'],
         ins: [], outs: [],
         arrows: [{ from: 'butyrylacp', to: 'acylks' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Translocation',
-        equation: 'Butyryl-ACP + KS-SH → Acyl-KS + ACP-SH tự do',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Chuyển vị nhóm acyl',
+        equation: 'Butyryl-ACP + KS-SH → Acyl-KS + free ACP-SH',
         hint: 'Bước 5 vòng lặp: chuyển gốc acyl từ ACP sang Cys của KS để giải phóng ACP.'
       },
       {
@@ -2154,7 +2154,7 @@ var lipidMolecules = {
           { from: 'acylks', to: 'fascharged' },
           { from: 'malonylcoa', to: 'fascharged', toPill: 'rechg1', via: [{ x: 480, y: 580 }] }
         ],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Recharging (lặp vòng 2→7)',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Tái nạp Malonyl-CoA (lặp vòng 2→7)',
         equation: 'Acyl-KS + ACP-SH + Malonyl-CoA → Acyl-KS / Malonyl-ACP + CoA-SH',
         hint: 'Bước 6 vòng lặp: nạp thêm Malonyl-CoA mới để lặp lại chu trình từ vòng 2 đến vòng 7.'
       },
@@ -2163,7 +2163,7 @@ var lipidMolecules = {
         substrates: ['butyrylacp'], products: ['palmitoylacp'],
         ins: [], outs: [],
         arrows: [{ from: 'butyrylacp', to: 'palmitoylacp', via: [{ x: 200, y: 960 }] }],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Elongation (6 more cycles)',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Kéo dài mạch (lặp thêm 6 vòng)',
         equation: 'Butyryl-ACP + 6 Malonyl-CoA + 12 NADPH + 12 H⁺ → Palmitoyl-ACP (16:0)',
         hint: 'Chu trình lặp thêm 6 vòng nữa (tổng 7 vòng từ C2 → C16) tạo Palmitoyl-ACP.'
       },
@@ -2172,7 +2172,7 @@ var lipidMolecules = {
         substrates: ['palmitoylacp'], products: ['palmitate'],
         ins: ['h2o'], outs: ['acpsh'],
         arrows: [{ from: 'palmitoylacp', to: 'palmitate' }],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Thioester hydrolysis',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Thủy phân liên kết thioester',
         equation: 'Palmitoyl-ACP + H₂O → Palmitate (16:0) + ACP-SH',
         hint: 'Giai đoạn 4: Thioesterase thủy phân giải phóng Palmitate (16:0) tự do khỏi phức hệ FAS.'
       }
@@ -2239,7 +2239,7 @@ var lipidMolecules = {
         substrates: ['palmitate'], products: ['palmitoleate'],
         ins: ['o2', 'nadph'], outs: ['h2o2', 'nadp'],
         arrows: [{ from: 'palmitate', to: 'palmitoleate' }],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Desaturation (cis-Δ⁹)',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Khử bão hòa (tạo nối đôi cis-Δ⁹)',
         equation: 'Palmitoyl-CoA (16:0) + NADPH + H⁺ + O₂ → Palmitoleoyl-CoA (16:1 Δ⁹) + NADP⁺ + 2 H₂O',
         hint: 'Tạo liên kết đôi cis tại vị trí C9 của palmitoyl-CoA, giải phóng 2 H₂O.'
       },
@@ -2248,7 +2248,7 @@ var lipidMolecules = {
         substrates: ['palmitate'], products: ['stearate'],
         ins: ['malonylcof', 'nadph2'], outs: ['co2', 'coa', 'h2o', 'nadp2'],
         arrows: [{ from: 'palmitate', to: 'stearate' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Elongation (+2C at ER)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Kéo dài mạch (+2C tại lưới nội chất)',
         equation: 'Palmitoyl-CoA (16:0) + Malonyl-CoA + 2 NADPH + 2 H⁺ → Stearoyl-CoA (18:0) + CO₂ + CoA-SH + H₂O + 2 NADP⁺',
         hint: 'Fatty acid elongase tại ER dùng Malonyl-CoA và 2 NADPH để kéo dài mạch thêm 2 carbon.'
       },
@@ -2257,7 +2257,7 @@ var lipidMolecules = {
         substrates: ['stearate'], products: ['oleate'],
         ins: ['o2', 'nadph'], outs: ['h2o2', 'nadp'],
         arrows: [{ from: 'stearate', to: 'oleate' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Desaturation (cis-Δ⁹)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Khử bão hòa (tạo nối đôi cis-Δ⁹)',
         equation: 'Stearoyl-CoA (18:0) + NADPH + H⁺ + O₂ → Oleoyl-CoA (18:1 Δ⁹) + NADP⁺ + 2 H₂O',
         hint: 'Tạo liên kết đôi cis-Δ⁹ trên stearoyl-CoA tạo Oleate và 2 H₂O.'
       },
@@ -2266,7 +2266,7 @@ var lipidMolecules = {
         substrates: ['stearate'], products: ['lsf'],
         ins: ['malonylcof', 'nadph2'], outs: ['co2', 'coa', 'h2o', 'nadp2'],
         arrows: [{ from: 'stearate', to: 'lsf' }],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Elongation (VLCFA)',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Kéo dài mạch (acid béo chuỗi rất dài - VLCFA)',
         equation: 'Stearoyl-CoA (18:0) + Malonyl-CoA + 2 NADPH + 2 H⁺ → VLCFA-CoA (≥20C) + CO₂ + CoA-SH + H₂O + 2 NADP⁺',
         hint: 'Kéo dài liên tiếp bằng Malonyl-CoA và 2 NADPH tạo Very Long-Chain Fatty Acids (VLCFA ≥20C).'
       },
@@ -2275,7 +2275,7 @@ var lipidMolecules = {
         substrates: ['oleate'], products: ['linoleate'],
         ins: ['o2', 'edonor'], outs: ['h2o2', 'eacc'],
         arrows: [{ from: 'oleate', to: 'linoleate' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Plant Desaturation (cis-Δ¹² trên PC)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Khử bão hòa ở thực vật (cis-Δ¹² trên PC)',
         equation: 'PC-Oleate (18:1 Δ⁹) + O₂ + NADPH/Fd(red) → PC-Linoleate (18:2 Δ⁹,¹²) + 2 H₂O + NADP⁺/Fd(ox)',
         hint: 'Chỉ có ở thực vật: Δ¹²-desaturase tác động trên Phosphatidylcholine (PC) màng (như khung PC phía trên), không tác động lên acyl-CoA tự do.'
       },
@@ -2284,7 +2284,7 @@ var lipidMolecules = {
         substrates: ['linoleate'], products: ['alinolenate'],
         ins: ['o2', 'edonor'], outs: ['h2o2', 'eacc'],
         arrows: [{ from: 'linoleate', to: 'alinolenate' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Plant Desaturation (cis-Δ¹⁵ trên PC)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Khử bão hòa ở thực vật (cis-Δ¹⁵ trên PC)',
         equation: 'PC-Linoleate (18:2) + O₂ + NADPH/Fd(red) → PC-α-Linolenate (18:3 Δ⁹,¹²,¹⁵) + 2 H₂O + NADP⁺/Fd(ox)',
         hint: 'Chỉ có ở thực vật: Δ¹⁵-desaturase tác động trên lipid màng Phosphatidylcholine (PC) tạo omega-3.'
       },
@@ -2293,8 +2293,8 @@ var lipidMolecules = {
         substrates: ['alinolenate'], products: ['pufa'],
         ins: [], outs: [],
         arrows: [{ from: 'alinolenate', to: 'pufa' }],
-        type: 'PUFA synthesis (EPA, DHA)',
-        equation: 'α-Linolenate (18:3 ω-3) → EPA (20:5) → DHA (22:6) [Elongase + Δ⁶/Δ⁵-Desaturase + β-oxy hóa peroxisome]',
+        type: 'Tổng hợp PUFA (EPA, DHA)',
+        equation: 'α-Linolenate (18:3 ω-3) → EPA (20:5) → DHA (22:6) [Elongase + Δ⁶/Δ⁵-Desaturase + peroxisomal β-oxidation]',
         hint: 'Từ α-Linolenate thực vật, động vật dùng Elongase + Δ⁶/Δ⁵-Desaturase (cộng 1 vòng β-oxy hóa peroxisome cho DHA).'
       },
       {
@@ -2302,7 +2302,7 @@ var lipidMolecules = {
         substrates: ['linoleate'], products: ['glinolenate'],
         ins: ['o2', 'nadph'], outs: ['h2o2', 'nadp'],
         arrows: [{ from: 'linoleate', to: 'glinolenate' }],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Animal Desaturation (cis-Δ⁶)',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Khử bão hòa ở động vật (cis-Δ⁶)',
         equation: 'Linoleoyl-CoA (18:2) + O₂ + NADPH + H⁺ → γ-Linolenoyl-CoA (18:3 Δ⁶,⁹,¹²) + 2 H₂O + NADP⁺',
         hint: 'Động vật chuyển hóa Linoleate từ thức ăn bằng phản ứng Δ⁶-desaturase tại C6.'
       },
@@ -2311,7 +2311,7 @@ var lipidMolecules = {
         substrates: ['glinolenate'], products: ['eicosatrienoate'],
         ins: ['malonylcof', 'nadph2'], outs: ['co2', 'coa', 'h2o', 'nadp2'],
         arrows: [{ from: 'glinolenate', to: 'eicosatrienoate' }],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Elongation (+2C at ER)',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Kéo dài mạch (+2C tại lưới nội chất)',
         equation: 'γ-Linolenoyl-CoA (18:3) + Malonyl-CoA + 2 NADPH + 2 H⁺ → Eicosatrienoyl-CoA (20:3) + CO₂ + CoA-SH + H₂O + 2 NADP⁺',
         hint: 'Fatty acid elongase kéo dài mạch 18C thành 20C (Dihomo-γ-linolenoyl-CoA) tại ER.'
       },
@@ -2320,7 +2320,7 @@ var lipidMolecules = {
         substrates: ['eicosatrienoate'], products: ['arachidonate'],
         ins: ['o2', 'nadph'], outs: ['h2o2', 'nadp'],
         arrows: [{ from: 'eicosatrienoate', to: 'arachidonate' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Animal Desaturation (cis-Δ⁵)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Khử bão hòa ở động vật (cis-Δ⁵)',
         equation: 'Eicosatrienoyl-CoA (20:3) + O₂ + NADPH + H⁺ → Arachidonoyl-CoA (20:4 Δ⁵,⁸,¹¹,¹⁴) + 2 H₂O + NADP⁺',
         hint: 'Tạo nối đôi thứ tư tại C5, giải phóng 2 H₂O để tạo Arachidonate.'
       },
@@ -2329,7 +2329,7 @@ var lipidMolecules = {
         substrates: ['pcoleate'], products: ['pclinoleate'],
         ins: ['o2', 'edonor'], outs: ['h2o2', 'eacc'],
         arrows: [{ from: 'pcoleate', to: 'pclinoleate' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Membrane PC Desaturation (Δ¹²)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Khử bão hòa trên màng PC (Δ¹²)',
         equation: 'Phosphatidylcholine (18:1) + O₂ + NADPH/Fd → Phosphatidylcholine (18:2) + 2 H₂O + NADP⁺/Fd(ox)',
         hint: 'Cơ chất thực sự của Δ¹²-desaturase ở thực vật là gốc acyl gắn trên Phosphatidylcholine (PC).'
       },
@@ -2338,7 +2338,7 @@ var lipidMolecules = {
         substrates: ['pclinoleate'], products: ['pclinolenate'],
         ins: ['o2', 'edonor'], outs: ['h2o2', 'eacc'],
         arrows: [{ from: 'pclinoleate', to: 'pclinolenate' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Membrane PC Desaturation (Δ¹⁵)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Khử bão hòa trên màng PC (Δ¹⁵)',
         equation: 'Phosphatidylcholine (18:2) + O₂ + NADPH/Fd → Phosphatidylcholine (18:3) + 2 H₂O + NADP⁺/Fd(ox)',
         hint: 'Tiếp tục tạo nối đôi Δ¹⁵ ngay trên Phosphatidylcholine (PC) màng.'
       }
@@ -2402,7 +2402,7 @@ var lipidMolecules = {
         substrates: ['nadphnode'], products: ['fadfadh2'],
         ins: [], outs: ['nadp'],
         arrows: [{ from: 'nadphnode', to: 'fadfadh2' }],
-        cof: TOP_BOTTOM, irreversible: true, type: '2 e⁻ transfer (NADPH → FAD)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Vận chuyển 2 e⁻ (NADPH → FAD)',
         equation: 'NADPH + H⁺ + FAD (Cyt b₅ reductase) → NADP⁺ + FADH₂ (Cyt b₅ reductase)',
         hint: 'Cytochrome b₅ reductase chuyển 2 electron từ NADPH + H⁺ sang nhóm ngoại FAD thành FADH₂.'
       },
@@ -2411,7 +2411,7 @@ var lipidMolecules = {
         substrates: ['fadfadh2'], products: ['cytb5'],
         ins: [], outs: [],
         arrows: [{ from: 'fadfadh2', to: 'cytb5' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Single-electron transfer (2 × 1 e⁻)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Vận chuyển từng 1 electron (2 × 1 e⁻)',
         equation: 'FADH₂ + 2 Cyt b₅ (Fe³⁺) → FAD + 2 Cyt b₅ (Fe²⁺)',
         hint: 'FADH₂ trên Cytochrome b₅ reductase truyền từng 1 electron (×2) sang 2 phân tử Cyt b₅ (Fe³⁺ → Fe²⁺).'
       },
@@ -2423,7 +2423,7 @@ var lipidMolecules = {
           { from: 'satfacylcoa', to: 'monounsatfacylcoa' },
           { from: 'cytb5', to: 'monounsatfacylcoa', toPill: 'desatrxn', link: true, dashed: true, via: [{ x: 1160, y: 370 }, { x: 1275, y: 370 }, { x: 1275, y: 488 }, { x: 920, y: 488 }] }
         ],
-        cof: { 'in': 'down', out: 'down' }, irreversible: true, type: 'Desaturation (Mixed-function oxidase)',
+        cof: { 'in': 'down', out: 'down' }, irreversible: true, type: 'Khử bão hòa (oxidase đa chức năng)',
         equation: 'Saturated fatty acyl-CoA + O₂ + 2 H⁺ + 2 e⁻ → Monounsaturated fatty acyl-CoA + 2 H₂O',
         hint: '2 Cyt b₅ (Fe²⁺ → Fe³⁺) cung cấp 2 electron cho Fatty acyl-CoA desaturase khử O₂ thành 2 H₂O và tạo nối đôi cis.'
       }
@@ -2489,7 +2489,7 @@ var lipidMolecules = {
         substrates: ['glucose'], products: ['dhap'],
         ins: [], outs: [],
         arrows: [{ from: 'glucose', to: 'dhap' }],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Glycolysis',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Đường phân',
         equation: 'Glucose → Dihydroxyacetone phosphate (DHAP)',
         hint: 'Đường phân phân giải Glucose tạo DHAP làm nguồn tiền chất khung glycerol.'
       },
@@ -2498,7 +2498,7 @@ var lipidMolecules = {
         substrates: ['dhap'], products: ['gly3p'],
         ins: ['nadh'], outs: ['nad'],
         arrows: [{ from: 'dhap', to: 'gly3p' }],
-        cof: { 'in': 'east', out: 'east' }, twoWay: true, type: 'Dehydrogenation (Reduction)',
+        cof: { 'in': 'east', out: 'east' }, twoWay: true, type: 'Dehydrogen hóa (khử DHAP)',
         equation: 'Dihydroxyacetone phosphate + NADH + H⁺ ⇌ L-Glycerol 3-phosphate + NAD⁺',
         hint: 'Khử DHAP thành L-Glycerol 3-phosphate nhờ NADH.'
       },
@@ -2507,7 +2507,7 @@ var lipidMolecules = {
         substrates: ['glycerol'], products: ['gly3p'],
         ins: ['atp'], outs: ['adp'],
         arrows: [{ from: 'glycerol', to: 'gly3p' }],
-        cof: { 'in': 'west', out: 'west' }, irreversible: true, type: 'Phosphorylation',
+        cof: { 'in': 'west', out: 'west' }, irreversible: true, type: 'Phosphoryl hóa',
         equation: 'Glycerol + ATP → L-Glycerol 3-phosphate + ADP',
         hint: 'Chủ yếu ở gan & thận (vắng mặt ở mô mỡ): phosphoryl hóa glycerol tự do bằng ATP.'
       },
@@ -2516,9 +2516,9 @@ var lipidMolecules = {
         substrates: ['fattyacid'], products: ['fattyacylcoa'],
         ins: ['atp', 'coa'], outs: ['amp', 'ppi'],
         arrows: [{ from: 'fattyacid', to: 'fattyacylcoa' }],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Fatty acyl activation',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Hoạt hóa gốc acyl béo',
         equation: 'R-COO⁻ + CoA-SH + ATP → R-CO-S-CoA + AMP + PPᵢ',
-        hint: 'Fatty acyl-CoA synthetase hoạt hóa axit béo tự do tiêu tốn ATP (giải phóng AMP + PPᵢ).'
+        hint: 'Fatty acyl-CoA synthetase hoạt hóa acid béo tự do tiêu tốn ATP (giải phóng AMP + PPᵢ).'
       },
       {
         id: 'gpat1', step: 5, enzyme: 'gpat',
@@ -2528,7 +2528,7 @@ var lipidMolecules = {
           { from: 'gly3p', to: 'lysopa' },
           { from: 'fattyacylcoa', to: 'lysopa', toPill: 'gpat1', via: [{ x: 1180, y: 990 }] }
         ],
-        cof: { 'in': 'west', out: 'west' }, irreversible: true, type: 'Acyl transfer 1',
+        cof: { 'in': 'west', out: 'west' }, irreversible: true, type: 'Chuyển nhóm acyl (bước 1)',
         equation: 'L-Glycerol 3-phosphate + R₁-CO-S-CoA → Lysophosphatidic acid + CoA-SH',
         hint: 'GPAT gắn gốc R₁-CO- vào C1 tạo Lysophosphatidic acid và giải phóng CoA-SH.'
       },
@@ -2540,7 +2540,7 @@ var lipidMolecules = {
           { from: 'lysopa', to: 'pa' },
           { from: 'fattyacylcoa', to: 'pa', toPill: 'agpat1', via: [{ x: 1180, y: 1330 }] }
         ],
-        cof: { 'in': 'west', out: 'west' }, irreversible: true, type: 'Acyl transfer 2',
+        cof: { 'in': 'west', out: 'west' }, irreversible: true, type: 'Chuyển nhóm acyl (bước 2)',
         equation: 'Lysophosphatidic acid + R₂-CO-S-CoA → Phosphatidic acid + CoA-SH',
         hint: 'AGPAT gắn gốc R₂-CO- vào C2 tạo Phosphatidic acid và giải phóng CoA-SH.'
       },
@@ -2549,7 +2549,7 @@ var lipidMolecules = {
         substrates: ['pa'], products: ['dag'],
         ins: ['h2o'], outs: ['pi'],
         arrows: [{ from: 'pa', to: 'dag' }],
-        cof: { 'in': 'west', out: 'west' }, irreversible: true, type: 'Dephosphorylation',
+        cof: { 'in': 'west', out: 'west' }, irreversible: true, type: 'Khử phosphoryl hóa',
         equation: 'Phosphatidic acid + H₂O → 1,2-Diacylglycerol + Pᵢ',
         hint: 'Phosphatidic acid phosphatase (Lipin) tách nhóm phosphate tạo 1,2-Diacylglycerol.'
       },
@@ -2561,7 +2561,7 @@ var lipidMolecules = {
           { from: 'dag', to: 'tag' },
           { from: 'fattyacylcoa', to: 'tag', toPill: 'dgat1', via: [{ x: 1180, y: 2010 }] }
         ],
-        cof: { 'in': 'west', out: 'west' }, irreversible: true, type: 'Acyl transfer 3',
+        cof: { 'in': 'west', out: 'west' }, irreversible: true, type: 'Chuyển nhóm acyl (bước 3)',
         equation: '1,2-Diacylglycerol + R₃-CO-S-CoA → Triacylglycerol + CoA-SH',
         hint: 'DGAT gắn gốc R₃-CO- thứ ba vào 1,2-DAG tạo Triacylglycerol (lipid dự trữ) và giải phóng CoA-SH.'
       },
@@ -2570,7 +2570,7 @@ var lipidMolecules = {
         substrates: ['pa'], products: ['gpl'],
         ins: ['ctp'], outs: ['ppi'],
         arrows: [{ from: 'pa', to: 'gpl' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'CDP-DAG pathway (PI, PG, Cardiolipin)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Con đường CDP-DAG (tổng hợp PI, PG, Cardiolipin)',
         equation: 'Phosphatidic acid + CTP → CDP-DAG + PPᵢ → PI, PG, Cardiolipin',
         hint: 'CDP-DAG synthase hoạt hóa Phosphatidic acid bằng CTP (giải phóng PPᵢ) để tổng hợp PI, PG, Cardiolipin.'
       },
@@ -2579,7 +2579,7 @@ var lipidMolecules = {
         substrates: ['dag'], products: ['gplpcpe'],
         ins: ['cdpchoeth'], outs: ['cmp'],
         arrows: [{ from: 'dag', to: 'gplpcpe' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Kennedy pathway (PC, PE)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Con đường Kennedy (tổng hợp PC, PE)',
         equation: '1,2-Diacylglycerol + CDP-choline/ethanolamine → PC / PE + CMP',
         hint: 'Con đường Kennedy: gắn nhóm đầu từ CDP-choline / CDP-ethanolamine vào 1,2-DAG tạo PC và PE (hai phospholipid màng chính ở động vật).'
       }
@@ -2606,7 +2606,7 @@ var lipidMolecules = {
         { text: '1. Tổng hợp khung L-Glycerol 3-phosphate', x: 165, y: 210, size: 13, color: '#6b5d3a', anchor: 'middle' },
         { text: 'GK: Chủ yếu ở gan & thận', x: 155, y: 835, size: 13, color: '#6b5d3a', anchor: 'middle' },
         { text: '(vắng mặt ở mô mỡ)', x: 155, y: 857, size: 12, color: '#6b5d3a', anchor: 'middle' },
-        { text: '2. Hoạt hóa axit béo & tạo Phosphatidic acid', x: 860, y: 1160, size: 14, color: '#6b5d3a', anchor: 'middle' },
+        { text: '2. Hoạt hóa acid béo & tạo Phosphatidic acid', x: 860, y: 1160, size: 14, color: '#6b5d3a', anchor: 'middle' },
         { text: '3. Rẽ nhánh: Lipid dự trữ (TAG) & Lipid màng (CDP-DAG / Kennedy)', x: 880, y: 2040, size: 14, color: '#6b5d3a', anchor: 'middle' }
       ],
       summary: [
@@ -2656,8 +2656,8 @@ var lipidMolecules = {
           { from: 'dietcarb', to: 'glucose' },
           { from: 'dietcarb', to: 'highglc', link: true, dashed: true }
         ],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Digestion & Absorption',
-        equation: 'Dietary carbohydrate → Glucose (làm tăng đường huyết)',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Tiêu hóa và hấp thu',
+        equation: 'Dietary carbohydrate → Glucose (tăng đường huyết)',
         hint: 'Carbohydrate thức ăn được tiêu hóa & hấp thu cung cấp Glucose và làm tăng đường huyết.'
       },
       {
@@ -2665,7 +2665,7 @@ var lipidMolecules = {
         substrates: ['glucose'], products: ['acetylcoar'],
         ins: [], outs: [],
         arrows: [{ from: 'glucose', to: 'acetylcoar' }],
-        cof: LEFT_RIGHT, irreversible: true, type: 'Glycolysis → PDH (Mito) → Citrate Shuttle & ACL',
+        cof: LEFT_RIGHT, irreversible: true, type: 'Đường phân → PDH (ty thể) → Con thoi Citrate & ACL',
         equation: 'Glucose (Cytosol) → Pyruvate → Acetyl-CoA (Mito) → Citrate → Acetyl-CoA (Cytosol)',
         hint: 'Đường phân ở bào tương → PDH trong ty thể → Citrate xuất ra bào tương qua Con thoi Citrate & ATP-citrate lyase tạo Acetyl-CoA.'
       },
@@ -2680,8 +2680,8 @@ var lipidMolecules = {
           { from: 'insulin', to: 'accact', toPill: 'regacc1', link: true, effect: 'activate', dashed: true, badge: '+', via: [{ x: 1270, y: 160 }] },
           { from: 'citratesig', to: 'accact', link: true, effect: 'activate', dashed: true, badge: '+' }
         ],
-        cof: { 'in': 'up', out: 'up' }, irreversible: true, type: 'Dephosphorylation ([+] Insulin & Citrate)',
-        equation: 'ACC-P (Inactive) → ACC (Active) + Pᵢ  [Insulin → Phosphatase; Citrate (+) dị lập thể]',
+        cof: { 'in': 'up', out: 'up' }, irreversible: true, type: 'Khử phosphoryl hóa (hoạt hóa bởi Insulin & Citrate)',
+        equation: 'ACC-P (Inactive) → ACC (Active) + Pᵢ  [Insulin → Phosphatase; Citrate (+) allosteric]',
         hint: 'Insulin hoạt hóa Protein Phosphatase khử P trên ACC; đồng thời Citrate hoạt hóa dị lập thể ACC.'
       },
       {
@@ -2696,7 +2696,7 @@ var lipidMolecules = {
           { from: 'palmsig', to: 'accact', link: true, effect: 'inhibit', dashed: true, badge: '−', via: [{ x: 1440, y: 745 }, { x: 1020, y: 745 }] },
           { from: 'ampksig', to: 'accact', link: true, effect: 'inhibit', dashed: true, badge: '−', via: [{ x: 1940, y: 695 }, { x: 1055, y: 695 }] }
         ],
-        cof: { 'in': 'down', out: 'down' }, irreversible: true, type: 'Phosphorylation (PKA / AMPK) & Feedback (−)',
+        cof: { 'in': 'down', out: 'down' }, irreversible: true, type: 'Phosphoryl hóa (PKA / AMPK) & ức chế ngược (−)',
         equation: 'ACC (Active) + ATP → ACC-P (Inactive) + ADP  [Glucagon/Epinephrine → PKA; AMPK (−); Palmitoyl-CoA (−)]',
         hint: 'Glucagon/Epinephrine hoạt hóa PKA (và AMPK khi thiếu năng lượng) phosphoryl hóa bất hoạt ACC; Palmitoyl-CoA ức chế dị lập thể ngược.'
       },
@@ -2708,7 +2708,7 @@ var lipidMolecules = {
           { from: 'acetylcoar', to: 'malonylcoar' },
           { from: 'accact', to: 'malonylcoar', toPill: 'regacc3', link: true, dashed: true, via: [{ x: 515, y: 805 }] }
         ],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Carboxylation (ACC)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Carboxyl hóa (xúc tác bởi ACC)',
         equation: 'Acetyl-CoA + ATP + HCO₃⁻ → Malonyl-CoA + ADP + Pᵢ',
         hint: 'ACC dạng hoạt động xúc tác biến Acetyl-CoA thành Malonyl-CoA.'
       },
@@ -2717,7 +2717,7 @@ var lipidMolecules = {
         substrates: ['malonylcoar'], products: ['palmitate'],
         ins: [], outs: [],
         arrows: [{ from: 'malonylcoar', to: 'palmitate' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Fatty Acid Synthesis (FAS)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Sinh tổng hợp acid béo (FAS)',
         equation: 'Malonyl-CoA → Palmitate (16:0)',
         hint: 'Malonyl-CoA đi vào phức hệ Fatty Acid Synthase (FAS) tổng hợp Palmitate.'
       },
@@ -2729,8 +2729,8 @@ var lipidMolecules = {
           { from: 'facylcoacyt', to: 'facylcarn' },
           { from: 'malonylcoar', to: 'facylcarn', toPill: 'regcpt1', link: true, effect: 'inhibit', dashed: true, badge: '−', via: [{ x: 620, y: 1040 }, { x: 920, y: 1040 }] }
         ],
-        cof: { 'in': 'down', out: 'down' }, irreversible: true, type: 'Carnitine acyltransferase I (CAT I / CPT1)',
-        equation: 'Fatty acyl-CoA + Carnitine → Fatty acyl-carnitine + CoA-SH  [✖ Bị Malonyl-CoA ức chế]',
+        cof: { 'in': 'down', out: 'down' }, irreversible: true, type: 'Chuyển nhóm acyl qua CAT I (CPT1)',
+        equation: 'Fatty acyl-CoA + Carnitine → Fatty acyl-carnitine + CoA-SH  [✖ Ức chế bởi Malonyl-CoA]',
         hint: 'Malonyl-CoA ức chế dị lập thể CAT I (CPT1) tại màng ngoài ty thể, khóa β-oxy hóa khi đang tổng hợp.'
       },
       {
@@ -2738,7 +2738,7 @@ var lipidMolecules = {
         substrates: ['facylcarn'], products: ['facylcoamat'],
         ins: ['coa'], outs: ['carnitine'],
         arrows: [{ from: 'facylcarn', to: 'facylcoamat' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'Translocase & CAT II (CPT II)',
+        cof: TOP_BOTTOM, irreversible: true, type: 'Vận chuyển qua translocase & CAT II (CPT II)',
         equation: 'Fatty acyl-carnitine + CoA-SH → Fatty acyl-CoA (Matrix) + Carnitine',
         hint: 'Carnitine-acylcarnitine translocase vận chuyển qua màng trong, sau đó CAT II (CPT II) tái tạo Fatty acyl-CoA và giải phóng Carnitine.'
       },
@@ -2747,7 +2747,7 @@ var lipidMolecules = {
         substrates: ['facylcoamat'], products: ['acetylcoamat'],
         ins: ['fad', 'nad'], outs: ['fadh2', 'nadh'],
         arrows: [{ from: 'facylcoamat', to: 'acetylcoamat' }],
-        cof: TOP_BOTTOM, irreversible: true, type: 'β-Oxidation',
+        cof: TOP_BOTTOM, irreversible: true, type: 'β-Oxy hóa acid béo',
         equation: 'Fatty acyl-CoA (Matrix) + FAD + NAD⁺ → Acetyl-CoA + FADH₂ + NADH',
         hint: 'Chu trình β-oxidation trong chất nền ty thể sinh FADH₂, NADH và Acetyl-CoA.'
       }
@@ -2756,7 +2756,7 @@ var lipidMolecules = {
     return {
       id: 'lipidsreg',
       title: 'Điều hòa chuyển hóa Lipid thông qua ACC & CAT I',
-      subtitle: 'Kiểm soát đối kháng giữa tổng hợp axit béo (Cytosol) và β-oxidation (Mitochondria)',
+      subtitle: 'Kiểm soát đối kháng giữa tổng hợp acid béo (Cytosol) và β-oxidation (Mitochondria)',
       tag: 'REG', location: 'Cytosol & Mitochondria', color: '#E56F6F',
       nodes: nodes, reactions: reactions,
       order: ['carb2glc', 'glc2accoa', 'regacc1', 'regacc2', 'regacc3', 'regfas', 'regcpt1', 'regcact', 'regbeta'],
@@ -2764,7 +2764,7 @@ var lipidMolecules = {
       regions: [
         {
           type: 'rect',
-          label: 'Cytosol: Điều hòa ACC & Tổng hợp axit béo',
+          label: 'Cytosol: Điều hòa ACC & Tổng hợp acid béo',
           color: '#F1F4E4',
           nodes: ['dietcarb', 'highglc', 'insulin', 'lowglc', 'glucose', 'citratesig', 'accact', 'accinact', 'glucagon', 'acetylcoar', 'malonylcoar', 'palmitate', 'palmsig', 'ampksig', 'facylcoacyt'],
           padX: 60, padTop: 60, padBottom: 60
@@ -2789,7 +2789,7 @@ var lipidMolecules = {
       summary: [
         'Đường huyết cao → ↑ Insulin → Protein phosphatase khử P kích hoạt ACC; Citrate hoạt hóa dị lập thể ACC.',
         'Đường huyết thấp → ↑ Glucagon/Epinephrine → PKA (cùng AMPK khi thiếu năng lượng) gắn P bất hoạt ACC; Palmitoyl-CoA ức chế ngược ACC.',
-        'Malonyl-CoA ức chế dị lập thể CAT I (CPT1) ở màng ngoài ty thể, ngăn đồng thời tổng hợp và β-oxy hóa axit béo.'
+        'Malonyl-CoA ức chế dị lập thể CAT I (CPT1) ở màng ngoài ty thể, ngăn đồng thời tổng hợp và β-oxy hóa acid béo.'
       ],
       region: ['lipid', 'all'], noDistractor: ['hplus', 'mg']
     };
