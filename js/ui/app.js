@@ -591,11 +591,17 @@ var first = items[0], last = items[items.length - 1], active = document.activeEl
 if (e.shiftKey && (active === first || !panel.contains(active))) { e.preventDefault(); last.focus(); }
 else if (!e.shiftKey && (active === last || !panel.contains(active))) { e.preventDefault(); first.focus(); }
 }
+function isEditableTarget(target) {
+if (!target) { return false; }
+var tag = target.tagName;
+return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!target.isContentEditable;
+}
 function modal(opts) {
 var o = opts || {};
 var returnTo = document.activeElement;
 var closed = false;
 var pressedOnBackdrop = false;
+var currentBody = o.body || null;
 var record = { close: close, element: null };
 var closeBtn = el('button', {
 type: 'button', class: 'mg-btn mg-btn--icon mg-modal__close', 'aria-label': 'Đóng',
@@ -604,7 +610,7 @@ on: { click: function () { close(); } }
 var panel = el('div', {
 class: 'mg-modal__panel' + (o.wide ? ' mg-modal__panel--wide' : '') + (o.panelClass ? ' ' + o.panelClass : ''),
 role: 'dialog', 'aria-modal': 'true', 'aria-label': o.label || o.title || 'Đối thoại', tabindex: '-1'
-}, closeBtn, o.title ? el('h2', { class: 'mg-modal__title', text: o.title }) : null, o.body || null);
+}, closeBtn, o.title ? el('h2', { class: 'mg-modal__title', text: o.title }) : null, currentBody);
 var overlay = el('div', { class: 'mg-modal' }, panel);
 record.element = panel;
 overlay.addEventListener('pointerdown', function (e) { pressedOnBackdrop = e.target === overlay; });
@@ -617,6 +623,24 @@ function onKey(e) {
 if (modalStack[modalStack.length - 1] !== record) { return; }
 if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); }
 else if (e.key === 'Tab') { trapTab(e, panel); }
+else if (typeof o.onKeyDown === 'function' && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && !isEditableTarget(e.target)) {
+o.onKeyDown(e);
+}
+}
+function setBody(nextBody) {
+if (currentBody && currentBody.parentNode === panel) {
+if (nextBody) { panel.replaceChild(nextBody, currentBody); }
+else { panel.removeChild(currentBody); }
+} else if (nextBody) {
+panel.appendChild(nextBody);
+}
+currentBody = nextBody || null;
+}
+function setLabel(text) {
+if (text) { panel.setAttribute('aria-label', String(text)); }
+}
+function setReturnTo(node) {
+returnTo = node;
 }
 function close() {
 if (closed) { return; }
@@ -636,7 +660,7 @@ document.addEventListener('keydown', onKey, true);
 document.documentElement.classList.add('mg-lock');
 document.body.appendChild(overlay);
 (focusables(panel)[0] || panel).focus({ preventScroll: true });
-return { close: close, element: panel };
+return { close: close, element: panel, setBody: setBody, setLabel: setLabel, setReturnTo: setReturnTo };
 }
 var toastLayer = null;
 function toast(text, ms) {
@@ -897,10 +921,68 @@ if (!t) {
 toast('Chưa có dữ liệu để hiển thị');
 return null;
 }
+var steps = Array.isArray(o.steps) && o.steps.length > 1 && o.rxnId && o.pathwayId ? o.steps.slice() : null;
+var idx = steps ? steps.indexOf(o.rxnId) : -1;
+if (!steps || idx < 0) {
 return modal({
 label: t.entity.name, body: detailBody(t, o), wide: !!t.rxn,
 panelClass: 'mg-card--option mg-detail-card', onClose: o.onClose
 });
+}
+var m = null;
+function buildNav(stepIndex) {
+return el('div', { class: 'mg-detail__nav', role: 'navigation', 'aria-label': 'Điều hướng các bước chuyển hóa' },
+el('button', {
+type: 'button', class: 'mg-btn mg-btn--ghost mg-detail__nav-btn',
+'data-key': 'detail:prev', disabled: stepIndex <= 0,
+'aria-label': 'Bước trước (Phím mũi tên trái)',
+on: { click: function () { go(-1); } }
+}, '‹ Trước'),
+el('div', { class: 'mg-detail__nav-info', 'aria-live': 'polite' },
+el('span', { class: 'mg-detail__nav-count', text: 'Bước ' + (stepIndex + 1) + ' / ' + steps.length }),
+el('span', { class: 'mg-detail__nav-hint', 'aria-hidden': 'true', text: '← →' })),
+el('button', {
+type: 'button', class: 'mg-btn mg-btn--ghost mg-detail__nav-btn',
+'data-key': 'detail:next', disabled: stepIndex >= steps.length - 1,
+'aria-label': 'Bước tiếp theo (Phím mũi tên phải)',
+on: { click: function () { go(1); } }
+}, 'Sau ›'));
+}
+function buildView(target, stepIndex) {
+var body = detailBody(target, assign(copy(o), { rxnId: target.rxn ? target.rxn.id : o.rxnId }));
+var nav = buildNav(stepIndex);
+var head = body.querySelector('.mg-detail__head');
+if (head && head.parentNode === body) {
+body.insertBefore(nav, head.nextSibling);
+} else {
+body.insertBefore(nav, body.firstChild);
+}
+return body;
+}
+function go(delta) {
+var nextIdx = idx + delta;
+if (nextIdx < 0 || nextIdx >= steps.length) { return; }
+var p = pathwayById(o.pathwayId);
+var rxnId = steps[nextIdx];
+var r = p ? reactionById(p, rxnId) : null;
+var nextTarget = r ? resolveTarget('enzyme', r.enzyme, { rxnId: r.id, pathwayId: p.id }) : null;
+if (!nextTarget || !m) { return; }
+idx = nextIdx;
+m.setLabel(nextTarget.entity.name);
+m.setBody(buildView(nextTarget, idx));
+m.element.scrollTop = 0;
+var tileBtn = document.querySelector('[data-key="tile:' + rxnId + '"]');
+if (tileBtn) { m.setReturnTo(tileBtn); }
+}
+m = modal({
+label: t.entity.name, body: buildView(t, idx), wide: !!t.rxn,
+panelClass: 'mg-card--option mg-detail-card', onClose: o.onClose,
+onKeyDown: function (e) {
+if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+}
+});
+return m;
 }
 function cofactorChip(c, text, extraClass) {
 return el('span', { class: 'mg-chip ' + (CHIP_CLASS[c.family] || '') + (extraClass ? ' ' + extraClass : ''), text: text });
@@ -1379,7 +1461,7 @@ var state = off ? ', đã bỏ khỏi bài' : (pct === null ? ', chưa có đi�
 var body = el('button', {
 type: 'button', class: 'mg-tile__body', 'data-key': 'tile:' + r.id,
 'aria-label': where + ': ' + enzyme.name + state,
-on: { click: function () { detailCard('enzyme', r.enzyme, { rxnId: r.id, pathwayId: pathway.id }); } }
+on: { click: function () { detailCard('enzyme', r.enzyme, { rxnId: r.id, pathwayId: pathway.id, steps: pathway.order }); } }
 },
 el('span', { class: 'mg-tile__step', text: where }),
 el('span', { class: 'mg-tile__name' + (label.length > 6 ? ' is-xlong' : (label.length > 3 ? ' is-long' : '')), style: label.length > 6 ? { '--n': String(label.length) } : null, text: label }),

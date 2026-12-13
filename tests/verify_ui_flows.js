@@ -416,6 +416,79 @@ async function runTestSuite() {
       JSON.stringify(advDisabledCheck)
     );
 
+    console.log("\n--- TEST GROUP 9.5: Điều hướng card chi tiết bước bằng phím mũi tên ---");
+    const stepNavInit = await evaluate(`(() => {
+      const tiles = document.querySelectorAll('.mg-tiles .mg-tile__body');
+      if (tiles.length < 2) return { count: tiles.length };
+      tiles[0].click();
+      const title = document.querySelector('.mg-detail-card .mg-detail__title')?.textContent || '';
+      const navCount = document.querySelector('.mg-detail-card .mg-detail__nav-count')?.textContent || '';
+      const prevDisabled = !!document.querySelector('[data-key="detail:prev"]')?.disabled;
+      const nextDisabled = !!document.querySelector('[data-key="detail:next"]')?.disabled;
+      return { count: tiles.length, title, navCount, prevDisabled, nextDisabled };
+    })()`);
+    assert(
+      stepNavInit.count >= 2 && stepNavInit.navCount.startsWith('Bước 1 / ') && stepNavInit.prevDisabled && !stepNavInit.nextDisabled,
+      "Mở card bước 1 hiển thị thanh điều hướng đúng trạng thái đầu",
+      JSON.stringify(stepNavInit)
+    );
+
+    const stepNavBoundaryLeft = await evaluate(`(() => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+      return {
+        title: document.querySelector('.mg-detail-card .mg-detail__title')?.textContent || '',
+        navCount: document.querySelector('.mg-detail-card .mg-detail__nav-count')?.textContent || ''
+      };
+    })()`);
+    assert(
+      stepNavBoundaryLeft.title === stepNavInit.title && stepNavBoundaryLeft.navCount === stepNavInit.navCount,
+      "Nhấn ArrowLeft tại bước 1 giữ nguyên bước 1",
+      JSON.stringify(stepNavBoundaryLeft)
+    );
+
+    const stepNavRight = await evaluate(`(() => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+      return {
+        title: document.querySelector('.mg-detail-card .mg-detail__title')?.textContent || '',
+        navCount: document.querySelector('.mg-detail-card .mg-detail__nav-count')?.textContent || '',
+        prevDisabled: !!document.querySelector('[data-key="detail:prev"]')?.disabled
+      };
+    })()`);
+    assert(
+      stepNavRight.navCount.startsWith('Bước 2 / ') && !stepNavRight.prevDisabled,
+      "Nhấn ArrowRight chuyển sang bước 2",
+      JSON.stringify(stepNavRight)
+    );
+
+    const stepNavInputGuard = await evaluate(`(() => {
+      const detail = document.querySelector('.mg-detail-card .mg-detail');
+      const ta = document.createElement('textarea');
+      detail.appendChild(ta);
+      ta.focus();
+      ta.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+      const navCount = document.querySelector('.mg-detail-card .mg-detail__nav-count')?.textContent || '';
+      ta.remove();
+      return { navCount };
+    })()`);
+    assert(
+      stepNavInputGuard.navCount.startsWith('Bước 2 / '),
+      "Nhấn ArrowRight khi đang focus trong textarea không chuyển card",
+      JSON.stringify(stepNavInputGuard)
+    );
+
+    const stepNavBackLeft = await evaluate(`(() => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+      const navCount = document.querySelector('.mg-detail-card .mg-detail__nav-count')?.textContent || '';
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      const modalGone = !document.querySelector('.mg-detail-card');
+      return { navCount, modalGone };
+    })()`);
+    assert(
+      stepNavBackLeft.navCount.startsWith('Bước 1 / ') && stepNavBackLeft.modalGone,
+      "Nhấn ArrowLeft quay lại bước 1 và Escape đóng modal bình thường",
+      JSON.stringify(stepNavBackLeft)
+    );
+
     console.log("\n--- TEST GROUP 10: Bắt lỗi Console Runtime ---");
     assert(consoleErrors.length === 0, "Không có bất kỳ console error nào trong suốt quá trình chạy", consoleErrors.join('; '));
 
