@@ -489,6 +489,118 @@ async function runTestSuite() {
       JSON.stringify(stepNavBackLeft)
     );
 
+    console.log("\n--- TEST GROUP 9B: Chế độ Xem toàn cảnh (Pre-study Preview Mode) ---");
+    const previewDockCheck = await evaluate(`(() => {
+      MG.app.showSelect();
+      localStorage.removeItem('mg.draft.v1');
+      const previewBtn = document.querySelector('[data-key="preview"]');
+      const startBtn = document.querySelector('[data-key="start"]');
+      const pRect = previewBtn ? previewBtn.getBoundingClientRect() : null;
+      const sRect = startBtn ? startBtn.getBoundingClientRect() : null;
+      const noOverlap = !!(pRect && sRect && pRect.right <= sRect.left + 1);
+      // Deselect current pathway to verify disabled state
+      MG.app._test.setPicked([]);
+      const disabledWhenEmpty = !!document.querySelector('[data-key="preview"]')?.disabled;
+      // Restore glycolysis
+      MG.app._test.setPicked(['glycolysis']);
+      const enabledWhenPicked = !document.querySelector('[data-key="preview"]')?.disabled;
+      return { exists: !!previewBtn, noOverlap, disabledWhenEmpty, enabledWhenPicked };
+    })()`);
+    assert(previewDockCheck.exists, "Nút 'Xem toàn cảnh' ([data-key=\"preview\"]) tồn tại trên màn hình chọn bài");
+    assert(previewDockCheck.noOverlap, "Nút 'Xem toàn cảnh' và nút 'Bắt đầu Quiz' không đè lên nhau");
+    assert(previewDockCheck.disabledWhenEmpty && previewDockCheck.enabledWhenPicked, "Nút 'Xem toàn cảnh' bị disable khi chưa chọn con đường và bật lại khi đã chọn", JSON.stringify(previewDockCheck));
+
+    const previewEnterCheck = await evaluate(`(() => {
+      document.querySelector('[data-key="preview"]').click();
+      const screen = document.querySelector('.mg-app')?.getAttribute('data-screen');
+      const mode = document.querySelector('.mgq-root')?.getAttribute('data-mode');
+      const hash = window.location.hash;
+      const hasBar = !!document.querySelector('.mgq-bar');
+      const slots = Array.from(document.querySelectorAll('.mgc-slot'));
+      const filledSlots = slots.filter(s => s.getAttribute('data-state') === 'filled').length;
+      const draftAfter = localStorage.getItem('mg.draft.v1');
+      const hasFitBtn = !!document.querySelector('[data-key="preview:fit"]');
+      const hasStep1Btn = !!document.querySelector('[data-key="preview:step1"]');
+      const hasCofBtn = !!document.querySelector('[data-key="preview:cofactors"]');
+      const hasSummaryBtn = !!document.querySelector('[data-key="preview:summary"]');
+      const hasStartCta = !!document.querySelector('[data-key="preview:start"]');
+      return { screen, mode, hash, hasBar, slotCount: slots.length, filledSlots, draftAfter, hasFitBtn, hasStep1Btn, hasCofBtn, hasSummaryBtn, hasStartCta };
+    })()`);
+    assert(previewEnterCheck.screen === 'preview' && previewEnterCheck.mode === 'preview', "Màn hình chuyển sang chế độ preview", JSON.stringify(previewEnterCheck));
+    assert(previewEnterCheck.hash.startsWith('#preview/glycolysis'), "URL hash cập nhật thành #preview/glycolysis", previewEnterCheck.hash);
+    assert(!previewEnterCheck.hasBar, "Chế độ Preview ẩn thanh tiến độ (.mgq-bar)");
+    assert(previewEnterCheck.slotCount > 0 && previewEnterCheck.filledSlots === previewEnterCheck.slotCount, "Toàn bộ slot trên sơ đồ đều hiển thị đầy đủ (filled)", JSON.stringify(previewEnterCheck));
+    assert(previewEnterCheck.draftAfter === null, "Chế độ Preview không ghi bản nháp vào localStorage", previewEnterCheck.draftAfter);
+    assert(previewEnterCheck.hasFitBtn && previewEnterCheck.hasStep1Btn && previewEnterCheck.hasCofBtn && previewEnterCheck.hasSummaryBtn && previewEnterCheck.hasStartCta, "Có đủ nút Toàn cảnh, Tới bước 1, Ẩn/Hiện đồng yếu tố, Ghi nhớ chính và Bắt đầu Quiz", JSON.stringify(previewEnterCheck));
+
+    const previewToolsCheck = await evaluate(`(() => {
+      // Toggle cofactors off then on
+      const cofBtn = document.querySelector('[data-key="preview:cofactors"]');
+      cofBtn.click();
+      const hiddenChips = document.querySelectorAll('.mgc-chip.mgc-off').length;
+      cofBtn.click();
+      const restoredHidden = document.querySelectorAll('.mgc-chip.mgc-off').length;
+
+      // Toggle summary open
+      const sumBtn = document.querySelector('[data-key="preview:summary"]');
+      sumBtn.click();
+      const sumBox = document.querySelector('.mgq-preview-summary');
+      const sumVisible = !!(sumBox && !sumBox.hidden && sumBox.querySelectorAll('li').length > 0);
+
+      // Click an enzyme pill to open detailCard with step nav
+      const pill = document.querySelector('.mgc-slot.mgc-pill[data-state="filled"]');
+      if (pill) { pill.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+      const detailNav = document.querySelector('.mg-detail-card .mg-detail__nav-count')?.textContent || '';
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      const modalClosed = !document.querySelector('.mg-detail-card');
+
+      return { hiddenChips, restoredHidden, sumVisible, detailNav, modalClosed };
+    })()`);
+    assert(previewToolsCheck.hiddenChips > 0 && previewToolsCheck.restoredHidden === 0, "Nút ẩn/hiện ATP, NADH… ẩn và khôi phục đúng các chip đồng yếu tố", JSON.stringify(previewToolsCheck));
+    assert(previewToolsCheck.sumVisible, "Nút Ghi nhớ chính mở bảng tóm tắt kiến thức của con đường", JSON.stringify(previewToolsCheck));
+    assert(previewToolsCheck.detailNav.includes(' / 10') && previewToolsCheck.modalClosed, "Chạm vào enzyme trên sơ đồ mở detailCard kèm điều hướng từng bước", JSON.stringify(previewToolsCheck));
+
+    const previewMixAndStartCheck = await evaluate(`(() => {
+      // Test multi-pathway mix preview using real UI selection
+      MG.app.showSelect();
+      MG.app._test.setPicked(['glycolysis', 'tca']);
+      document.querySelector('[data-key="preview"]').click();
+      const mixScreen = document.querySelector('.mg-app')?.getAttribute('data-screen');
+      const mixSlots = document.querySelectorAll('.mgc-slot[data-state="filled"]').length;
+      const mixHash = window.location.hash;
+
+      // Return to glycolysis preview and click Start Quiz CTA
+      MG.app.showSelect();
+      MG.app._test.setPicked(['glycolysis']);
+      document.querySelector('[data-key="preview"]').click();
+      document.querySelector('[data-key="preview:start"]').click();
+      const quizScreen = document.querySelector('.mg-app')?.getAttribute('data-screen');
+      const quizMode = document.querySelector('.mgq-root')?.getAttribute('data-mode');
+      return { mixScreen, mixSlots, mixHash, quizScreen, quizMode };
+    })()`);
+    assert(previewMixAndStartCheck.mixScreen === 'preview' && previewMixAndStartCheck.mixSlots > 20 && previewMixAndStartCheck.mixHash.includes('glycolysis'), "Xem toàn cảnh nhiều con đường ghép (glycolysis + tca) hiển thị đầy đủ", JSON.stringify(previewMixAndStartCheck));
+    assert(previewMixAndStartCheck.quizScreen === 'quiz' && !!previewMixAndStartCheck.quizMode && previewMixAndStartCheck.quizMode !== 'preview', "Bấm 'Bắt đầu Quiz' từ màn Preview chuyển sang làm bài quiz thật", JSON.stringify(previewMixAndStartCheck));
+
+    // Verify mobile viewport dock & preview layout (390x844)
+    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+    const mobilePreviewCheck = await evaluate(`(() => {
+      MG.app.showSelect();
+      const pBtn = document.querySelector('[data-key="preview"]');
+      const sBtn = document.querySelector('[data-key="start"]');
+      const pr = pBtn ? pBtn.getBoundingClientRect() : null;
+      const sr = sBtn ? sBtn.getBoundingClientRect() : null;
+      const dockNoOverflow = !!(pr && sr && pr.right <= sr.left + 1 && sr.right <= window.innerWidth - 70);
+      pBtn.click();
+      const panelRect = document.querySelector('.mgq-panel')?.getBoundingClientRect();
+      const headerStart = document.querySelector('[data-key="preview:start"]')?.getBoundingClientRect();
+      const headerSettings = document.querySelector('[data-key="quiz:settings"]')?.getBoundingClientRect();
+      const headerOk = !!(headerStart && headerSettings && headerStart.right <= headerSettings.left + 1);
+      MG.app.showSelect();
+      return { dockNoOverflow, panelH: panelRect ? panelRect.height : 0, headerOk };
+    })()`);
+    await send('Emulation.clearDeviceMetricsOverride');
+    assert(mobilePreviewCheck.dockNoOverflow && mobilePreviewCheck.panelH >= 260 && mobilePreviewCheck.headerOk, "Trên màn hình mobile 390px, nút Xem toàn cảnh, Bắt đầu Quiz và khung sơ đồ Preview bố cục vừa vặn không tràn", JSON.stringify(mobilePreviewCheck));
+
     console.log("\n--- TEST GROUP 10: Bắt lỗi Console Runtime ---");
     assert(consoleErrors.length === 0, "Không có bất kỳ console error nào trong suốt quá trình chạy", consoleErrors.join('; '));
 

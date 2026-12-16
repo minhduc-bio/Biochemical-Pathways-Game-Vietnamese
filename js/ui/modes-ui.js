@@ -184,15 +184,19 @@ if (!MG.ui || typeof MG.ui.el !== 'function') { throw new Error('MG.quiz.mount n
 var cfg = config || {};
 var hk = hooks || {};
 var review = !!cfg.review;
+var preview = !!cfg.preview;
+var readOnly = review || preview;
 var settings = cfg.settings || {};
 var clock = pausableClock(typeof cfg.now === 'function' ? cfg.now : function () { return Date.now(); });
 var engineCfg = {};
 Object.keys(cfg).forEach(function (k) { engineCfg[k] = cfg[k]; });
 delete engineCfg.settings;
 delete engineCfg.review;
+delete engineCfg.preview;
+delete engineCfg.startLabel;
 delete engineCfg.theme;
 engineCfg.now = clock.now;
-if (review) { engineCfg.store = null; }   // a review plays nothing, so it records nothing
+if (readOnly) { engineCfg.store = null; }   // preview and review play nothing, so they record nothing
 var game = MG.engine.createGame(engineCfg);
 var pathway = game.pathway;
 function enzWordOf(rid) {
@@ -245,23 +249,29 @@ return isWide() ? SIZE_PART_WIDE : SIZE_PART_PHONE;
 var contextEl = h('p', { class: 'mgq-context mgq-head__context' });
 var rightNum = h('span', { class: 'mgq-num', text: '0' });
 var wrongNum = h('span', { class: 'mgq-num', text: '0' });
-var countRight = review ? null : h('span', { class: 'mg-count mg-count--right', title: 'Số câu đúng' }, MG.ui.icon('badge-check'), rightNum);
-var countWrong = review ? null : h('span', { class: 'mg-count mg-count--wrong', title: 'Số câu sai' }, MG.ui.icon('badge-cross'), wrongNum);
-var timerEl = review ? null : h('span', { class: 'mg-timer', text: '0:00' });
-var titleEl = review ? h('span', { class: 'mgq-title', text: 'Review: ' + pathway.title }) : null;
+var countRight = readOnly ? null : h('span', { class: 'mg-count mg-count--right', title: 'Số câu đúng' }, MG.ui.icon('badge-check'), rightNum);
+var countWrong = readOnly ? null : h('span', { class: 'mg-count mg-count--wrong', title: 'Số câu sai' }, MG.ui.icon('badge-cross'), wrongNum);
+var timerEl = readOnly ? null : h('span', { class: 'mg-timer', text: '0:00' });
+var titleEl = preview
+  ? h('span', { class: 'mgq-title', text: 'Xem toàn cảnh: ' + pathway.title })
+  : (review ? h('span', { class: 'mgq-title', text: 'Xem lại: ' + pathway.title }) : null);
 var backBtn = h('button', { type: 'button', class: 'mg-btn mg-btn--icon mgq-back', title: 'Về menu', 'aria-label': 'Về menu', on: { click: exitQuiz } }, MG.ui.icon('undo'));
+var startQuizBtn = preview && typeof hk.onStartQuiz === 'function' ? h('button', {
+  type: 'button', class: 'mg-btn mg-btn--primary mgq-preview-start', 'data-key': 'preview:start',
+  on: { click: function () { if (!destroyed) { hk.onStartQuiz(); } } }
+}, cfg.startLabel || 'Bắt đầu Quiz') : null;
 var settingsBtn = typeof hk.onSettings === 'function' ? h('button', {
-type: 'button', class: 'mg-btn mg-btn--icon mgq-settings' + (review ? ' mgq-settings--review' : ''), title: 'Cài đặt', 'aria-label': 'Cài đặt', 'data-key': 'quiz:settings',
+type: 'button', class: 'mg-btn mg-btn--icon mgq-settings' + (readOnly && !startQuizBtn ? ' mgq-settings--review' : ''), title: 'Cài đặt', 'aria-label': 'Cài đặt', 'data-key': 'quiz:settings',
 on: { click: openSettings }
 }, MG.ui.icon('gear')) : null;
-var head = h('header', { class: 'mg-header mgq-head' }, backBtn, titleEl, countRight, countWrong, contextEl, timerEl, settingsBtn);
-var fillEl = h('span', { style: { width: review ? '100%' : '0%' } });
-var barEl = h('div', {
+var head = h('header', { class: 'mg-header mgq-head' }, backBtn, titleEl, countRight, countWrong, contextEl, timerEl, startQuizBtn, settingsBtn);
+var fillEl = readOnly ? null : h('span', { style: { width: '0%' } });
+var barEl = readOnly ? null : h('div', {
 class: 'mg-progress mgq-bar', role: 'progressbar', 'aria-label': 'Tiến độ câu trả lời',
-'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': review ? '100' : '0'
+'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0'
 }, fillEl);
-var statEl = review ? null : h('span', { class: 'mgq-stat', text: '0 đã trả lời, 0 còn lại' });
-var barRow = h('div', { class: 'mgq-barrow' }, barEl, statEl);
+var statEl = readOnly ? null : h('span', { class: 'mgq-stat', text: '0 đã trả lời, 0 còn lại' });
+var barRow = readOnly ? null : h('div', { class: 'mgq-barrow' }, barEl, statEl);
 var side = h('div', { class: 'mgq-side' });
 var LANG_TIP = 'Lưu ý: Tên chất và enzyme dùng chuẩn tiếng Anh (IUPAC); hãy nhập tiếng Anh hoặc công thức hóa học để đạt chất lượng học tốt nhất.';
 var eqCard = h('div', { class: 'mg-card mg-card--question mgq-eq-card' });
@@ -290,11 +300,68 @@ h('h2', { class: 'mgq-prompt', text: 'Bản đồ hoàn chỉnh' }),
 h('p', { class: 'mgq-context', text: Object.keys(enzWords).length > 1 ? 'Chạm vào phân tử, enzyme hoặc protein trên bản đồ để xem chi tiết.'
 : 'Chạm vào phân tử hoặc ' + (Object.keys(enzWords)[0] === 'enzyme' ? 'enzyme' : Object.keys(enzWords)[0]) + ' trên bản đồ để xem chi tiết.' }),
 h('p', { class: 'mgq-lang-tip', text: LANG_TIP })));
+var allSlots = readOnly ? MG.slots.list(pathway) : null;
+var showCofactors = cfg.cofactors !== false;
+var previewSummaryOpen = false;
+var previewSummaryBox = null;
+var previewCard = null;
+if (preview) {
+  var enzDesc = Object.keys(enzWords).length > 1 ? 'enzyme hoặc protein' : (Object.keys(enzWords)[0] === 'enzyme' ? 'enzyme' : Object.keys(enzWords)[0]);
+  var hasCofSlots = allSlots.some(function (s) { return s.kind === 'in' || s.kind === 'out'; });
+  var firstPreviewSlot = allSlots[0] || null;
+  var fitPreviewBtn = h('button', {
+    type: 'button', class: 'mg-btn mg-btn--ghost mgq-preview-btn', 'data-key': 'preview:fit',
+    title: 'Đặt lại khung nhìn toàn cảnh sơ đồ',
+    on: { click: function () { if (!destroyed && chart) { chart.fit({ animate: true }); } } }
+  }, 'Toàn cảnh');
+  var step1PreviewBtn = firstPreviewSlot ? h('button', {
+    type: 'button', class: 'mg-btn mg-btn--ghost mgq-preview-btn', 'data-key': 'preview:step1',
+    title: 'Phóng to tới bước đầu tiên để đọc rõ tên chất',
+    on: { click: function () { if (!destroyed && chart) { chart.focus(firstPreviewSlot.id, { zoom: FOCUS_ZOOM, animate: true }); } } }
+  }, 'Tới bước 1') : null;
+  var cofPreviewBtn = hasCofSlots ? h('button', {
+    type: 'button', class: 'mg-btn mg-btn--ghost mgq-preview-btn' + (showCofactors ? ' is-on' : ''),
+    'data-key': 'preview:cofactors', 'aria-pressed': showCofactors ? 'true' : 'false',
+    title: 'Ẩn hoặc hiện các đồng yếu tố như ATP, H₂O, NADH… trên sơ đồ',
+    on: { click: function () {
+      showCofactors = !showCofactors;
+      cofPreviewBtn.classList.toggle('is-on', showCofactors);
+      cofPreviewBtn.setAttribute('aria-pressed', showCofactors ? 'true' : 'false');
+      cofPreviewBtn.textContent = showCofactors ? 'ATP, NADH…: Hiện' : 'ATP, NADH…: Ẩn';
+      if (!destroyed && chart) {
+        chart.setSlots(allSlots.filter(function (s) { return s.kind === 'in' || s.kind === 'out'; })
+          .map(function (s) { return { id: s.id, state: showCofactors ? 'filled' : 'hidden', value: s.answer }; }));
+      }
+    } }
+  }, showCofactors ? 'ATP, NADH…: Hiện' : 'ATP, NADH…: Ẩn') : null;
+  var summaryItems = Array.isArray(pathway.summary) ? pathway.summary : [];
+  var summaryBtn = summaryItems.length ? h('button', {
+    type: 'button', class: 'mg-btn mg-btn--ghost mgq-preview-btn', 'data-key': 'preview:summary',
+    'aria-expanded': 'false',
+    on: { click: function () {
+      previewSummaryOpen = !previewSummaryOpen;
+      summaryBtn.classList.toggle('is-on', previewSummaryOpen);
+      summaryBtn.setAttribute('aria-expanded', previewSummaryOpen ? 'true' : 'false');
+      if (previewSummaryBox) { previewSummaryBox.hidden = !previewSummaryOpen; }
+    } }
+  }, 'Ghi nhớ chính (' + summaryItems.length + ')') : null;
+  previewSummaryBox = summaryItems.length ? h('div', { class: 'mgq-preview-summary', hidden: true },
+    h('ul', { class: 'mg-bullets' }, summaryItems.map(function (line) { return h('li', { text: line }); }))
+  ) : null;
+  previewCard = h('div', { class: 'mg-card mg-card--question mgq-map-card mgq-preview-card' },
+    h('div', { class: 'mgq-map-card__text' },
+      h('h2', { class: 'mgq-prompt', text: 'Toàn cảnh sơ đồ (' + pathway.order.length + ' bước)' }),
+      h('p', { class: 'mgq-context', text: 'Chạm vào phân tử, ' + enzDesc + ' hoặc đồng yếu tố để xem chi tiết. Cuộn hoặc chụm để phóng to.' })),
+    h('div', { class: 'mgq-preview-tools' }, fitPreviewBtn, step1PreviewBtn, cofPreviewBtn, summaryBtn),
+    previewSummaryBox);
+}
 var whyLabel = h('span', { class: 'mgq-why__label', text: 'Giải thích' });
 var whyText = h('span', { class: 'mgq-why__text' });
-var whyNext = !review && mode === 'build' ? h('button', { type: 'button', class: 'mg-btn mg-btn--ghost mgq-why__next', on: { click: skipWhy } }, 'Tiếp') : null;
+var whyNext = !readOnly && mode === 'build' ? h('button', { type: 'button', class: 'mg-btn mg-btn--ghost mgq-why__next', on: { click: skipWhy } }, 'Tiếp') : null;
 var whyEl = h('div', { class: 'mgq-why', role: 'status', hidden: true }, h('p', { class: 'mgq-why__body' }, whyLabel, ' ', whyText), whyNext);
-if (review) {
+if (preview) {
+side.appendChild(previewCard);
+} else if (review) {
 side.appendChild(reviewCard);
 } else if (mode === 'build') {
 side.appendChild(eqCard);
@@ -310,7 +377,7 @@ var coach = null;
 var stObj = (MG.store && typeof MG.store.getSettings === 'function') ? MG.store.getSettings() : {};
 var coachKey = 'introSeen_' + mode;
 var coachSeen = stObj[coachKey] || stObj.introSeen;
-if (!review && !coachSeen) {
+if (!readOnly && !coachSeen) {
 var coachText = mode === 'build'
 ? 'Chọn đáp án cho ô màu vàng. "Gợi ý" cho manh mối, "Hiện đáp án" tính 1 lỗi.'
 : (mode === 'type'
@@ -329,7 +396,7 @@ try { MG.store.setSettings(patch); } catch (err) { console.error(err); }
 side.insertBefore(coach, side.firstChild);
 }
 var host = h('div', { class: 'mgq-chart' });
-var expandBtn = review || mode !== 'build' ? null : h('button', {
+var expandBtn = readOnly || mode !== 'build' ? null : h('button', {
 type: 'button', class: 'mgq-expand', 'aria-label': 'Phóng to bản đồ', 'aria-expanded': 'false',
 on: { click: function () { setExpanded(true); } }
 }, h('span', { class: 'mgq-expand__label', text: 'Chạm để phóng to' }));
@@ -339,10 +406,10 @@ on: { click: function () { setExpanded(false); } }
 }, MG.ui.icon('close')) : null;
 var panel = h('div', { class: 'mgq-panel' }, host, expandBtn, closeChartBtn);
 var body = h('div', { class: 'mgq-body' }, side, panel);
-var rootEl = h('div', { class: 'mgq-root', 'data-mode': review ? 'review' : mode }, head, barRow, body);
+var rootEl = h('div', { class: 'mgq-root', 'data-mode': preview ? 'preview' : (review ? 'review' : mode) }, head, barRow, body);
 container.appendChild(rootEl);
 function placeBuildLines() {
-if (review || mode !== 'build' || !buildHint) { return; }
+if (readOnly || mode !== 'build' || !buildHint) { return; }
 var list = buildHint.list;
 if (isWide()) {
 list.classList.add('mgq-hints__list--overlay');
@@ -720,7 +787,7 @@ renderHintPanel(ui.hint);   // the empty panel shows its placeholder line before
 return ui;
 }
 function openChooser(slotId) {
-if (destroyed || finishing || review || mode === 'build' || !chart) { return; }
+if (destroyed || finishing || readOnly || mode === 'build' || !chart) { return; }
 closeChooser(false);
 var q = game.options(slotId);
 if (!q) { return; }   // already filled or missed
@@ -924,7 +991,7 @@ if (list[i].scored && list[i].state === 'empty') { return i; }
 return -1;
 }
 function nextEmpty() {
-if (destroyed || finishing || review) { return; }
+if (destroyed || finishing || readOnly) { return; }
 closeChooser(false);
 var i = findEmpty(lastNext + 1);
 if (i < 0) { toast('Tất cả các ô đã được điền.'); return; }
@@ -942,7 +1009,7 @@ if (state === 'empty' && id === chooserSlot) { state = 'active'; }
 chart.setSlot(id, { state: state, value: s.value });
 }
 function syncStats() {
-if (destroyed || review) { return; }
+if (destroyed || readOnly) { return; }
 var st = game.stats();
 rightNum.textContent = String(st.right);
 wrongNum.textContent = String(st.wrong);
@@ -1031,7 +1098,11 @@ function openEnzymeDetail(rxnId) {
 var r = rxnById[rxnId];
 if (destroyed || !r) { return; }
 closeChooser(false);
-openDetail('enzyme', r.enzyme, { rxnId: r.id, pathwayId: pathway.id });
+var detailOpts = { rxnId: r.id, pathwayId: pathway.id };
+if (readOnly && Array.isArray(pathway.order) && pathway.order.length > 1) {
+  detailOpts.steps = pathway.order;
+}
+openDetail('enzyme', r.enzyme, detailOpts);
 }
 function openChipDetail(slotId) {
 if (destroyed) { return; }
@@ -1047,7 +1118,7 @@ openDetail('cofactor', id, { pathwayId: pathway.id });
 }
 function exitQuiz() {
 if (destroyed || leaveModal) { return; }
-if (!review && !finishing && game.stats().filled > 0 && MG.ui && typeof MG.ui.modal === 'function') {
+if (!readOnly && !finishing && game.stats().filled > 0 && MG.ui && typeof MG.ui.modal === 'function') {
 askLeave();
 return;
 }
@@ -1102,10 +1173,11 @@ keyboardUsed = true;
 if (document.querySelector('.mg-modal')) { return; }
 if (e.key === 'Escape' || e.key === 'Esc') {
 if (panel.classList.contains('is-open')) { e.preventDefault(); setExpanded(false); return; }
-if (chooser && !finishing) { e.preventDefault(); closeChooser(true); }
+if (chooser && !finishing) { e.preventDefault(); closeChooser(true); return; }
+if (preview) { e.preventDefault(); exitQuiz(); }
 return;
 }
-if (finishing || review) { return; }
+if (finishing || readOnly) { return; }
 var t = e.target;
 if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) { return; }
 if (!/^[1-6]$/.test(e.key)) { return; }
@@ -1131,15 +1203,30 @@ tabHidden = document.visibilityState === 'hidden';
 syncClock();
 }
 var first = null;
-if (review) {
+if (readOnly) {
 chart = MG.chart.create(host, pathway, {
 interactive: false, showSlotLabels: showLabels, arrows: 'auto', reduceMotion: reduce,
 onSlotClick: null,
 onNodeClick: openNodeDetail, onEnzymeClick: openEnzymeDetail, onChipClick: openChipDetail, chipTheme: 'map'
 });
-chart.setSlots(MG.slots.list(pathway).map(function (s) { return { id: s.id, state: 'filled', value: s.answer }; }));
-if (!isWide()) {
-var firstStep = MG.slots.list(pathway)[0];
+chart.setSlots(allSlots.map(function (s) {
+  var isCof = s.kind === 'in' || s.kind === 'out';
+  var state = preview && isCof && !showCofactors ? 'hidden' : 'filled';
+  return { id: s.id, state: state, value: s.answer };
+}));
+if (preview) {
+  document.addEventListener('keydown', onKey);
+  timers.review = setTimeout(function () {
+    timers.review = 0;
+    if (!destroyed && chart) { chart.fit({ animate: false }); }
+  }, 40);
+  if (!isWide()) {
+    var pinchNotePreview = h('p', { class: 'mgq-pinch', text: 'Chụm hai ngón tay để phóng to' });
+    panel.appendChild(pinchNotePreview);
+    host.addEventListener('pointerdown', function () { pinchNotePreview.classList.add('is-done'); }, { once: true });
+  }
+} else if (!isWide()) {
+var firstStep = allSlots[0];
 timers.review = setTimeout(function () {
 timers.review = 0;
 if (!destroyed && chart && firstStep) { chart.focus(firstStep.id, { zoom: REVIEW_ZOOM, animate: false }); }
@@ -1178,7 +1265,7 @@ syncBuildButtons();
 }
 }
 requestAnimationFrame(function () {
-if (destroyed || review) { return; }
+if (destroyed || readOnly) { return; }
 var full = isBig();
 var zoom = full ? FULL_ZOOM : FOCUS_ZOOM;
 if (mode === 'build') {
@@ -1198,7 +1285,7 @@ placeBuildLines();
 clearTimeout(resizeTimer);
 resizeTimer = setTimeout(refitLabels, 150);
 }
-if (!review && document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+if (!readOnly && document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
 document.fonts.ready.then(refitLabels);
 }
 root.addEventListener('resize', onResize);

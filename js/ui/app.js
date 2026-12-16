@@ -1201,6 +1201,15 @@ if (r === 'draw') {
 if (current !== 'draw') { showDraw(); }
 return;
 }
+if (r.indexOf('preview/') === 0) {
+var ppid = decodeURIComponent(r.slice(8));
+if (pathwayById(ppid)) {
+if (current !== 'preview' || !activeQuiz || activeQuiz.pathwayId !== ppid) {
+previewMap(ppid);
+}
+return;
+}
+}
 if (r.indexOf('quiz/') === 0) {
 var pid = decodeURIComponent(r.slice(5));
 if (pathwayById(pid)) {
@@ -1240,6 +1249,13 @@ return;
 if (prev.screen === 'atp') { showAtp(); return; }
 if (prev.screen === 'games') { showGames(); return; }
 if (prev.screen === 'draw') { showDraw(); return; }
+if (prev.screen === 'preview' && prev.route && prev.route.indexOf('preview/') === 0) {
+var ppid = decodeURIComponent(prev.route.slice(8));
+if (pathwayById(ppid)) {
+previewMap(ppid);
+return;
+}
+}
 if (prev.screen === 'quiz' && prev.route && prev.route.indexOf('quiz/') === 0) {
 var pid = decodeURIComponent(prev.route.slice(5));
 if (pathwayById(pid)) {
@@ -1737,6 +1753,14 @@ var totalLine = picks > 1
 var dock = el('div', { class: 'mg-dock' },
 totalLine,
 el('div', { class: 'mg-dock__bar' },
+el('button', {
+  type: 'button',
+  class: 'mg-btn mg-btn--ghost mg-dock__preview',
+  'data-key': 'preview',
+  disabled: none,
+  title: none ? 'Hãy chọn một con đường trước' : 'Xem toàn bộ sơ đồ con đường chuyển hóa trước khi làm quiz',
+  on: { click: previewFromSelect }
+}, 'Xem toàn cảnh'),
 el('button', { type: 'button', class: 'mg-btn mg-btn--primary', 'data-key': 'start', disabled: none, on: { click: startFromSelect } }, startLabel)));
 var left = el('div', { class: 'mg-select__col' },
 courseList().length ? el('div', { class: 'mg-section mg-section--course' }, el('p', { class: 'mg-label', text: 'Khóa học' }), courseStrip(course)) : null,
@@ -1792,6 +1816,24 @@ return;
 var course = courseById(courseSel);
 var ctx = course ? courseContext(course, pathway.id) : null;
 startQuiz(quizConfig(s, ctx), { course: ctx });
+}
+function previewFromSelect() {
+var s = readSettings();
+if (s.pathwayId === NONE) {
+toast(courseById(courseSel) ? 'Hãy chọn một chặng trước' : 'Hãy chọn một con đường trước');
+return;
+}
+if (!quizReady()) {
+toast('Chưa tải được phần quiz, hãy tải lại trang');
+return;
+}
+var pathway = viewOf(s.pathwayId) || viewOf(DEFAULTS.pathwayId);
+var course = courseById(courseSel);
+var ctx = course ? courseContext(course, pathway.id) : null;
+var isMix = !!pathway && !!MG.custom && MG.custom.isMix(pathway.id);
+var everything = (!!pathway && !!pathway.hidden && !isMix) || isEverythingPicked(s) || (!!course && !!course.everything && s.pathwayId === course.everything);
+var startLabel = everything ? 'Bắt đầu tất cả' : (ctx ? 'Bắt đầu chặng ' + (ctx.index + 1) : 'Bắt đầu Quiz');
+previewMap(pathway.id, { course: ctx, startLabel: startLabel, fromSelect: true });
 }
 function settingRow(title, text, key) {
 var on = !!readSettings()[key];
@@ -1879,13 +1921,19 @@ toast('Chưa tải được phần quiz, hãy tải lại trang');
 return;
 }
 var o = opts || {};
+var isPreview = !!config.preview;
+var isReadOnly = isPreview || !!config.review;
+if (!isReadOnly) {
 lastConfig = config;
 lastStart = { config: config, course: o.course || null, practice: o.practice || null };
+}
 quizToken += 1;
 var token = quizToken;
 var section = el('section', { class: 'mg-screen mg-screen--quiz' });
-setStage(section, 'quiz', false, { route: 'quiz/' + encodeURIComponent(config.pathwayId || '') });
-var entry = { token: token, ctl: null, course: o.course || null, returnTo: o.returnTo || null };
+var screenName = isPreview ? 'preview' : 'quiz';
+var routePath = (isPreview ? 'preview/' : 'quiz/') + encodeURIComponent(config.pathwayId || '');
+setStage(section, screenName, false, { route: routePath });
+var entry = { token: token, ctl: null, course: o.course || null, returnTo: o.returnTo || null, pathwayId: config.pathwayId || '', preview: isPreview };
 activeQuiz = entry;
 var hooks = {
 onExit: function () {
@@ -1894,7 +1942,11 @@ if (config.review && entry.returnTo) { showResults(entry.returnTo.summary, entry
 else { showSelect(); }
 },
 onSettings: function (done) { openSettings({ inQuiz: true, onClose: done }); },
-onFinish: function (summary) { if (token === quizToken) { showResults(summary, entry.course); } },
+onStartQuiz: typeof o.onStartQuiz === 'function' ? function () {
+if (token !== quizToken) { return; }
+o.onStartQuiz();
+} : null,
+onFinish: isReadOnly ? null : function (summary) { if (token === quizToken) { showResults(summary, entry.course); } },
 onReview: function () {
 if (token !== quizToken) { return; }
 var back = entry.returnTo;
@@ -1905,7 +1957,7 @@ try {
 entry.ctl = MG.quiz.mount(section, config, hooks) || null;
 } catch (err) {
 console.error(err);
-toast('Không thể bắt đầu quiz');
+toast(isPreview ? 'Không thể mở xem toàn cảnh' : 'Không thể bắt đầu quiz');
 showSelect();
 return;
 }
@@ -1986,6 +2038,7 @@ type: 'button', class: 'mg-btn mg-btn--ghost mg-games-open', 'data-key': 'games:
 function howToPlay() {
 var points = [
 ['Chọn một con đường', 'Mở một nhóm, chạm vào một con đường, sau đó nhấn Bắt đầu Quiz.'],
+['Xem toàn cảnh', 'Bấm Xem toàn cảnh trước khi bắt đầu để xem trước toàn bộ sơ đồ, bấm vào từng chất hoặc enzyme để đọc chi tiết và ghi nhớ chính.'],
 ['Điền vào ô trống', 'Mỗi ô nét đứt trên bản đồ là một ô trống: một phân tử, một enzyme hoặc một cofactor. Thẻ màu vàng hỏi từng ô một.'],
 ['Bí câu hỏi?', 'Gợi ý đưa ra manh mối mà không làm lộ đáp án. Hiện đáp án sẽ hiển thị đáp án và tính là một lỗi sai.'],
 ['Ba cách chơi', 'Xây dựng (Build) dựng dần bản đồ khi bạn trả lời. Điền vào bản đồ và Điền vào chỗ trống bắt đầu với bản đồ trống; trong Điền vào chỗ trống bạn tự gõ từng câu trả lời.']
@@ -2225,6 +2278,45 @@ writeSettings({ pathwayId: pid, mode: mo, format: fmt });
 var ctx = { id: c.id, index: course.index + 1 };
 startQuiz(quizConfig(readSettings(), ctx), { course: ctx });
 }
+function previewMap(pathwayId, opts) {
+ensure();
+if (!quizReady()) {
+toast('Chưa tải được phần quiz, hãy tải lại trang');
+return;
+}
+var o = opts || {};
+var p = pathwayById(pathwayId);
+if (!p) {
+toast('Không tìm thấy sơ đồ con đường này');
+showSelect();
+return;
+}
+var s = readSettings();
+var cfg = {
+pathwayId: p.id,
+mode: s.mode,
+format: s.format,
+cofactors: s.cofactors !== false,
+preview: true,
+startLabel: o.startLabel || 'Bắt đầu Quiz',
+seed: randomSeed(),
+store: null,
+now: function () { return Date.now(); },
+settings: { format: s.format, showSlotLabels: !!s.showSlotLabels, givenStart: !!s.givenStart, cofactors: s.cofactors !== false, sound: s.sound !== false }
+};
+startQuiz(cfg, {
+course: o.course || null,
+fromPreview: true,
+onStartQuiz: function () {
+if (o.fromSelect) {
+startFromSelect();
+return;
+}
+writeSettings({ pathwayId: p.id });
+startQuiz(quizConfig(readSettings(), o.course || null), { course: o.course || null });
+}
+});
+}
 function reviewMap(summary, course) {
 var base = lastStart ? lastStart.config : quizConfig(readSettings(), null);
 var ctx = course || (lastStart ? lastStart.course : null);
@@ -2248,6 +2340,7 @@ showGames: showGames,
 showDraw: showDraw,
 showResults: showResults,
 startQuiz: startQuiz,
+previewMap: previewMap,
 openSettings: openSettings,
 _test: {
 pathwayGroups: pathwayGroups,
@@ -2280,6 +2373,7 @@ chooseEverything: chooseEverything,
 chooseSection: chooseSection,
 chooseCourse: chooseCourse,
 startFromSelect: startFromSelect,
+previewFromSelect: previewFromSelect,
 toggleGroup: toggleGroup,
 toggleTab: toggleTab,
 resolveTheme: resolveTheme,
